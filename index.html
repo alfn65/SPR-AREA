@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SPR ERAFONE TANGBAN</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+<style>
+:root{--red:#dc2626;--red-dark:#991b1b;--bg:#f1f5f9;--card:#fff;--txt:#0f172a;--mut:#64748b;--bdr:#cbd5e1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:13px;line-height:1.4}
+.hdr{background:linear-gradient(135deg,#b91c1c,#dc2626 60%,#7f1d1d);color:#fff;padding:12px 18px;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hdr-in{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand-box{display:flex;align-items:center;gap:10px}
+.logo{background:#fff;color:var(--red);font-weight:900;font-size:18px;padding:5px 10px;border-radius:8px;letter-spacing:-.5px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.logo span.dot{width:8px;height:8px;border-radius:50%;background:#facc15;display:inline-block}
+.title-wrap h1{font-size:17px;font-weight:800;letter-spacing:.3px}
+.upd-badge{font-size:11px;background:rgba(0,0,0,.22);padding:3px 9px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{border:0;border-radius:7px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn-icon{padding:7px 9px;justify-content:center}
+.btn-w{background:#fff;color:var(--red-dark)}.btn-w:hover{background:#fee2e2}
+.btn-y{background:#facc15;color:#1e293b}.btn-y:hover{background:#fde047}
+.btn-d{background:rgba(0,0,0,.28);color:#fff;border:1px solid rgba(255,255,255,.25)}.btn-d:hover{background:rgba(0,0,0,.42)}
+.wrap{max-width:1440px;margin:14px auto;padding:0 14px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.sec-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sec-title{font-weight:800;font-size:13px;text-transform:uppercase;color:#1e293b;display:flex;align-items:center;gap:6px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fg label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.fg input,.fg select{width:100%;padding:7px 9px;border:1px solid var(--bdr);border-radius:7px;font-size:12px;background:#f8fafc;color:var(--txt)}
+.fg input:focus,.fg select:focus{outline:2px solid var(--red);background:#fff}
+.grp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;align-items:center}
+.tab-btn{padding:6px 12px;border-radius:99px;border:1px solid var(--bdr);background:#f8fafc;font-size:11px;font-weight:700;cursor:pointer;color:#334155}
+.tab-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}
+.kpi .k-lbl{font-size:10px;color:var(--mut);font-weight:700;text-transform:uppercase}
+.kpi .k-val{font-size:16px;font-weight:900;color:#0f172a;margin-top:2px}
+/* FREEZE PANES PIVOT TABLE */
+.tbl-box{overflow:auto;max-height:480px;border:1px solid var(--bdr);border-radius:8px;position:relative;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:11.5px}
+thead th{position:sticky;top:0;background:#991b1b;color:#fff;font-weight:700;padding:7px 9px;border-bottom:2px solid #7f1d1d;border-right:1px solid rgba(255,255,255,.15);white-space:nowrap;z-index:20;text-align:center}
+thead th.col-fix1,thead th.col-fix2{text-align:left;z-index:30;background:#7f1d1d}
+thead th.col-fix1{position:sticky;left:0;min-width:125px}
+thead th.col-fix2{position:sticky;left:125px;min-width:240px;box-shadow:2px 0 5px rgba(0,0,0,.12)}
+tbody td{padding:6px 9px;border-bottom:1px solid #e2e8f0;border-right:1px solid #f1f5f9;white-space:nowrap;text-align:center}
+tbody td.col-fix1,tbody td.col-fix2{text-align:left;background:#fff;font-weight:600;z-index:10}
+tbody td.col-fix1{position:sticky;left:0;min-width:125px;color:#334155}
+tbody td.col-fix2{position:sticky;left:125px;min-width:240px;box-shadow:2px 0 5px rgba(0,0,0,.08);color:#0f172a}
+tbody tr:hover td{background:#fef2f2}
+tbody tr:hover td.col-fix1,tbody tr:hover td.col-fix2{background:#fee2e2}
+tbody tr.brand-grp-row td,tbody tr.brand-grp-row td.col-fix1,tbody tr.brand-grp-row td.col-fix2,
+tbody tr.brand-grp-row:hover td,tbody tr.brand-grp-row:hover td.col-fix1,tbody tr.brand-grp-row:hover td.col-fix2{background:#e2e8f0;font-weight:900;color:#0f172a}
+tbody tr.brand-grp-row td.col-fix1{color:#991b1b}
+.qty-hi{font-weight:800;color:#15803d;background:#f0fdf4}
+.qty-zero{color:#cbd5e1}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+.brand-pills{display:flex;flex-wrap:wrap;gap:6px}
+.b-chip{border:1px solid var(--bdr);background:#f8fafc;border-radius:8px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;transition:.12s}
+.b-logo{width:22px;height:22px;border-radius:6px;object-fit:contain;background:#fff;border:1px solid rgba(15,23,42,.12);padding:1px;flex-shrink:0}
+.b-logo-fb{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:900;color:#fff;flex-shrink:0;letter-spacing:-.3px}
+.b-chip:hover{border-color:var(--red);background:#fef2f2}
+.b-chip.active{background:var(--red);color:#fff;border-color:var(--red)}
+.b-chip .cnt{background:rgba(15,23,42,.09);padding:1px 6px;border-radius:99px;font-size:10.5px}
+.b-chip.active .cnt{background:rgba(255,255,255,.25)}
+.rec-list{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto}
+.rec-item{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;font-size:12px}
+.rec-badge{background:#dcfce7;color:#166534;font-weight:800;padding:2px 8px;border-radius:99px;font-size:11px}
+.art-click{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(15,23,42,.22);text-underline-offset:2px}
+.art-click:hover{color:#991b1b;text-decoration-color:#dc2626}
+tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{background:#fef9c3!important}
+.toast{position:fixed;bottom:16px;right:16px;background:#0f172a;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600;z-index:99;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media print{.hdr .actions,.btn,.grp-tabs,.filters{display:none!important}.tbl-box{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<div id="lockScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#450a0a,#0f172a);padding:16px">
+  <form id="lockForm" style="background:#fff;padding:24px;border-radius:12px;width:100%;max-width:350px;box-shadow:0 14px 36px rgba(0,0,0,.35);border:1px solid #e2e8f0">
+    <div style="display:inline-block;background:#dc2626;color:#fff;font-weight:900;font-size:13px;padding:4px 9px;border-radius:6px;margin-bottom:10px">erafone</div>
+    <h2 style="font-size:17px;font-weight:800;margin-bottom:4px;color:#0f172a">SPR ERAFONE TANGBAN</h2>
+    <p style="font-size:12px;color:#64748b;margin-bottom:14px">Masukkan password untuk membuka dashboard stok.</p>
+    <input id="passInput" type="password" placeholder="Masukkan password..." autocomplete="current-password" required style="width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;font-size:13px"/>
+    <button type="submit" style="width:100%;padding:9px;border:0;border-radius:8px;background:#dc2626;color:#fff;font-weight:700;font-size:13px;cursor:pointer">Buka Dashboard</button>
+    <div id="passErr" style="color:#dc2626;font-size:11.5px;font-weight:600;margin-top:8px;display:none">Password salah, coba lagi.</div>
+  </form>
+</div>
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand-box">
+      <div class="logo"><span>erafone</span><span class="dot"></span></div>
+      <div class="title-wrap">
+        <h1>SPR ERAFONE TANGBAN</h1>
+        <div class="upd-badge" id="updateInfo">Update Data: Belum ada file diupload</div>
+      </div>
+    </div>
+    <div class="actions">
+      <label class="btn btn-w btn-icon" title="Sumber Excel" aria-label="Sumber Excel">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden/>
+      </label>
+      <label class="btn btn-y btn-icon" title="Sumber JSON" aria-label="Sumber JSON">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <input type="file" id="jsonInput" accept=".json" hidden/>
+      </label>
+      <button class="btn btn-d btn-icon" id="exportJsonBtn" title="Ekspor Data" aria-label="Ekspor Data">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="captureDashboard">
+  <!-- FILTER SECTION -->
+  <section class="card">
+    <div class="sec-top">
+      <div class="sec-title">Filter Stok Area Tangerang</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-d" style="color:#334155;background:#e2e8f0;border:0" id="resetBtn">Reset Filter</button>
+      </div>
+    </div>
+    <div class="filters">
+      <div class="fg"><label>Filter TSH (Search)</label><input type="text" id="fTSH" list="dlTSH" placeholder="Ketik nama TSH..."/><datalist id="dlTSH"></datalist></div>
+      <div class="fg"><label>Filter Toko (Search)</label><input type="text" id="fStore" list="dlStore" placeholder="Ketik nama toko..."/><datalist id="dlStore"></datalist></div>
+      <div class="fg"><label>Filter Brand (Search)</label><input type="text" id="fBrand" list="dlBrand" placeholder="Ketik brand..."/><datalist id="dlBrand"></datalist></div>
+      <div class="fg"><label>Filter Article Description (Search)</label><input type="text" id="fDesc" list="dlDesc" placeholder="Ketik tipe / artikel..."/><datalist id="dlDesc"></datalist></div>
+    </div>
+    <div class="grp-tabs" id="stockGroupTabs">
+      <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
+      <button class="tab-btn active" data-grp="ALL">Semua Stok</button>
+      <button class="tab-btn" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
+      <button class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
+      <button class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
+      <button class="tab-btn" data-grp="STOCK DEMOLIVE">4. STOCK DEMOLIVE</button>
+    </div>
+  </section>
+
+  <!-- KPI SUMMARY -->
+  <div class="kpis">
+    <div class="kpi"><div class="k-lbl">Total Qty Stok</div><div class="k-val" id="kQty">0</div></div>
+    <div class="kpi"><div class="k-lbl">Jumlah Article</div><div class="k-val" id="kArt">0</div></div>
+    <div class="kpi"><div class="k-lbl">Jumlah Toko</div><div class="k-val" id="kStore">0</div></div>
+    <div class="kpi"><div class="k-lbl">Stock Device</div><div class="k-val" id="kDev">0</div></div>
+    <div class="kpi"><div class="k-lbl">Stock Laptop</div><div class="k-val" id="kLap">0</div></div>
+    <div class="kpi"><div class="k-lbl">Stock Accesories</div><div class="k-val" id="kAcc">0</div></div>
+    <div class="kpi"><div class="k-lbl">Stock Demolive</div><div class="k-val" id="kDemo">0</div></div>
+  </div>
+
+  <!-- MAIN PIVOT TABLE (FREEZE PANES: BRAND -> ARTICLE -> ARTICLE DESCRIPTION KE BAWAH, NAMA TOKO & QTY KE SAMPING) -->
+  <section class="card" id="captureTableCard">
+    <div class="sec-top">
+      <div class="sec-title">Tabel Stok per Toko (Brand &amp; Article ke Bawah &bull; Toko &amp; Qty ke Samping)</div>
+      <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="exportPivotExcel()">Export Excel</button>
+    </div>
+    <div class="tbl-box">
+      <table id="pivotTable">
+        <thead id="pivotHead"></thead>
+        <tbody id="pivotBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BOTTOM GRID: TOTAL STOCK DEVICE PER BRAND + REKOMENDASI TOKO -->
+  <div class="grid-2">
+    <section class="card" id="captureBrandCard">
+      <div class="sec-top">
+        <div class="sec-title">TOTAL STOK PERBRAND (Klik untuk Filter)</div>
+      </div>
+      <div class="brand-pills" id="brandDeviceBox"><span style="color:var(--mut)">Belum ada data</span></div>
+    </section>
+
+    <section class="card" id="captureRecCard">
+      <div class="sec-top">
+        <div class="sec-title">Rekomendasi Toko Pengambilan Stok</div>
+        <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi" aria-label="Capture Rekomendasi"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture</span></button>
+      </div>
+      <div id="recHint" style="font-size:11px;color:var(--mut);margin-bottom:8px">Isi filter <b>Article Description</b> (atau filter lain) untuk melihat rekomendasi toko dengan stok terbanyak.</div>
+      <div class="rec-list" id="recList"></div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEVICE_GROUPS = new Set([
+  "MOBILE PHONES-SMARTP","SMARTPHONE-IQOO-SMAR","TABLET-HONOR-TABLETS",
+  "TABLET-TABLETS-APPLE","TABLET-TABLETS-HUAWE","TABLET-TABLETS-INFIN",
+  "TABLET-TABLETS-LENOV","TABLET-TABLETS-MOTOR","TABLET-TABLETS-OPP",
+  "TABLET-TABLETS-REALM","TABLET-TABLETS-SAMSU","TABLET-TABLETS-TECNO",
+  "TABLET-TABLETS-XIAOM"
+]);
+const LAPTOP_GROUPS = new Set([
+  "COMPUTER - LAPTOP -","COMPUTER-LAPTOP-ACER","COMPUTER-LAPTOP-APPL",
+  "COMPUTER-LAPTOP-ASUS","COMPUTER-LAPTOP-HP","COMPUTER-LAPTOP-INFI",
+  "COMPUTER-LAPTOP-LENO","COMPUTER-LAPTOP-ZYRE","COMPUTER-PC-APPLE"
+]);
+
+let rowsData = [];
+let updateLabel = "Belum ada file diupload";
+let activeGroup = "ALL";
+let activeBrandClick = "";
+let selectedArticleDesc = "";
+
+const toast = (msg) => {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.style.display = "block";
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.style.display = "none", 2600);
+};
+
+function isDemoOrLduDesc(artDesc) {
+  const s = String(artDesc || "").trim().toLowerCase();
+  return /\b(demo|ldu)\b/.test(s) || /(?:^|[^a-z0-9])(demo|ldu)(?:[^a-z0-9]|$)/i.test(s) || s.includes("demo") || s.includes("ldu");
+}
+
+function classifyStock(mg2, artDesc) {
+  if (isDemoOrLduDesc(artDesc)) return "STOCK DEMOLIVE";
+  const k = String(mg2 || "").trim().toUpperCase();
+  if (DEVICE_GROUPS.has(k)) return "STOCK DEVICE";
+  if (LAPTOP_GROUPS.has(k)) return "STOCK LAPTOP";
+  return "STOCK ACCESORIES";
+}
+
+function stripLeadingZeros(code) {
+  const s = String(code ?? "").trim();
+  if (!s) return "";
+  const stripped = s.replace(/^0+/, "");
+  return stripped || "0";
+}
+
+function pickCol(row, keys) {
+  const map = {};
+  Object.keys(row).forEach(k => {
+    const cleanKey = String(k).replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (cleanKey && (map[cleanKey] === undefined || map[cleanKey] === "")) {
+      map[cleanKey] = row[k];
+    }
+  });
+  for (const k of keys) {
+    const nk = String(k).replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (map[nk] !== undefined && String(map[nk]).trim() !== "") return map[nk];
+  }
+  return "";
+}
+
+function normalizeRows(rawRows, fileName) {
+  const list = [];
+  for (const r of rawRows) {
+    const artCode = stripLeadingZeros(pickCol(r, ["article","article_code","article code","material","art code","kode artikel"]));
+    const artDesc = String(pickCol(r, ["article description","article_description","material desc","nama barang","artikel"]) || "").replace(/\s+/g, " ").trim();
+    const store = String(pickCol(r, ["name 1","name1","site_desc","site desc","nama toko","store name","toko","site name"]) || "").replace(/\s+/g, " ").trim();
+    const tsh = String(pickCol(r, ["tsh","area","spv"]) || "").replace(/\s+/g, " ").trim();
+    const brand = String(pickCol(r, ["brand name","brand_name","brand","merek"]) || "").replace(/\s+/g, " ").trim();
+    const mg2 = String(pickCol(r, ["material grp desc. 2","material grp desc 2","material_grp_desc_2","mat grp desc 2","mg2"]) || "").replace(/\s+/g, " ").trim();
+    const qtyRaw = pickCol(r, ["quantity","stock","qty","stok","avail stock","available stock","unrestricted"]);
+    const qty = Number(String(qtyRaw ?? 0).replace(/[^0-9.-]/g, "")) || 0;
+    if (!artCode && !artDesc && !store) continue;
+    list.push({
+      c: artCode,
+      d: artDesc,
+      s: store || "UNKNOWN STORE",
+      t: tsh || "-",
+      b: brand || "OTHER",
+      g: classifyStock(mg2, artDesc),
+      q: qty
+    });
+  }
+  const m = (fileName || "").match(/(\d{2})(\d{2})(\d{2})/);
+  const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+  updateLabel = m
+    ? `Data tgl ${m[1]}/${m[2]}/20${m[3]} (Upload: ${nowStr})`
+    : `Update: ${nowStr}`;
+  return list;
+}
+
+function openDB() {
+  return new Promise(res => {
+    if (!window.indexedDB) return res(null);
+    const req = indexedDB.open("SprTangbanDB", 1);
+    req.onupgradeneeded = e => e.target.result.createObjectStore("kv");
+    req.onsuccess = e => res(e.target.result);
+    req.onerror = () => res(null);
+  });
+}
+async function saveState() {
+  const db = await openDB();
+  if (!db) return;
+  const tx = db.transaction("kv", "readwrite");
+  tx.objectStore("kv").put({ rowsData, updateLabel }, "state");
+}
+async function loadDefaultJsonIfAvailable() {
+  try {
+    const resp = await fetch("./spr_tangban_stok.json?v=" + Date.now(), { cache: "no-store" });
+    if (!resp.ok) return false;
+    const parsed = await resp.json();
+    const list = Array.isArray(parsed) ? normalizeRows(parsed, "spr_tangban_stok.json") : (parsed.rowsData || []);
+    if (!Array.isArray(list) || !list.length) return false;
+    rowsData = list;
+    updateLabel = parsed.updateLabel || "Data dari spr_tangban_stok.json";
+    document.getElementById("updateInfo").textContent = updateLabel;
+    fillDatalists();
+    render();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function loadState() {
+  const db = await openDB();
+  let loadedFromDB = false;
+  if (db) {
+    await new Promise(resolve => {
+      const tx = db.transaction("kv", "readonly");
+      const g = tx.objectStore("kv").get("state");
+      g.onsuccess = () => {
+        if (g.result && Array.isArray(g.result.rowsData) && g.result.rowsData.length) {
+          rowsData = g.result.rowsData.map(r => ({
+            ...r,
+            g: isDemoOrLduDesc(r.d) ? "STOCK DEMOLIVE" : (r.g === "STOCK DEMOLIVE" ? classifyStock("", r.d) : r.g)
+          }));
+          updateLabel = g.result.updateLabel || updateLabel;
+          document.getElementById("updateInfo").textContent = updateLabel;
+          fillDatalists();
+          render();
+          loadedFromDB = true;
+        }
+        resolve();
+      };
+      g.onerror = () => resolve();
+    });
+  }
+  await loadDefaultJsonIfAvailable();
+}
+
+document.getElementById("excelInput").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+    const json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+    rowsData = normalizeRows(json, f.name);
+    document.getElementById("updateInfo").textContent = updateLabel;
+    saveState();
+    fillDatalists();
+    render();
+    toast(`Loaded ${rowsData.length.toLocaleString("id-ID")} baris dari ${f.name}`);
+  };
+  reader.readAsArrayBuffer(f);
+});
+
+document.getElementById("jsonInput").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      const rawList = Array.isArray(parsed) ? normalizeRows(parsed, f.name) : (parsed.rowsData || []);
+      rowsData = Array.isArray(parsed) ? rawList : rawList.map(r => ({
+        ...r,
+        g: isDemoOrLduDesc(r.d) ? "STOCK DEMOLIVE" : r.g
+      }));
+      updateLabel = parsed.updateLabel || `JSON: ${f.name}`;
+      document.getElementById("updateInfo").textContent = updateLabel;
+      saveState();
+      fillDatalists();
+      render();
+      toast("Data JSON berhasil dimuat");
+    } catch { toast("Format JSON tidak valid"); }
+  };
+  reader.readAsText(f);
+});
+
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+  if (!rowsData.length) return toast("Belum ada data untuk disimpan");
+  const blob = new Blob([JSON.stringify({ updateLabel, rowsData })], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "spr_tangban_stok.json";
+  a.click();
+  toast("File JSON berhasil diunduh");
+});
+
+function fillDatalists() {
+  const addOpts = (id, arr) => {
+    const dl = document.getElementById(id);
+    dl.innerHTML = [...new Set(arr.filter(Boolean))].sort().slice(0, 500)
+      .map(v => `<option value="${v.replace(/"/g,"&quot;")}"></option>`).join("");
+  };
+  addOpts("dlTSH", rowsData.map(r => r.t));
+  addOpts("dlStore", rowsData.map(r => r.s));
+  addOpts("dlBrand", rowsData.map(r => r.b));
+  addOpts("dlDesc", rowsData.map(r => r.d));
+}
+
+const BRAND_LOGOS = {
+  "HUAWEI": "data:image/png;base64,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",
+  "ITEL": "data:image/png;base64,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",
+  "TECNO": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAFJUlEQVR42u2ZTYwcRxXH/+9VVU/3zI4/sNciWT4sO0LRhkSJCCIHEEQ55AA+BC5ISUDklqAIIXFCRCEg5Y6EIg5w4ABIoFz4CEjBRo4UEQz5OITECCWO7F3sOJDs7Hp7Zrqr3p9DD/busmvHVi6R6mku06/6Vf/qvf+rmmnp/ehCY17wfjXF+9wyQAbIABkgA2SADJABMkAGyAAZIANkgAyQATLANZm/HJxgpz+8EgHA/Z/bAHL7GxN3DGgEAQFUdpzrWgBiQ9iGVHWBCAikEADtlLMrMyOc+iAxAskAgnLJVTiLBmL26UwAEQQ4QTJNTXfXRRcA0UJAXh2AiFgbH7qlvv2Aj0mmidNEgFXQUrFu9r2/utWJ3rc4/fh+N/CiQhLB4ekl+/mr5S0Hxl88JPt6rvQAqYKJyeMn4pEb+LHdzon2vQCWiHHkybfTL/7p19NgT6jvX0yHdksZxAkiZb3F3862T57q0RU7IeyYAZLzfXdot1+dpk/Mh+uHJcBTo8k/RhZNY5p++3b36Kf2AOm5s9NRIwJWTv4cpgtz9VNfqBaGg/P1+IXzUVRVbRoRtH3gpv4n54fnLoxf/HcrGuZC+vR1JeBu2r/2jaPjH9xlX7lxN5COL08uRL2+z9vmK9yGrx9954mXne952w7C7/T0Wuhjz/nHKKjTo59Lj9wxeGNUf+ZXzdm1AoqyVx45DKP/6StrD/yBcBVgECL1v7xYLwz7dbQjv147sTSAF1AhkKJft0jUn52cfOuYoFRMmx/ePX7w5j13frg8uHf1zoWh0T1+YvTIcUXPA/XT9+CujwzvPlQ88arxajUgpj6U3qGFVMGcYLXBSgp+0CPhpBGjCrwIFPAEBSIw9fCkRKZzE+8GPackQShZq9AJqsK7qiorrQ1L640KYtLSSafy5VqkV/QHxXrNN8cmM9UJrrqEBIQZJRlIAnAqXjgxdl6nAuD+xbnFffU7jQHSd+knr4xXpkEEAgkiyWaCJUw29JxEJiNpQaSTq3UJBIOCRDIKELTzyjV2oa1I2LQKXUE+uzx59pz1vUu0wvHsuh8EmQ2/wksHuRhk01W+d/vA5ofvZpONLR/AH8/E7z7TQ6Wz74n3Lk4IGBETVUSFM3heiQYCSKQIRAFSIvne7MRGiYbISz0/kQIz4uAuIoyhEa6FayFIoEC8yHzZ2GTSxrZtmthEoZESDRv1aEQ0dhWlYCKuq8i2qZsGrA8U7Oof3DGf7yoD/UCv2NvTLsNBOG30d2+Mb51PX10c3rhv8p8GAikdfnmy/u0pXV5bWxjOPXXP3ufPt6KqsGnkw38aV37OK4aBF+trEMyrfLDPf9X+6Jn2a4vxO3cMP/vR8ajlh/rlrfv7QPv7U1PYQLC9jP2V1h4S5OhSG7Dy+oUYUQlgpAb3/RfCa6PRzR+QKqgTJLInWIlpab34/G/ilw6v7C21cARMhevGaQo//vvkxHI8tpzEWSTUu+PLk11+5XTdtqi++Qxfemv14C7tB1HBmRGOnV75y5v25Os9VzjboZzkyi/5BNYSMUFFC3dRaibCxmBp08p45wpJUdDGS4eCLkrp0SaYwat67dpLSoZ2FtkgmBqYNh001Gvv6o8SWwTsg0gRQKT/BaJAQS0FCFt2QCO8pwa/Zc5k1J4Tcd0YAAS9Fw2BRCIdqNXWgCDTZaXs352It2ki7A5s21WmEdtm3MgtwzeOvEzA/IMmA2SADJABMkAGyAAZIANkgAyQATJABsgAGSADbLH/Akw5qwhbRSbXAAAAAElFTkSuQmCC",
+  "INFINIX": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAIqklEQVR42u1aa2xcxRU+58zMvXd3vbv2Ztd2zAbHdgwNmISHigoSolEpqgqoqPygNFRFARWoqCpRRFCLREkLIlIlpEopRJF4FSolErSiVXm3QGkQpNA0JmkJhOCI2Bh7/Vjv7n3NzOmPtR03sRNHSgRR99P+uJo739yZM2e+c+ZoMdt2FpzKIDjFccovoIEGGmiggQYaaKCBBj4/iBM1ECKQACQABGAgAiRgXgwTSEyzTuhFgYAELn72X7gdYF6c/WaQ71Dd53gdXUo5VB4zvau94gqnNKytOQYx0SRWXZwUkspjBk+UMwDAuZcmv/G9bLKJAEAIIKrvyaEfEgCAkEACLry86dd/7Xx0Z/fTB3pvvr8VAO57uvjUv1e0FMRC9HoLAHT3ec8On/GD+woAICWQOHw/68Tj2OT6uD96sO3JPT1ty9RiPOcnm9o3v9V1/pqmnlVea1EBwGkrnO4+Vyo8Jt1N0IpzvUJRze+Tx5q3XOhFWONq2WoNUuFZFyYqkxYQk01oLQMAEZbHzIH3o5VfTkgHUllRK5ugZomw/kkhkAQZA0R45gWe0RCF3JSlWbpftft2BdMmQ0AAIbHvogQzvv9OEPqGCKwFYDzjfDeTE3vfDctjGvFwx15wAUggJBjNTS10y8YCMHhJodxD/Ci0T20cR4RbHih89knMFtZvac/mxfNPlB++a3jdz/NLl6sfX3bAGvj+3fmWNkECvQTO0uOI/7Jt6qmNo+2dcsPW017eWn7knpGOHuf6u3Jvv+Bv/ulwULUA8K2bm6+9Pff6M1O73/Tn9SJ5bJdiiAI2GrY9ODJZMkRoGZqy4tu3NV+xLrvh+sH7b4iv/mFLS6t4aP1nOuaRgxoA/Ir1p2xdGUOfjebf/2Zi+ECEiMDgeHjFjc1fvabp+ccnghr7VRsFbC0899hE5PON9+YBWrfcPfK172Suu2PJS78rP3LvCFs+0vyLWoC14CWpf7v/6jNTc9tXX5I4+6KElLDz9drX1zY3F2DHi1VjeNZ366ecLSgPRw7q55+YmEs//Uy32JtJZiisMdK00wuJr2ydlA5ec1vznZvb25erV7aWH92w4OwXXReqxyYxrTlCAc2RXxJAEgAglSUSiGI+tgWpsN5TzqGzPUy7mQS88NuJ/r/7PavdiVHz5AOj1jCJBTX9OApb1vzPb2573VWsAWv4sDnN3cl56YeJjzVw5bqW1Zck974bNhfEunsK0kFrFpRROrr3H/6wUId5+yyaPmtdo+GbN7SsXZ/b+br/q1uHnt08ecnVTTdtKAiJzPNLqlw4GqCYUXGh8Mi0gsShDiRASDz87UyLkPPRCYRCQAAEqRAFIMKVN+auvb35jT9VtvxsNArsnx8bR4Lr7mhBwMd/OeJXLc/n3fPsIzMUe5xMXnz4rxCAV6z2KpP2kw/COScClvW6qSzt2xXGkV2+0nM9/LA/MHr6E8tXuq5HH+wKmKGnz7UW9u8OmXmW3rbMWbJU7usP2ELvuV7pUz16UJ95gWcN7+uPQt8IiWzZGFyxyk1laf97UXlcL3SUT2HgUWQnlRG957nKQeUgCrCajQZrGRGZuR50mUEpBAQdMTMwMzMQYl1DrWWE6ee65YigLrVESATGADPXj6k1M2PaQ8GULRjNe/8ZVibMvCk3zhuD2ULb6c6tG1uLvUoIGB/WfpUdD9MtIpmmKGTHRR0zABgDpcFYSMx3SGYQEoWCKJj+jhBoDSMhM9fFKqjZVEYAgjUch6xcFBIrE8bx0EuRjpl5egGIEFStlyK2cHB//PD6kcGPwun84ujpNCIAw9o7l5xzcWJy1BgL+3dHrz0zZZn3vhNk8xIAPvkwBgAUOLAneuHJsuOim6A44oP7ov43gkxO1KY4qPLooI5jGPtU+xUmAVPjdtcbgXJwsmScBH20O/rDQ5O957k7XqoqF0cHTVhjHTNbsBqGPo7/8XK1o8etTdnWZTKbFzterC5ChRDYgpBYKKpaxZBEZFh+tjvxmVnWq7b/sbLz1Voc8fCBuL1LXb42w8ypDKWytOdtf+ly573tvl9hZiicJj/eHVjGQlHuedNPpsVl301LBWxs/3ZfuXhpl0KA5lbx1nPV8rj5z45AKopDTmWwPG6FhCXtwkshEQiBfsW2dyok5CN0iI7UZiQwmg/ui1JZwRYsQ+Sz0RxWuXuVl86JKGQvRdm8sJaNgc6V7llfSQRV3vmav7RLnXG+o2Pe9bea49HSLpVrFwzY3CZIgDEcBpxdIkqD2mg2mju/pC64LOlXrJAYBRYJlnTIOLJxyB09TjItjWZmTmXFgfejekKxWBltaZU3/aLQs8olQmAwhmf9TyqcHDXJDCkXjWZrQLkYBVwr22xeGM3MUJ00zQUZR+wlcHLMEkEyQ2zYGAh9S4SJNBnNVoOXQmuAAUqDuqmZkmliBkTQMYQ16yaJLe/fE225e6Q0FB8po0e7L5DA7nNcxyVgQASevXkzCIXWsLWACAhgbf2ehSZmmEnudcyIYC1IBcxgDCAAziR5xhzi1u0qnWlzzNqxXhaIQ7t/d1jXjOO+WH6B9B6PKw7MFjzwJBQ8jjdQMVj+XOfQQAMNNNBAAw000MBJgphJVhER5z4QEc6ksLONDZycHcjlcsViERG11u1L24UQANDX11csFmu1mtY6n8+n0+lKpXJSZiAEz1wTEVFKaa09og5JRCSlJCIAkFLWa1PTVQkhxFVXXdXS0jIwMOA4TiqV0lpPTEx0dXUNDQ0hYiKR0Fpv2rRJa31CL1nIzGvWrOns7BweHk6n0wBQKBQGBgaUUmNjY1EUdXZ2jo2NKaW6u7tLpRIApFKpUqlUKBS2bds2Ojo67dkdHR1KKUQMwzCVSgVB4Pt+fcQ64jgeHh4+GQvIZDK5XC6OYyGEMaZubGuttVYIUe9TqVQcx3EcZ2pqSimllJJSDg0NRVF06tdGG/+dbizg/3wB/wUMCjGTZBcudwAAAABJRU5ErkJggg==",
+  "VIVO": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAACj0lEQVR42u3ZT0gXQRQH8O97O7O/n6lo/wTrElFEFiYFCUWIp4KKCE+VlARdwoLwIAV16KIV2aFTRRIEBZE3I6hLdYouER2KCAPrEEqK9fu7Ozuvw88yogj6ib+kNyzLzs7uMh9m3puBpa3dgvlcGPO8KEABClCAAhSgAAX8zwATftERUIACFKAABShAAQqY1Y8yiOYtgAiZHApFMP32gdLxTwC8/7lnuTx2thU3rYsyeTDPNAkgAiLEDlGMKJ6ulrudLu91WZD22TwCDojhPQg+nfJ1NS5f4HTonGNmJkKSgNlZS5kcNS71oYUIxidRKJpUCJFKAJjxOYsDu+PlDThzmepquBAnA73x/ScSmoAJhztcOsT5wbC+hk3gLvbGt+/J5mZubaZMFkEAkPRdldcjtioFL3M+hcSjKkVDD0xLk+xqi999kIN74obFGH4crl3JjQ3BrWGzYxu2tCSjH+XofjeVodjxxiY6cppP9NuuU+bpC3Tt9bGTykwhAUKD8Ulz6YY73onxyWLHdpwc4GIUJN7ZgN6Omut3XXdnYo1rb6V9PcGGNSTiChEFjCiGc8wkgEyHyNzHQOJRX4tHz8L1q4r9PXztjrx8Y2qrkS/6QoRFdRh6GK5eEZ09RhcGaWLKPn+VjLz3N8/5TE6YYU3Sd4Wt4XJigNoPzcIfGu/9kvpkbMJYS96jptolCeULAQCCLKxLxj4FYUhJAu/9sgZvLSAYm6BsnlMhVR4AIHYo5ZbSyFBpOQMEcA7WziTNUgIFYAwCLisFlZ9GZ8r33gMwwfR16Yb91lQ6h3YmjEQqvA78ENPy6+s/VnUzpwAFKEABClCAAhTw95u5qFZHQAEKUIACFKAABShAARUqXwHc5waJ0LxPYwAAAABJRU5ErkJggg==",
+  "OPPO": "data:image/png;base64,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",
+  "SAMSUNG": "data:image/png;base64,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",
+  "APPLE": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAADfElEQVR42u2Zv0srQRDHZ3/EcMkhdkEUMaIIIohgEVS0NEH9A9TGf8BCC9FOsbCx8i9QbAUrG8FSSBMLBSEYGxNQc6JgRJS73X3FvHeEl/fjfLcaw9vtcrebzGd25juzG6KUgkYeFBp8GAADYAAMgAEwAAbAABgAA/A/AEgpPc/Tfvwgn3OgEUIwxhpyB5RSSinGWLFY3NnZeXh4wIeaf+CDhpRSSqmUWltba2lpAYB8Pq+UEkLo+gn4BOvn5+fRWT09PZVKBV81AACm7O7uLgDEYjEAWF1d9Z/UQAppRBCCIHuF0IMDQ1h+vb19TmO43mexvjRCeCrpP/Rdd1CoYDBMzY2ViwWqzdHVxTpkVEpJaUUAF5fX0ulEmOso6ODMVapVLa3t0dHR8fHxx3HKRQKtm13dXXF4/HqVXVWIQyJcrm8vLycTCYty4rH4wMDAxsbG5eXl67r7u/vp9Np27YppZFIpL29fXFxsVwua8lm0GL9+fl5d3d3rXc459Fo9JeO6+3tzeVyvlLVBwDT9P7+Hq2PRCLkx6CUcs6/F0tKGWPVr5qamgBga2srvChBeKFcWVlB63/RqBBCCPm5+FMKAJubm1oqGoRxv1Lq6emptbUV/Rok5VBSJyYm0PrwOUDDKA8AnJ6e3tzcIE9AzQCAhYUFXFK7P5/XzKEpV1dXvl//3voSIqW0bXtwcDD4pn1sN/ry8oKWBV8SjUYty3rvqo8CQJV8VzV8fn7GIqClhv47APovkUgEB8CDwdvb2/HxMSFECFHP8wAqYD6fRwENGA+UUkJIZ2en4zhaOtOwldh13f7+fl/dAzIAwMjISKlUCt9NaChkS0tL2DW8I3ApBYC2trZsNovlvA51wB+zs7OUUiFEcFVRSnHO7+7uYrEYIeE6Yi3N3OTkZPBq4M+cm5sL302EBcAoyuVynHPs2ILIF2PMsqyLi4v6A/gM6+vr1S0dWolUnHMUH3yOc+rfzNWegzOZDGbz7xLafzU1NYWrwjdzeo6U+CWPj48zMzNHR0fo6eHh4Uwmk0gkbm9vDw8Ps9ksTp6ent7b22tubtbSTWi7WlRKoZ4cHBxcX1+nUqlUKlU94eTk5OzsLJlMptNpf/7XuhuttcnzPD94/jzzq1zu+pUVs9a30n+Oyd14t9PmDw4DYAAMgAEwAAbAABgAA2AADID+8Q0VowEVmNMFqQAAAABJRU5ErkJggg=="
+};
+
+function getBrandLogoHtml(brandName) {
+  const raw = String(brandName || "").trim();
+  const k = raw.toUpperCase();
+  for (const key of Object.keys(BRAND_LOGOS)) {
+    if (k === key || k.includes(key)) {
+      return `<img class="b-logo" src="${BRAND_LOGOS[key]}" alt="${raw.replace(/"/g, "&quot;")}"/>`;
+    }
+  }
+  const palette = ["#1e293b", "#1d4ed8", "#047857", "#b91c1c", "#6d28d9", "#c2410c", "#0f766e"];
+  let h = 0;
+  for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
+  const bg = palette[h % palette.length];
+  const abbr = raw.replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "BR";
+  return `<span class="b-logo-fb" style="background:${bg}">${abbr}</span>`;
+}
+
+function getFiltered() {
+  const tsh = document.getElementById("fTSH").value.trim().toLowerCase();
+  const st = document.getElementById("fStore").value.trim().toLowerCase();
+  const br = (activeBrandClick || document.getElementById("fBrand").value).trim().toLowerCase();
+  const ds = document.getElementById("fDesc").value.trim().toLowerCase();
+  return rowsData.filter(r => {
+    if (activeGroup !== "ALL" && r.g !== activeGroup) return false;
+    if (tsh && !r.t.toLowerCase().includes(tsh)) return false;
+    if (st && !r.s.toLowerCase().includes(st)) return false;
+    if (br && r.b.toLowerCase() !== br && !r.b.toLowerCase().includes(br)) return false;
+    if (ds && !r.d.toLowerCase().includes(ds)) return false;
+    return true;
+  });
+}
+
+function render() {
+  const filtered = getFiltered();
+  let totQty = 0, devQty = 0, lapQty = 0, accQty = 0, demoQty = 0;
+  const stores = new Set();
+  const articles = new Map();
+  const brandDev = new Map();
+  const storeRec = new Map();
+
+  const selArtLower = selectedArticleDesc.trim().toLowerCase();
+  for (const r of filtered) {
+    totQty += r.q;
+    if (r.q > 0) stores.add(r.s);
+    brandDev.set(r.b, (brandDev.get(r.b) || 0) + r.q);
+    if (r.g === "STOCK DEMOLIVE") {
+      demoQty += r.q;
+    } else if (r.g === "STOCK DEVICE") {
+      devQty += r.q;
+    } else if (r.g === "STOCK LAPTOP") {
+      lapQty += r.q;
+    } else {
+      accQty += r.q;
+    }
+
+    const aKey = `${r.b}||${r.c}||${r.d}`;
+    if (!articles.has(aKey)) articles.set(aKey, { b: r.b, c: r.c, d: r.d, byStore: new Map(), tot: 0 });
+    const aObj = articles.get(aKey);
+    aObj.byStore.set(r.s, (aObj.byStore.get(r.s) || 0) + r.q);
+    aObj.tot += r.q;
+
+    if (r.q > 0) {
+      if (!selArtLower || r.d.trim().toLowerCase() === selArtLower) {
+        storeRec.set(r.s, (storeRec.get(r.s) || 0) + r.q);
+      }
+    }
+  }
+
+  document.getElementById("kQty").textContent = totQty.toLocaleString("id-ID");
+  document.getElementById("kArt").textContent = articles.size.toLocaleString("id-ID");
+  document.getElementById("kStore").textContent = stores.size.toLocaleString("id-ID");
+  document.getElementById("kDev").textContent = devQty.toLocaleString("id-ID");
+  document.getElementById("kLap").textContent = lapQty.toLocaleString("id-ID");
+  document.getElementById("kAcc").textContent = accQty.toLocaleString("id-ID");
+  document.getElementById("kDemo").textContent = demoQty.toLocaleString("id-ID");
+
+  // Pivot columns: nama toko ke samping + qty stock
+  const colStores = [...new Set(filtered.map(r => r.s))].sort();
+  const headEl = document.getElementById("pivotHead");
+  const bodyEl = document.getElementById("pivotBody");
+
+  headEl.innerHTML = `<tr>
+    <th class="col-fix1">Brand / Article</th>
+    <th class="col-fix2">Article Description</th>
+    <th>Total</th>
+    ${colStores.map(s => `<th>${s}</th>`).join("")}
+  </tr>`;
+
+  // Kelompokkan per Brand -> Article Code & Article Description ke bawah
+  const brandGroups = new Map();
+  for (const r of filtered) {
+    const bName = r.b || "OTHER";
+    if (!brandGroups.has(bName)) brandGroups.set(bName, { brand: bName, tot: 0, byStore: new Map(), arts: new Map() });
+    const bg = brandGroups.get(bName);
+    bg.tot += r.q;
+    bg.byStore.set(r.s, (bg.byStore.get(r.s) || 0) + r.q);
+
+    const aKey = `${r.c}||${r.d}`;
+    if (!bg.arts.has(aKey)) bg.arts.set(aKey, { c: r.c, d: r.d, byStore: new Map(), tot: 0 });
+    const ao = bg.arts.get(aKey);
+    ao.byStore.set(r.s, (ao.byStore.get(r.s) || 0) + r.q);
+    ao.tot += r.q;
+  }
+
+  const sortedBrandsPivot = [...brandGroups.values()].sort((a, b) => b.tot - a.tot);
+  if (!sortedBrandsPivot.length) {
+    bodyEl.innerHTML = `<tr><td colspan="${colStores.length + 3}" style="text-align:center;padding:24px;color:#64748b">Tidak ada data stok sesuai filter</td></tr>`;
+  } else {
+    let htmlRows = "";
+    for (const bg of sortedBrandsPivot) {
+      const bCells = colStores.map(s => {
+        const q = bg.byStore.get(s) || 0;
+        return `<td>${q ? q.toLocaleString("id-ID") : ""}</td>`;
+      }).join("");
+      htmlRows += `<tr class="brand-grp-row">
+        <td class="col-fix1">${bg.brand}</td>
+        <td class="col-fix2">Subtotal ${bg.brand}</td>
+        <td>${bg.tot.toLocaleString("id-ID")}</td>
+        ${bCells}
+      </tr>`;
+
+      const artList = [...bg.arts.values()].sort((a, b) => a.d.localeCompare(b.d, 'id', { sensitivity: 'base' }) || a.c.localeCompare(b.c, 'id', { numeric: true }));
+      for (const a of artList) {
+        const isSel = selectedArticleDesc && a.d.trim().toLowerCase() === selectedArticleDesc.trim().toLowerCase();
+        const encodedDesc = encodeURIComponent(a.d);
+        const cells = colStores.map(s => {
+          const q = a.byStore.get(s) || 0;
+          const cls = q > 0 ? "qty-hi" : "qty-zero";
+          return `<td class="${cls}">${q ? q.toLocaleString("id-ID") : ""}</td>`;
+        }).join("");
+        htmlRows += `<tr class="${isSel ? "art-selected" : ""}">
+          <td class="col-fix1">${a.c}</td>
+          <td class="col-fix2 art-click" title="Klik untuk fokus rekomendasi stok: ${a.d.replace(/"/g,"&quot;")}" onclick="selectArticleByEncoded('${encodedDesc}')">${a.d}</td>
+          <td style="font-weight:800">${a.tot.toLocaleString("id-ID")}</td>
+          ${cells}
+        </tr>`;
+      }
+    }
+    bodyEl.innerHTML = htmlRows;
+  }
+
+  // TOTAL STOK PERBRAND (mengikuti semua filter di atas & semua kategori stok)
+  const bBox = document.getElementById("brandDeviceBox");
+  const bSorted = [...brandDev.entries()].filter(([, q]) => q > 0).sort((a, b) => b[1] - a[1]);
+  if (!bSorted.length) {
+    bBox.innerHTML = `<span style="color:var(--mut)">Tidak ada stok pada filter ini</span>`;
+  } else {
+    bBox.innerHTML = bSorted.map(([b, q]) => {
+      const act = activeBrandClick.toLowerCase() === b.toLowerCase() ? "active" : "";
+      const safeArg = String(b).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return `<div class="b-chip ${act}" onclick="toggleBrand('${safeArg}')">
+        ${getBrandLogoHtml(b)}<span>${b}</span><span class="cnt">${q.toLocaleString("id-ID")}</span>
+      </div>`;
+    }).join("");
+  }
+
+  // Rekomendasi Toko ketika Article Description diklik atau difilter (semua toko yang punya stok > 0)
+  const descVal = (selectedArticleDesc || document.getElementById("fDesc").value).trim();
+  const recList = document.getElementById("recList");
+  const recHint = document.getElementById("recHint");
+  const recSorted = [...storeRec.entries()].filter(([, q]) => q > 0).sort((a, b) => b[1] - a[1]);
+
+  if (!descVal && !activeBrandClick && !document.getElementById("fBrand").value.trim()) {
+    recHint.innerHTML = `Klik salah satu <b>Article Description</b> pada tabel atau ketik di kolom pencarian untuk melihat rekomendasi toko dengan stok terbanyak (${recSorted.length} toko).`;
+  } else if (selectedArticleDesc) {
+    recHint.innerHTML = `Rekomendasi stok untuk artikel terpilih: <b>${selectedArticleDesc}</b> (${recSorted.length} toko) <button type="button" onclick="clearSelectedArticle()" style="margin-left:6px;padding:1px 7px;font-size:10.5px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700">Lepas Pilihan</button>`;
+  } else {
+    recHint.innerHTML = `Rekomendasi toko untuk <b>${descVal || activeBrandClick || document.getElementById("fBrand").value}</b> (${recSorted.length} toko, diurutkan dari stok terbanyak):`;
+  }
+
+  if (!recSorted.length) {
+    recList.innerHTML = `<div style="color:var(--mut);padding:10px">Belum ada toko dengan stok tersedia untuk pilihan ini.</div>`;
+  } else {
+    recList.innerHTML = recSorted.map(([s, q], idx) => `
+      <div class="rec-item">
+        <div><b>#${idx + 1} ${s}</b></div>
+        <span class="rec-badge">Stok: ${q.toLocaleString("id-ID")}</span>
+      </div>
+    `).join("");
+  }
+}
+
+function selectArticleByEncoded(encDesc) {
+  const decoded = decodeURIComponent(encDesc || "").trim();
+  if (!decoded) return;
+  if (selectedArticleDesc.toLowerCase() === decoded.toLowerCase()) {
+    selectedArticleDesc = "";
+    toast("Fokus rekomendasi artikel dilepas");
+  } else {
+    selectedArticleDesc = decoded;
+    toast("Rekomendasi toko disesuaikan: " + decoded);
+  }
+  render();
+}
+
+function clearSelectedArticle() {
+  selectedArticleDesc = "";
+  render();
+}
+
+function toggleBrand(b) {
+  activeBrandClick = activeBrandClick.toLowerCase() === b.toLowerCase() ? "" : b;
+  document.getElementById("fBrand").value = activeBrandClick;
+  render();
+}
+
+document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    activeGroup = btn.dataset.grp;
+    render();
+  });
+});
+
+["fTSH","fStore","fBrand","fDesc"].forEach(id => {
+  document.getElementById(id).addEventListener("input", e => {
+    if (id === "fBrand") activeBrandClick = "";
+    render();
+  });
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  ["fTSH","fStore","fBrand","fDesc"].forEach(id => document.getElementById(id).value = "");
+  activeBrandClick = "";
+  selectedArticleDesc = "";
+  activeGroup = "ALL";
+  document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => x.classList.toggle("active", x.dataset.grp === "ALL"));
+  render();
+});
+
+async function snapEl(elId, fileName) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  toast("Menyiapkan screenshot...");
+
+  const scrollBoxes = [...el.querySelectorAll(".rec-list")];
+  const prevStyles = scrollBoxes.map(box => ({
+    el: box,
+    maxHeight: box.style.maxHeight,
+    overflow: box.style.overflow
+  }));
+  scrollBoxes.forEach(box => {
+    box.style.maxHeight = "none";
+    box.style.overflow = "visible";
+  });
+
+  try {
+    const dataUrl = await htmlToImage.toPng(el, { backgroundColor: "#f1f5f9", pixelRatio: 1.5 });
+    const res = await fetch(dataUrl);
+    const blob = await res.blob();
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        toast("Screenshot disalin ke clipboard (siap paste ke WA) & diunduh!");
+      } catch { toast("Screenshot diunduh!"); }
+    } else { toast("Screenshot diunduh!"); }
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = fileName;
+    a.click();
+  } catch (err) {
+    toast("Gagal screenshot, gunakan Print/SS bawaan browser");
+  } finally {
+    prevStyles.forEach(item => {
+      item.el.style.maxHeight = item.maxHeight;
+      item.el.style.overflow = item.overflow;
+    });
+  }
+}
+
+function exportPivotExcel() {
+  const filtered = getFiltered();
+  if (!filtered.length) return toast("Tidak ada data tabel untuk diexport");
+  const colStores = [...new Set(filtered.map(r => r.s))].sort();
+  const brandGroups = new Map();
+  for (const r of filtered) {
+    const bName = r.b || "OTHER";
+    if (!brandGroups.has(bName)) brandGroups.set(bName, { brand: bName, tot: 0, byStore: new Map(), arts: new Map() });
+    const bg = brandGroups.get(bName);
+    bg.tot += r.q;
+    bg.byStore.set(r.s, (bg.byStore.get(r.s) || 0) + r.q);
+
+    const aKey = `${r.c}||${r.d}`;
+    if (!bg.arts.has(aKey)) bg.arts.set(aKey, { c: r.c, d: r.d, byStore: new Map(), tot: 0 });
+    const ao = bg.arts.get(aKey);
+    ao.byStore.set(r.s, (ao.byStore.get(r.s) || 0) + r.q);
+    ao.tot += r.q;
+  }
+
+  const sortedBrands = [...brandGroups.values()].sort((a, b) => b.tot - a.tot);
+  const sheetRows = [];
+  for (const bg of sortedBrands) {
+    const subRow = { "Brand / Article": bg.brand, "Article Description": `Subtotal ${bg.brand}`, "Total": bg.tot };
+    for (const s of colStores) subRow[s] = bg.byStore.get(s) || 0;
+    sheetRows.push(subRow);
+
+    const artList = [...bg.arts.values()].sort((a, b) => a.d.localeCompare(b.d, 'id', { sensitivity: 'base' }) || a.c.localeCompare(b.c, 'id', { numeric: true }));
+    for (const a of artList) {
+      const row = { "Brand / Article": a.c, "Article Description": a.d, "Total": a.tot };
+      for (const s of colStores) row[s] = a.byStore.get(s) || 0;
+      sheetRows.push(row);
+    }
+  }
+
+  const ws = XLSX.utils.json_to_sheet(sheetRows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Tabel Stok");
+  XLSX.writeFile(wb, "SPR_Tangban_Tabel_Stok.xlsx");
+  toast("File Excel tabel stok berhasil diunduh!");
+}
+
+loadState();
+</script>
+
+<script>
+(function() {
+  const PASS_HASH = "5fe3402d86de148a165d2d113c3f312b3a4d0871b9e38ebc9050c399abb967b1";
+  const SESSION_KEY = "spr_tangban_unlocked_v1";
+  const lockEl = document.getElementById("lockScreen");
+  const appEl = document.getElementById("captureDashboard");
+  const hdrEl = document.querySelector("header.hdr");
+  const formEl = document.getElementById("lockForm");
+  const inputEl = document.getElementById("passInput");
+  const errEl = document.getElementById("passErr");
+
+  function setLocked(locked) {
+    if (lockEl) lockEl.style.display = locked ? "flex" : "none";
+    if (hdrEl) hdrEl.style.display = locked ? "none" : "";
+    if (appEl) appEl.style.display = locked ? "none" : "";
+  }
+
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  if (sessionStorage.getItem(SESSION_KEY) === "1") {
+    setLocked(false);
+  } else {
+    setLocked(true);
+    if (inputEl) setTimeout(() => inputEl.focus(), 50);
+  }
+
+  if (formEl) {
+    formEl.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const digest = await sha256Hex(inputEl.value);
+      if (digest === PASS_HASH) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        if (errEl) errEl.style.display = "none";
+        setLocked(false);
+      } else {
+        if (errEl) errEl.style.display = "block";
+        inputEl.select();
+      }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
