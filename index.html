@@ -78,7 +78,7 @@ tbody tr.brand-grp-row td.col-fix1{color:#991b1b}
 tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{background:#fef9c3!important}
 /* ROTASI APPROVAL FORM */
 .rot-top-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
-.rot-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.rot-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;max-height:360px;overflow-y:auto;padding-right:2px}
 .rot-row{display:grid;grid-template-columns:34px 1fr 110px 34px;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px}
 .rot-idx{font-weight:800;color:#475569;text-align:center;font-size:12px}
 .rot-row input{width:100%;padding:6px 8px;border:1px solid var(--bdr);border-radius:6px;font-size:12px;background:#fff;color:var(--txt)}
@@ -219,7 +219,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
     <div class="sec-top">
       <div class="sec-title">FORM APPROVAL ROTASI BARANG</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="addRotRowBtn">+ Tambah Article (<span id="rotCountLabel">1</span>/10)</button>
+        <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="addRotRowBtn">+ Tambah Article (<span id="rotCountLabel">1</span>/100)</button>
         <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRotFormBtn">Reset Form</button>
       </div>
     </div>
@@ -236,7 +236,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
     </div>
 
     <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px">
-      List Article yang mau di rotasi (Maksimal 10 list &bull; Search Article Description &amp; isi Qty):
+      List Article yang mau di rotasi (Maksimal 100 list &bull; Search Article Description &amp; isi Qty):
     </div>
     <div class="rot-list" id="rotRowsContainer"></div>
 
@@ -294,6 +294,7 @@ let activeBrandClick = "";
 let selectedArticleDesc = "";
 let hideEmptyStores = false;
 let dataSourceMode = "none";
+const MAX_ROT_ITEMS = 100;
 let rotItems = [{ desc: "", qty: "" }];
 
 const toast = (msg) => {
@@ -521,15 +522,15 @@ document.getElementById("exportJsonBtn").addEventListener("click", () => {
 });
 
 function fillDatalists() {
-  const addOpts = (id, arr) => {
+  const addOpts = (id, arr, limit = 5000) => {
     const dl = document.getElementById(id);
-    dl.innerHTML = [...new Set(arr.filter(Boolean))].sort().slice(0, 500)
+    dl.innerHTML = [...new Set(arr.filter(Boolean))].sort().slice(0, limit)
       .map(v => `<option value="${v.replace(/"/g,"&quot;")}"></option>`).join("");
   };
-  addOpts("dlTSH", rowsData.map(r => r.t));
-  addOpts("dlStore", rowsData.map(r => r.s));
-  addOpts("dlBrand", rowsData.map(r => r.b));
-  addOpts("dlDesc", rowsData.map(r => r.d));
+  addOpts("dlTSH", rowsData.map(r => r.t), 500);
+  addOpts("dlStore", rowsData.map(r => r.s), 1000);
+  addOpts("dlBrand", rowsData.map(r => r.b), 500);
+  addOpts("dlDesc", rowsData.map(r => r.d), 5000);
 }
 
 function makeBadgeSvgDataUrl(bg, fg, label, fontSize = 20, letterSpacing = -0.5) {
@@ -853,8 +854,8 @@ function removeRotRow(idx) {
 }
 
 document.getElementById("addRotRowBtn").addEventListener("click", () => {
-  if (rotItems.length >= 10) {
-    return toast("Maksimal 10 list article rotasi");
+  if (rotItems.length >= MAX_ROT_ITEMS) {
+    return toast(`Maksimal ${MAX_ROT_ITEMS} list article rotasi`);
   }
   rotItems.push({ desc: "", qty: "" });
   renderRotRows();
