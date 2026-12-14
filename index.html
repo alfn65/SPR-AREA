@@ -12,9 +12,9 @@
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:13px;line-height:1.4}
 .hdr{background:linear-gradient(135deg,#b91c1c,#dc2626 60%,#7f1d1d);color:#fff;padding:12px 18px;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .hdr-in{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.brand-box{display:flex;align-items:center;gap:10px}
-.logo{background:#fff;color:var(--red);font-weight:900;font-size:18px;padding:5px 10px;border-radius:8px;letter-spacing:-.5px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.logo span.dot{width:8px;height:8px;border-radius:50%;background:#facc15;display:inline-block}
+.brand-box{display:flex;align-items:center;gap:12px}
+.logo-img{height:38px;width:auto;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.18))}
+.lock-logo{height:40px;width:auto;display:block;margin-bottom:10px}
 .title-wrap h1{font-size:17px;font-weight:800;letter-spacing:.3px}
 .upd-badge{font-size:11px;background:rgba(0,0,0,.22);padding:3px 9px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;margin-top:2px}
 .actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -23,6 +23,8 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:v
 .btn-w{background:#fff;color:var(--red-dark)}.btn-w:hover{background:#fee2e2}
 .btn-y{background:#facc15;color:#1e293b}.btn-y:hover{background:#fde047}
 .btn-d{background:rgba(0,0,0,.28);color:#fff;border:1px solid rgba(255,255,255,.25)}.btn-d:hover{background:rgba(0,0,0,.42)}
+.btn-wa{background:#16a34a;color:#fff}.btn-wa:hover{background:#15803d}
+.btn-sm{padding:5px 9px;font-size:11px;border-radius:6px}
 .wrap{max-width:1440px;margin:14px auto;padding:0 14px;display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .sec-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -31,9 +33,12 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:v
 .fg label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
 .fg input,.fg select{width:100%;padding:7px 9px;border:1px solid var(--bdr);border-radius:7px;font-size:12px;background:#f8fafc;color:var(--txt)}
 .fg input:focus,.fg select:focus{outline:2px solid var(--red);background:#fff}
-.grp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;align-items:center}
+.grp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;align-items:center;justify-content:space-between}
+.grp-left{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tab-btn{padding:6px 12px;border-radius:99px;border:1px solid var(--bdr);background:#f8fafc;font-size:11px;font-weight:700;cursor:pointer;color:#334155}
 .tab-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
+.toggle-chip{padding:6px 12px;border-radius:99px;border:1px solid #cbd5e1;background:#f1f5f9;font-size:11px;font-weight:700;cursor:pointer;color:#334155;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.toggle-chip.active{background:#0f766e;color:#fff;border-color:#0f766e}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
 .kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}
 .kpi .k-lbl{font-size:10px;color:var(--mut);font-weight:700;text-transform:uppercase}
@@ -71,6 +76,26 @@ tbody tr.brand-grp-row td.col-fix1{color:#991b1b}
 .art-click{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(15,23,42,.22);text-underline-offset:2px}
 .art-click:hover{color:#991b1b;text-decoration-color:#dc2626}
 tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{background:#fef9c3!important}
+/* ROTASI APPROVAL FORM */
+.rot-top-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+.rot-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.rot-row{display:grid;grid-template-columns:34px 1fr 110px 34px;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px}
+.rot-idx{font-weight:800;color:#475569;text-align:center;font-size:12px}
+.rot-row input{width:100%;padding:6px 8px;border:1px solid var(--bdr);border-radius:6px;font-size:12px;background:#fff;color:var(--txt)}
+.rot-row input:focus{outline:2px solid var(--red)}
+.rot-del{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:6px;height:30px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.rot-del:hover{background:#fee2e2}
+.rot-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid #e2e8f0}
+.rot-summary-box{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rot-total-pill{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:7px 12px;border-radius:8px;font-weight:800;font-size:12.5px}
+.rot-do-wrap{display:flex;align-items:center;gap:8px}
+.rot-do-wrap label{font-size:11px;font-weight:800;color:#334155;text-transform:uppercase;white-space:nowrap}
+.rot-do-wrap input{padding:7px 10px;border:1px solid var(--bdr);border-radius:7px;font-size:12px;background:#f8fafc;min-width:180px}
+@media (max-width:600px){
+  .rot-row{grid-template-columns:28px 1fr 84px 30px;gap:6px;padding:6px}
+  .rot-do-wrap{width:100%}
+  .rot-do-wrap input{flex:1;min-width:0}
+}
 .toast{position:fixed;bottom:16px;right:16px;background:#0f172a;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600;z-index:99;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 @media print{.hdr .actions,.btn,.grp-tabs,.filters{display:none!important}.tbl-box{max-height:none;overflow:visible}}
 </style>
@@ -78,7 +103,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
 <body>
 <div id="lockScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#450a0a,#0f172a);padding:16px">
   <form id="lockForm" style="background:#fff;padding:24px;border-radius:12px;width:100%;max-width:350px;box-shadow:0 14px 36px rgba(0,0,0,.35);border:1px solid #e2e8f0">
-    <div style="display:inline-block;background:#dc2626;color:#fff;font-weight:900;font-size:13px;padding:4px 9px;border-radius:6px;margin-bottom:10px">erafone</div>
+    <img id="lockErafoneLogo" class="lock-logo" alt="erafone"/>
     <h2 style="font-size:17px;font-weight:800;margin-bottom:4px;color:#0f172a">SPR ERAFONE TANGBAN</h2>
     <p style="font-size:12px;color:#64748b;margin-bottom:14px">Masukkan password untuk membuka dashboard stok.</p>
     <input id="passInput" type="password" placeholder="Masukkan password..." autocomplete="current-password" required style="width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;font-size:13px"/>
@@ -89,13 +114,17 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
 <header class="hdr">
   <div class="hdr-in">
     <div class="brand-box">
-      <div class="logo"><span>erafone</span><span class="dot"></span></div>
+      <img id="hdrErafoneLogo" class="logo-img" alt="erafone"/>
       <div class="title-wrap">
         <h1>SPR ERAFONE TANGBAN</h1>
         <div class="upd-badge" id="updateInfo">Update Data: Belum ada file diupload</div>
       </div>
     </div>
     <div class="actions">
+      <button class="btn btn-d" id="syncJsonBtn" type="button" title="Paksa Sync JSON dari GitHub">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <span>Sync JSON</span>
+      </button>
       <label class="btn btn-w btn-icon" title="Sumber Excel" aria-label="Sumber Excel">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden/>
@@ -115,7 +144,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
   <!-- FILTER SECTION -->
   <section class="card">
     <div class="sec-top">
-      <div class="sec-title">Filter Stok Area Tangerang</div>
+      <div class="sec-title">FILTER STOK</div>
       <div style="display:flex;gap:6px">
         <button class="btn btn-d" style="color:#334155;background:#e2e8f0;border:0" id="resetBtn">Reset Filter</button>
       </div>
@@ -127,12 +156,17 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
       <div class="fg"><label>Filter Article Description (Search)</label><input type="text" id="fDesc" list="dlDesc" placeholder="Ketik tipe / artikel..."/><datalist id="dlDesc"></datalist></div>
     </div>
     <div class="grp-tabs" id="stockGroupTabs">
-      <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
-      <button class="tab-btn active" data-grp="ALL">Semua Stok</button>
-      <button class="tab-btn" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
-      <button class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
-      <button class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
-      <button class="tab-btn" data-grp="STOCK DEMOLIVE">4. STOCK DEMOLIVE</button>
+      <div class="grp-left">
+        <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
+        <button class="tab-btn active" data-grp="ALL">Semua Stok</button>
+        <button class="tab-btn" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
+        <button class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
+        <button class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
+        <button class="tab-btn" data-grp="STOCK DEMOLIVE">4. STOCK DEMOLIVE</button>
+      </div>
+      <button type="button" class="toggle-chip" id="hideEmptyStoresBtn" title="Sembunyikan kolom toko yang stoknya 0 pada hasil filter">
+        <span>Stok &gt; 0 Saja (Hide Toko Kosong)</span>
+      </button>
     </div>
   </section>
 
@@ -150,7 +184,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
   <!-- MAIN PIVOT TABLE (FREEZE PANES: BRAND -> ARTICLE -> ARTICLE DESCRIPTION KE BAWAH, NAMA TOKO & QTY KE SAMPING) -->
   <section class="card" id="captureTableCard">
     <div class="sec-top">
-      <div class="sec-title">Tabel Stok per Toko (Brand &amp; Article ke Bawah &bull; Toko &amp; Qty ke Samping)</div>
+      <div class="sec-title">Tabel Stok per Toko</div>
       <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="exportPivotExcel()">Export Excel</button>
     </div>
     <div class="tbl-box">
@@ -179,11 +213,67 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
       <div class="rec-list" id="recList"></div>
     </section>
   </div>
+
+  <!-- FORM APPROVAL ROTASI BARANG -->
+  <section class="card" id="rotasiApprovalSection">
+    <div class="sec-top">
+      <div class="sec-title">FORM APPROVAL ROTASI BARANG</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="addRotRowBtn">+ Tambah Article (<span id="rotCountLabel">1</span>/10)</button>
+        <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRotFormBtn">Reset Form</button>
+      </div>
+    </div>
+
+    <div class="rot-top-grid">
+      <div class="fg">
+        <label>Dari Toko</label>
+        <input type="text" id="rotFromStore" list="dlStore" placeholder="Cari nama toko asal..."/>
+      </div>
+      <div class="fg">
+        <label>Ke Toko</label>
+        <input type="text" id="rotToStore" list="dlStore" placeholder="Cari nama toko tujuan..."/>
+      </div>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px">
+      List Article yang mau di rotasi (Maksimal 10 list &bull; Search Article Description &amp; isi Qty):
+    </div>
+    <div class="rot-list" id="rotRowsContainer"></div>
+
+    <div class="rot-foot">
+      <div class="rot-summary-box">
+        <div class="rot-total-pill">Total Qty Barang Diminta: <span id="rotTotalQty">0</span></div>
+        <div class="rot-do-wrap">
+          <label for="rotNoDO">Nomor DO</label>
+          <input type="text" id="rotNoDO" placeholder="Ketik nomor DO manual..."/>
+        </div>
+      </div>
+      <button type="button" class="btn btn-wa" id="copyRotWaBtn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Copy ke Whatsapp</span>
+      </button>
+    </div>
+  </section>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
+const ERAFONE_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="248" height="84" viewBox="0 0 248 84">` +
+  `<path d="M12 14L236 6l6 62-230 8z" fill="#ffffff"/>` +
+  `<text x="26" y="54" fill="#dc2626" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="37" font-weight="800" letter-spacing="-1.2">erafone</text>` +
+  `<g stroke="#f59e0b" stroke-width="4.2" stroke-linecap="round">` +
+  `<line x1="176" y1="26" x2="171" y2="17"/>` +
+  `<line x1="191" y1="22" x2="192" y2="12"/>` +
+  `<line x1="205" y1="27" x2="212" y2="19"/>` +
+  `<line x1="214" y1="39" x2="224" y2="36"/>` +
+  `<line x1="213" y1="53" x2="223" y2="57"/>` +
+  `</g></svg>`
+);
+document.getElementById("hdrErafoneLogo").src = ERAFONE_LOGO_URI;
+document.getElementById("lockErafoneLogo").src = ERAFONE_LOGO_URI;
+
 const DEVICE_GROUPS = new Set([
   "MOBILE PHONES-SMARTP","SMARTPHONE-IQOO-SMAR","TABLET-HONOR-TABLETS",
   "TABLET-TABLETS-APPLE","TABLET-TABLETS-HUAWE","TABLET-TABLETS-INFIN",
@@ -202,7 +292,9 @@ let updateLabel = "Belum ada file diupload";
 let activeGroup = "ALL";
 let activeBrandClick = "";
 let selectedArticleDesc = "";
-let hasLocalData = false;
+let hideEmptyStores = false;
+let dataSourceMode = "none";
+let rotItems = [{ desc: "", qty: "" }];
 
 const toast = (msg) => {
   const el = document.getElementById("toast");
@@ -284,38 +376,62 @@ function openDB() {
     req.onerror = () => res(null);
   });
 }
+
 async function saveState() {
-  hasLocalData = true;
   const db = await openDB();
   if (!db) return;
   const tx = db.transaction("kv", "readwrite");
-  tx.objectStore("kv").put({ rowsData, updateLabel, updatedAt: Date.now() }, "state");
+  tx.objectStore("kv").put({ rowsData, updateLabel, dataSourceMode, updatedAt: Date.now() }, "state");
 }
-async function loadDefaultJsonIfAvailable() {
+
+async function fetchRemoteJson({ force = false, silent = false } = {}) {
   try {
-    const resp = await fetch("./spr_tangban_stok.json?v=" + Date.now(), { cache: "no-store" });
-    if (!resp.ok) return false;
+    const url = `./spr_tangban_stok.json?_t=${Date.now()}&_r=${Math.random().toString(36).slice(2, 7)}`;
+    const resp = await fetch(url, { cache: "no-store" });
+    if (!resp.ok) {
+      if (!silent) toast("Gagal mengambil spr_tangban_stok.json dari GitHub");
+      return false;
+    }
     const parsed = await resp.json();
-    const list = Array.isArray(parsed) ? normalizeRows(parsed, "spr_tangban_stok.json") : (parsed.rowsData || []);
-    if (!Array.isArray(list) || !list.length) return false;
+    const rawList = Array.isArray(parsed) ? normalizeRows(parsed, "spr_tangban_stok.json") : (parsed.rowsData || []);
+    const list = Array.isArray(rawList)
+      ? rawList.map(r => ({
+          ...r,
+          g: isDemoOrLduDesc(r.d) ? "STOCK DEMOLIVE" : (r.g === "STOCK DEMOLIVE" ? classifyStock("", r.d) : r.g)
+        }))
+      : [];
+    if (!list.length) {
+      if (!silent) toast("File JSON di GitHub kosong");
+      return false;
+    }
+    const remoteLabel = (!Array.isArray(parsed) && parsed.updateLabel) || "Data dari spr_tangban_stok.json";
+    const isDifferent = remoteLabel !== updateLabel || rowsData.length !== list.length;
+
+    if (!force && dataSourceMode === "manual" && rowsData.length) {
+      return false;
+    }
+    if (!force && !isDifferent && rowsData.length) {
+      return true;
+    }
+
     rowsData = list;
-    updateLabel = parsed.updateLabel || "Data dari spr_tangban_stok.json";
+    updateLabel = remoteLabel;
+    dataSourceMode = "remote";
+    activeBrandClick = "";
+    selectedArticleDesc = "";
     document.getElementById("updateInfo").textContent = updateLabel;
+    await saveState();
     fillDatalists();
     render();
+    if (!silent) toast("Data tersinkronisasi dari JSON GitHub!");
     return true;
   } catch (e) {
+    if (!silent) toast("Koneksi gagal saat sync JSON");
     return false;
   }
 }
 
 async function loadState() {
-  if (hasLocalData && rowsData.length) {
-    document.getElementById("updateInfo").textContent = updateLabel;
-    fillDatalists();
-    render();
-    return;
-  }
   const db = await openDB();
   let loadedFromDB = false;
   if (db) {
@@ -329,7 +445,7 @@ async function loadState() {
             g: isDemoOrLduDesc(r.d) ? "STOCK DEMOLIVE" : (r.g === "STOCK DEMOLIVE" ? classifyStock("", r.d) : r.g)
           }));
           updateLabel = g.result.updateLabel || updateLabel;
-          hasLocalData = true;
+          dataSourceMode = g.result.dataSourceMode || "manual";
           loadedFromDB = true;
           document.getElementById("updateInfo").textContent = updateLabel;
           fillDatalists();
@@ -340,10 +456,13 @@ async function loadState() {
       g.onerror = () => resolve();
     });
   }
-  if (!loadedFromDB) {
-    await loadDefaultJsonIfAvailable();
-  }
+  await fetchRemoteJson({ force: !loadedFromDB, silent: true });
 }
+
+document.getElementById("syncJsonBtn").addEventListener("click", () => {
+  toast("Menyinkronkan data JSON dari GitHub...");
+  fetchRemoteJson({ force: true, silent: false });
+});
 
 document.getElementById("excelInput").addEventListener("change", e => {
   const f = e.target.files[0];
@@ -353,6 +472,7 @@ document.getElementById("excelInput").addEventListener("change", e => {
     const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
     const json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
     rowsData = normalizeRows(json, f.name);
+    dataSourceMode = "manual";
     activeBrandClick = "";
     selectedArticleDesc = "";
     document.getElementById("updateInfo").textContent = updateLabel;
@@ -377,6 +497,7 @@ document.getElementById("jsonInput").addEventListener("change", e => {
         g: isDemoOrLduDesc(r.d) ? "STOCK DEMOLIVE" : r.g
       }));
       updateLabel = parsed.updateLabel || `JSON: ${f.name}`;
+      dataSourceMode = "manual";
       activeBrandClick = "";
       selectedArticleDesc = "";
       document.getElementById("updateInfo").textContent = updateLabel;
@@ -472,6 +593,16 @@ function getFiltered() {
   });
 }
 
+function getVisibleStores(filtered) {
+  const allStores = [...new Set(filtered.map(r => r.s))].sort();
+  if (!hideEmptyStores) return allStores;
+  const storeTotals = new Map();
+  for (const r of filtered) {
+    storeTotals.set(r.s, (storeTotals.get(r.s) || 0) + r.q);
+  }
+  return allStores.filter(s => (storeTotals.get(s) || 0) > 0);
+}
+
 function render() {
   const filtered = getFiltered();
   let totQty = 0, devQty = 0, lapQty = 0, accQty = 0, demoQty = 0;
@@ -516,7 +647,7 @@ function render() {
   document.getElementById("kAcc").textContent = accQty.toLocaleString("id-ID");
   document.getElementById("kDemo").textContent = demoQty.toLocaleString("id-ID");
 
-  const colStores = [...new Set(filtered.map(r => r.s))].sort();
+  const colStores = getVisibleStores(filtered);
   const headEl = document.getElementById("pivotHead");
   const bodyEl = document.getElementById("pivotBody");
 
@@ -642,6 +773,13 @@ function toggleBrand(b) {
   render();
 }
 
+document.getElementById("hideEmptyStoresBtn").addEventListener("click", function() {
+  hideEmptyStores = !hideEmptyStores;
+  this.classList.toggle("active", hideEmptyStores);
+  toast(hideEmptyStores ? "Toko dengan stok 0 disembunyikan dari tabel" : "Semua toko pada hasil filter ditampilkan");
+  render();
+});
+
 document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => x.classList.remove("active"));
@@ -662,10 +800,125 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   ["fTSH","fStore","fBrand","fDesc"].forEach(id => document.getElementById(id).value = "");
   activeBrandClick = "";
   selectedArticleDesc = "";
+  hideEmptyStores = false;
+  document.getElementById("hideEmptyStoresBtn").classList.remove("active");
   activeGroup = "ALL";
   document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => x.classList.toggle("active", x.dataset.grp === "ALL"));
   render();
 });
+
+/* ROTASI BARANG APPROVAL LOGIC */
+function calcRotTotal() {
+  const sum = rotItems.reduce((acc, item) => acc + (Number(item.qty) || 0), 0);
+  document.getElementById("rotTotalQty").textContent = sum.toLocaleString("id-ID");
+  document.getElementById("rotCountLabel").textContent = rotItems.length;
+  return sum;
+}
+
+function renderRotRows() {
+  const container = document.getElementById("rotRowsContainer");
+  container.innerHTML = rotItems.map((item, idx) => {
+    const safeDesc = String(item.desc || "").replace(/"/g, "&quot;");
+    const safeQty = item.qty === "" ? "" : String(item.qty).replace(/"/g, "&quot;");
+    return `
+      <div class="rot-row">
+        <div class="rot-idx">${idx + 1}.</div>
+        <input type="text" list="dlDesc" placeholder="Cari Article Description..." value="${safeDesc}" oninput="updateRotItem(${idx}, 'desc', this.value)"/>
+        <input type="number" min="0" step="1" placeholder="Qty" value="${safeQty}" oninput="updateRotItem(${idx}, 'qty', this.value)"/>
+        <button type="button" class="rot-del" title="Hapus baris" onclick="removeRotRow(${idx})">&times;</button>
+      </div>
+    `;
+  }).join("");
+  calcRotTotal();
+}
+
+function updateRotItem(idx, field, val) {
+  if (!rotItems[idx]) return;
+  if (field === "qty") {
+    const cleaned = String(val).replace(/[^0-9]/g, "");
+    rotItems[idx].qty = cleaned === "" ? "" : Number(cleaned);
+    calcRotTotal();
+  } else {
+    rotItems[idx].desc = val;
+  }
+}
+
+function removeRotRow(idx) {
+  if (rotItems.length <= 1) {
+    rotItems = [{ desc: "", qty: "" }];
+  } else {
+    rotItems.splice(idx, 1);
+  }
+  renderRotRows();
+}
+
+document.getElementById("addRotRowBtn").addEventListener("click", () => {
+  if (rotItems.length >= 10) {
+    return toast("Maksimal 10 list article rotasi");
+  }
+  rotItems.push({ desc: "", qty: "" });
+  renderRotRows();
+});
+
+document.getElementById("clearRotFormBtn").addEventListener("click", () => {
+  document.getElementById("rotFromStore").value = "";
+  document.getElementById("rotToStore").value = "";
+  document.getElementById("rotNoDO").value = "";
+  rotItems = [{ desc: "", qty: "" }];
+  renderRotRows();
+  toast("Form approval rotasi direset");
+});
+
+document.getElementById("copyRotWaBtn").addEventListener("click", async () => {
+  const fromStore = document.getElementById("rotFromStore").value.trim() || "-";
+  const toStore = document.getElementById("rotToStore").value.trim() || "-";
+  const noDO = document.getElementById("rotNoDO").value.trim() || "-";
+
+  const filledArticles = rotItems
+    .map(it => ({ desc: String(it.desc || "").trim(), qty: Number(it.qty) || 0 }))
+    .filter(it => it.desc || it.qty > 0);
+
+  if (!filledArticles.length) {
+    return toast("Isi minimal 1 article & qty terlebih dahulu");
+  }
+
+  const totalQty = filledArticles.reduce((acc, it) => acc + it.qty, 0);
+  const articleLines = filledArticles
+    .map((it, i) => `${i + 1}. ${it.desc || "-"} : ${it.qty.toLocaleString("id-ID")}`)
+    .join("\n");
+
+  const waText = [
+    "Dear Pak,",
+    "",
+    "Mohon Approval Rotasi Barang Berikut",
+    `Dari Toko : ${fromStore}`,
+    `Ke Toko : ${toStore}`,
+    "Article",
+    articleLines,
+    `Total : ${totalQty.toLocaleString("id-ID")}`,
+    "",
+    `Nomor DO : ${noDO}`,
+    "",
+    "Terimakasih"
+  ].join("\n");
+
+  try {
+    await navigator.clipboard.writeText(waText);
+    toast("Template rotasi berhasil disalin ke clipboard untuk WhatsApp!");
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = waText;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    toast("Template rotasi berhasil disalin ke clipboard untuk WhatsApp!");
+  }
+});
+
+renderRotRows();
 
 async function snapEl(elId, fileName) {
   const el = document.getElementById(elId);
@@ -710,7 +963,7 @@ async function snapEl(elId, fileName) {
 function exportPivotExcel() {
   const filtered = getFiltered();
   if (!filtered.length) return toast("Tidak ada data tabel untuk diexport");
-  const colStores = [...new Set(filtered.map(r => r.s))].sort();
+  const colStores = getVisibleStores(filtered);
   const brandGroups = new Map();
   for (const r of filtered) {
     const bName = r.b || "OTHER";
