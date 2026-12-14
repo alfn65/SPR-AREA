@@ -121,20 +121,12 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
       </div>
     </div>
     <div class="actions">
-      <button class="btn btn-d" id="syncJsonBtn" type="button" title="Paksa Sync JSON dari GitHub">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-        <span>Sync JSON</span>
-      </button>
-      <label class="btn btn-w btn-icon" title="Sumber Excel" aria-label="Sumber Excel">
+      <label class="btn btn-w btn-icon" title="Upload Excel" aria-label="Upload Excel">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden/>
       </label>
-      <label class="btn btn-y btn-icon" title="Sumber JSON" aria-label="Sumber JSON">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <input type="file" id="jsonInput" accept=".json" hidden/>
-      </label>
-      <button class="btn btn-d btn-icon" id="exportJsonBtn" title="Ekspor Data" aria-label="Ekspor Data">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <button class="btn btn-y btn-icon" id="exportJsonBtn" type="button" title="Download JSON" aria-label="Download JSON">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </button>
     </div>
   </div>
@@ -390,7 +382,7 @@ async function fetchRemoteJson({ force = false, silent = false } = {}) {
     const url = `./spr_tangban_stok.json?_t=${Date.now()}&_r=${Math.random().toString(36).slice(2, 7)}`;
     const resp = await fetch(url, { cache: "no-store" });
     if (!resp.ok) {
-      if (!silent) toast("Gagal mengambil spr_tangban_stok.json dari GitHub");
+      if (!silent) toast("Gagal mengambil data dari GitHub");
       return false;
     }
     const parsed = await resp.json();
@@ -424,17 +416,16 @@ async function fetchRemoteJson({ force = false, silent = false } = {}) {
     await saveState();
     fillDatalists();
     render();
-    if (!silent) toast("Data tersinkronisasi dari JSON GitHub!");
+    if (!silent) toast("Data tersinkronisasi dari GitHub!");
     return true;
   } catch (e) {
-    if (!silent) toast("Koneksi gagal saat sync JSON");
+    if (!silent) toast("Koneksi gagal saat sinkronisasi data");
     return false;
   }
 }
 
 async function loadState() {
   const db = await openDB();
-  let loadedFromDB = false;
   if (db) {
     await new Promise(resolve => {
       const tx = db.transaction("kv", "readonly");
@@ -447,7 +438,6 @@ async function loadState() {
           }));
           updateLabel = g.result.updateLabel || updateLabel;
           dataSourceMode = g.result.dataSourceMode || "manual";
-          loadedFromDB = true;
           document.getElementById("updateInfo").textContent = updateLabel;
           fillDatalists();
           render();
@@ -457,13 +447,8 @@ async function loadState() {
       g.onerror = () => resolve();
     });
   }
-  await fetchRemoteJson({ force: !loadedFromDB, silent: true });
+  await fetchRemoteJson({ force: true, silent: true });
 }
-
-document.getElementById("syncJsonBtn").addEventListener("click", () => {
-  toast("Menyinkronkan data JSON dari GitHub...");
-  fetchRemoteJson({ force: true, silent: false });
-});
 
 document.getElementById("excelInput").addEventListener("change", e => {
   const f = e.target.files[0];
@@ -485,34 +470,8 @@ document.getElementById("excelInput").addEventListener("change", e => {
   reader.readAsArrayBuffer(f);
 });
 
-document.getElementById("jsonInput").addEventListener("change", e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try {
-      const parsed = JSON.parse(ev.target.result);
-      const rawList = Array.isArray(parsed) ? normalizeRows(parsed, f.name) : (parsed.rowsData || []);
-      rowsData = Array.isArray(parsed) ? rawList : rawList.map(r => ({
-        ...r,
-        g: isDemoOrLduDesc(r.d) ? "STOCK DEMOLIVE" : r.g
-      }));
-      updateLabel = parsed.updateLabel || `JSON: ${f.name}`;
-      dataSourceMode = "manual";
-      activeBrandClick = "";
-      selectedArticleDesc = "";
-      document.getElementById("updateInfo").textContent = updateLabel;
-      saveState();
-      fillDatalists();
-      render();
-      toast("Data JSON berhasil dimuat");
-    } catch { toast("Format JSON tidak valid"); }
-  };
-  reader.readAsText(f);
-});
-
 document.getElementById("exportJsonBtn").addEventListener("click", () => {
-  if (!rowsData.length) return toast("Belum ada data untuk disimpan");
+  if (!rowsData.length) return toast("Belum ada data untuk diunduh");
   const blob = new Blob([JSON.stringify({ updateLabel, rowsData })], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
