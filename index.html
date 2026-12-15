@@ -703,12 +703,34 @@ function getTshStockMap() {
   return map;
 }
 
-function getDdItems(providerType, queryStr) {
+function getArticleStockMap(ignoreDescFilter = false) {
+  const tsh = document.getElementById("fTSH").value;
+  const st = document.getElementById("fStore").value;
+  const br = activeBrandClick || document.getElementById("fBrand").value;
+  const ds = ignoreDescFilter ? "" : document.getElementById("fDesc").value;
+
+  const map = new Map();
+  for (const r of rowsData) {
+    if (!r.d) continue;
+    if (activeGroup !== "ALL" && r.g !== activeGroup) continue;
+    if (!matchTokens(r.t, tsh)) continue;
+    if (!matchTokens(r.s, st)) continue;
+    if (!matchTokens(r.b, br)) continue;
+    if (!matchTokens(r.d, ds)) continue;
+    const key = r.d.trim().toLowerCase();
+    map.set(key, (map.get(key) || 0) + (Number(r.q) || 0));
+  }
+  return map;
+}
+
+function getDdItems(providerType, queryStr, inputEl = null) {
   const rawQ = String(queryStr || "").trim().toLowerCase();
   const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
 
   if (providerType === "article") {
     if (!articleCatalog.length) return [];
+    const isFilterArticleInput = inputEl && inputEl.id === "fDesc";
+    const qtyMap = getArticleStockMap(Boolean(isFilterArticleInput));
     const list = tokens.length
       ? articleCatalog.filter(it => {
           const hay = it.d.toLowerCase();
@@ -716,13 +738,12 @@ function getDdItems(providerType, queryStr) {
         })
       : articleCatalog.slice(0, 80);
     return list.map(it => {
-      const isDev = it.g === "STOCK DEVICE";
-      const isLap = it.g === "STOCK LAPTOP";
+      const qty = qtyMap.get(it.d.trim().toLowerCase()) || 0;
       return {
         value: it.d,
-        isDev,
-        tag: isDev ? "DEVICE" : (isLap ? "LAPTOP" : (it.g === "STOCK DEMOLIVE" ? "DEMO" : "ACC")),
-        tagCls: isDev ? "tag-dev" : (isLap ? "tag-lap" : "tag-other")
+        isDev: false,
+        tag: `Stok: ${qty.toLocaleString("id-ID")}`,
+        tagCls: "tag-stk"
       };
     });
   }
@@ -761,8 +782,8 @@ function getDdItems(providerType, queryStr) {
   return filtered.map(v => ({
     value: v,
     isDev: false,
-    tag: providerType === "brand" ? "BRAND" : (providerType === "store" ? "TOKO" : "TSH"),
-    tagCls: "tag-other"
+    tag: "",
+    tagCls: ""
   }));
 }
 
@@ -774,7 +795,7 @@ function renderDd(inputEl) {
     return;
   }
 
-  const items = getDdItems(activeDdProvider, inputEl.value);
+  const items = getDdItems(activeDdProvider, inputEl.value, inputEl);
   if (!items.length) {
     ddMenu.innerHTML = `<div class="dd-item" style="color:#64748b;cursor:default">Tidak ada hasil yang cocok</div>`;
     positionDd(inputEl);
@@ -785,7 +806,7 @@ function renderDd(inputEl) {
   ddMenu.innerHTML = items.map((it, idx) => `
     <div class="dd-item ${it.isDev ? "is-dev" : ""}" data-idx="${idx}">
       <span class="dd-name">${it.value.replace(/</g,"&lt;")}</span>
-      <span class="dd-tag ${it.tagCls}">${it.tag}</span>
+      ${it.tag ? `<span class="dd-tag ${it.tagCls}">${it.tag}</span>` : ""}
     </div>
   `).join("");
 
@@ -1101,7 +1122,7 @@ function render() {
     }).join("");
   }
 
-  if (ddMenu.style.display === "block" && activeDdInput && activeDdProvider === "rec_tsh") {
+  if (ddMenu.style.display === "block" && activeDdInput && (activeDdProvider === "rec_tsh" || activeDdProvider === "article")) {
     renderDd(activeDdInput);
   }
 }
