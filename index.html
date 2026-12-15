@@ -78,7 +78,7 @@ tbody tr.brand-grp-row td.col-fix1{color:#991b1b}
 .qty-hi{font-weight:800;color:#15803d;background:#f0fdf4}
 .qty-zero{color:#cbd5e1}
 .tbl-more-bar{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;font-size:11.5px;color:#475569}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
 .brand-pills{display:flex;flex-wrap:wrap;gap:6px}
 .b-chip{border:1px solid var(--bdr);background:#f8fafc;border-radius:8px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700}
 .b-logo{width:22px;height:22px;border-radius:5px;object-fit:contain;background:#fff;border:1px solid rgba(15,23,42,.12);padding:1px;flex-shrink:0}
@@ -90,7 +90,7 @@ tbody tr.brand-grp-row td.col-fix1{color:#991b1b}
 .rec-tsh-bar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .rec-tsh-bar .fg{flex:1;margin:0}
 .rec-tsh-bar .fg input{padding:6px 9px;font-size:11.5px}
-.rec-list{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto;-webkit-overflow-scrolling:touch}
+.rec-list{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto;-webkit-overflow-scrolling:touch}
 .rec-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;font-size:12px}
 .rec-sub{font-size:10.5px;color:var(--mut);font-weight:600;margin-top:1px}
 .rec-badge{background:#dcfce7;color:#166534;font-weight:800;padding:2px 8px;border-radius:99px;font-size:11px;white-space:nowrap}
@@ -110,24 +110,24 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
 .tag-other{background:#f1f5f9;color:#475569}
 .tag-stk{background:#dcfce7;color:#166534}
 /* ROTASI APPROVAL FORM */
-.rot-top-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
-.rot-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;max-height:360px;overflow-y:auto;padding-right:2px}
-.rot-row{display:grid;grid-template-columns:34px 1fr 110px 34px;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px}
+.rot-top-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+.rot-list{display:flex;flex-direction:column;gap:7px;margin-bottom:10px;max-height:240px;overflow-y:auto;padding-right:2px}
+.rot-row{display:grid;grid-template-columns:30px 1fr 90px 30px;gap:6px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px}
 .rot-idx{font-weight:800;color:#475569;text-align:center;font-size:12px}
 .rot-row input{width:100%;padding:6px 8px;border:1px solid var(--bdr);border-radius:6px;font-size:12px;background:#fff;color:var(--txt)}
 .rot-row input:focus{outline:2px solid var(--red)}
 .rot-del{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:6px;height:30px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .rot-del:hover{background:#fee2e2}
-.rot-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid #e2e8f0}
-.rot-summary-box{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.rot-total-pill{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:7px 12px;border-radius:8px;font-weight:800;font-size:12.5px}
-.rot-do-wrap{display:flex;align-items:center;gap:8px}
-.rot-do-wrap label{font-size:11px;font-weight:800;color:#334155;text-transform:uppercase;white-space:nowrap}
-.rot-do-wrap input{padding:7px 10px;border:1px solid var(--bdr);border-radius:7px;font-size:12px;background:#f8fafc;min-width:180px}
+.rot-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid #e2e8f0}
+.rot-summary-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rot-total-pill{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:6px 10px;border-radius:8px;font-weight:800;font-size:12px}
+.rot-do-wrap{display:flex;align-items:center;gap:6px}
+.rot-do-wrap label{font-size:10.5px;font-weight:800;color:#334155;text-transform:uppercase;white-space:nowrap}
+.rot-do-wrap input{padding:6px 9px;border:1px solid var(--bdr);border-radius:7px;font-size:12px;background:#f8fafc;width:150px}
 @media (max-width:600px){
-  .rot-row{grid-template-columns:28px 1fr 84px 30px;gap:6px;padding:6px}
+  .rot-row{grid-template-columns:26px 1fr 76px 28px;gap:5px;padding:6px}
   .rot-do-wrap{width:100%}
-  .rot-do-wrap input{flex:1;min-width:0}
+  .rot-do-wrap input{flex:1;width:auto;min-width:0}
 }
 .toast{position:fixed;bottom:16px;right:16px;background:#0f172a;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600;z-index:99;display:none;box-shadow:0 4px 12px rgba(0,0,0,.22)}
 @media print{.hdr .actions,.btn,.grp-tabs,.filters,.tbl-more-bar,.dd-menu,.rec-tsh-bar{display:none!important}.tbl-box{max-height:none;overflow:visible}}
@@ -170,7 +170,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
 </header>
 
 <div class="wrap" id="captureDashboard">
-  <!-- FILTER SECTION -->
+  <!-- 1. FILTER SECTION -->
   <section class="card">
     <div class="sec-top">
       <div class="sec-title">FILTER STOK</div>
@@ -180,27 +180,27 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
     </div>
     <div class="filters">
       <div class="fg">
-        <label>Filter TSH (Search)</label>
-        <div class="search-wrap"><input type="text" id="fTSH" autocomplete="off" placeholder="Ketik nama TSH..."/></div>
+        <label>🔍 MAU CARI BARANG APA ? Ketik aja disini</label>
+        <div class="search-wrap"><input type="text" id="fDesc" autocomplete="off" placeholder="Ketik tipe / artikel..."/></div>
       </div>
       <div class="fg">
-        <label>Filter Toko (Search)</label>
-        <div class="search-wrap"><input type="text" id="fStore" autocomplete="off" placeholder="Ketik nama toko..."/></div>
-      </div>
-      <div class="fg">
-        <label>Filter Brand (Search)</label>
+        <label>Filter Brand</label>
         <div class="search-wrap"><input type="text" id="fBrand" autocomplete="off" placeholder="Ketik brand..."/></div>
       </div>
       <div class="fg">
-        <label>Filter Article Description (Search)</label>
-        <div class="search-wrap"><input type="text" id="fDesc" autocomplete="off" placeholder="Ketik tipe / artikel..."/></div>
+        <label>Filter TSH</label>
+        <div class="search-wrap"><input type="text" id="fTSH" autocomplete="off" placeholder="Ketik nama TSH..."/></div>
+      </div>
+      <div class="fg">
+        <label>Filter Toko</label>
+        <div class="search-wrap"><input type="text" id="fStore" autocomplete="off" placeholder="Ketik nama toko..."/></div>
       </div>
     </div>
     <div class="grp-tabs" id="stockGroupTabs">
       <div class="grp-left">
         <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
-        <button class="tab-btn active" data-grp="ALL">Semua Stok</button>
-        <button class="tab-btn" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
+        <button class="tab-btn" data-grp="ALL">Semua Stok</button>
+        <button class="tab-btn active" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
         <button class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
         <button class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
         <button class="tab-btn" data-grp="STOCK DEMOLIVE">4. STOCK DEMOLIVE</button>
@@ -219,7 +219,65 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
     <div class="kpi"><div class="k-lbl">Stock Demolive</div><div class="k-val" id="kDemo">0</div></div>
   </div>
 
-  <!-- MAIN PIVOT TABLE -->
+  <!-- 2. REKOMENDASI TOKO PENGAMBILAN STOK (KIRI) & FORM APPROVAL ROTASI BARANG (KANAN) -->
+  <div class="grid-2">
+    <section class="card" id="captureRecCard">
+      <div class="sec-top">
+        <div class="sec-title">Rekomendasi Toko Pengambilan Stok</div>
+        <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi HD" aria-label="Capture Rekomendasi HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture</span></button>
+      </div>
+      <div class="rec-tsh-bar">
+        <div class="fg">
+          <div class="search-wrap"><input type="text" id="recTSH" autocomplete="off" placeholder="Filter Area TSH (semua area)..."/></div>
+        </div>
+        <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRecTshBtn">Semua TSH</button>
+      </div>
+      <div id="recHint" style="font-size:11px;color:var(--mut);margin-bottom:8px">Isi filter <b>Article Description</b> (atau filter lain) untuk melihat rekomendasi toko dengan stok terbanyak.</div>
+      <div class="rec-list" id="recList"></div>
+    </section>
+
+    <section class="card" id="rotasiApprovalSection">
+      <div class="sec-top">
+        <div class="sec-title">FORM APPROVAL ROTASI BARANG</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="addRotRowBtn">+ Tambah Article (<span id="rotCountLabel">1</span>/100)</button>
+          <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRotFormBtn">Reset Form</button>
+        </div>
+      </div>
+
+      <div class="rot-top-grid">
+        <div class="fg">
+          <label>Dari Toko</label>
+          <div class="search-wrap"><input type="text" id="rotFromStore" autocomplete="off" placeholder="Cari nama toko asal..."/></div>
+        </div>
+        <div class="fg">
+          <label>Ke Toko</label>
+          <div class="search-wrap"><input type="text" id="rotToStore" autocomplete="off" placeholder="Cari nama toko tujuan..."/></div>
+        </div>
+      </div>
+
+      <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px">
+        List Article yang mau di rotasi (Maksimal 100 list &bull; Search Article Description &amp; isi Qty):
+      </div>
+      <div class="rot-list" id="rotRowsContainer"></div>
+
+      <div class="rot-foot">
+        <div class="rot-summary-box">
+          <div class="rot-total-pill">Total Qty Barang Diminta: <span id="rotTotalQty">0</span></div>
+          <div class="rot-do-wrap">
+            <label for="rotNoDO">Nomor DO</label>
+            <input type="text" id="rotNoDO" placeholder="Ketik nomor DO manual..."/>
+          </div>
+        </div>
+        <button type="button" class="btn btn-wa" id="copyRotWaBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy ke Whatsapp</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. TABEL STOK PER TOKO -->
   <section class="card" id="captureTableCard">
     <div class="sec-top">
       <div class="sec-title">Tabel Stok per Toko</div>
@@ -237,70 +295,12 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
     </div>
   </section>
 
-  <!-- BOTTOM GRID: TOTAL STOCK DEVICE PER BRAND + REKOMENDASI TOKO -->
-  <div class="grid-2">
-    <section class="card" id="captureBrandCard">
-      <div class="sec-top">
-        <div class="sec-title">TOTAL STOK PERBRAND (Klik untuk Filter)</div>
-      </div>
-      <div class="brand-pills" id="brandDeviceBox"><span style="color:var(--mut)">Belum ada data</span></div>
-    </section>
-
-    <section class="card" id="captureRecCard">
-      <div class="sec-top">
-        <div class="sec-title">Rekomendasi Toko Pengambilan Stok</div>
-        <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi" aria-label="Capture Rekomendasi"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture</span></button>
-      </div>
-      <div class="rec-tsh-bar">
-        <div class="fg">
-          <div class="search-wrap"><input type="text" id="recTSH" autocomplete="off" placeholder="Filter Area TSH (semua area)..."/></div>
-        </div>
-        <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRecTshBtn">Semua TSH</button>
-      </div>
-      <div id="recHint" style="font-size:11px;color:var(--mut);margin-bottom:8px">Isi filter <b>Article Description</b> (atau filter lain) untuk melihat rekomendasi toko dengan stok terbanyak.</div>
-      <div class="rec-list" id="recList"></div>
-    </section>
-  </div>
-
-  <!-- FORM APPROVAL ROTASI BARANG -->
-  <section class="card" id="rotasiApprovalSection">
+  <!-- 4. TOTAL STOK PERBRAND -->
+  <section class="card" id="captureBrandCard">
     <div class="sec-top">
-      <div class="sec-title">FORM APPROVAL ROTASI BARANG</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="addRotRowBtn">+ Tambah Article (<span id="rotCountLabel">1</span>/100)</button>
-        <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRotFormBtn">Reset Form</button>
-      </div>
+      <div class="sec-title">TOTAL STOK PERBRAND (Klik untuk Filter)</div>
     </div>
-
-    <div class="rot-top-grid">
-      <div class="fg">
-        <label>Dari Toko</label>
-        <div class="search-wrap"><input type="text" id="rotFromStore" autocomplete="off" placeholder="Cari nama toko asal..."/></div>
-      </div>
-      <div class="fg">
-        <label>Ke Toko</label>
-        <div class="search-wrap"><input type="text" id="rotToStore" autocomplete="off" placeholder="Cari nama toko tujuan..."/></div>
-      </div>
-    </div>
-
-    <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px">
-      List Article yang mau di rotasi (Maksimal 100 list &bull; Search Article Description &amp; isi Qty):
-    </div>
-    <div class="rot-list" id="rotRowsContainer"></div>
-
-    <div class="rot-foot">
-      <div class="rot-summary-box">
-        <div class="rot-total-pill">Total Qty Barang Diminta: <span id="rotTotalQty">0</span></div>
-        <div class="rot-do-wrap">
-          <label for="rotNoDO">Nomor DO</label>
-          <input type="text" id="rotNoDO" placeholder="Ketik nomor DO manual..."/>
-        </div>
-      </div>
-      <button type="button" class="btn btn-wa" id="copyRotWaBtn">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span>Copy ke Whatsapp</span>
-      </button>
-    </div>
+    <div class="brand-pills" id="brandDeviceBox"><span style="color:var(--mut)">Belum ada data</span></div>
   </section>
 </div>
 
@@ -414,13 +414,14 @@ const LAPTOP_GROUPS = new Set([
   "COMPUTER-LAPTOP-LENO","COMPUTER-LAPTOP-ZYRE","COMPUTER-PC-APPLE"
 ]);
 
+const DEFAULT_GROUP = "STOCK DEVICE";
 let rowsData = [];
 let articleCatalog = [];
 let tshCatalog = [];
 let storeCatalog = [];
 let brandCatalog = [];
 let updateLabel = "Belum ada file diupload";
-let activeGroup = "ALL";
+let activeGroup = DEFAULT_GROUP;
 let activeBrandClick = "";
 let selectedArticleDesc = "";
 let dataSourceMode = "none";
@@ -901,7 +902,6 @@ function getVisibleStores(filtered) {
 
 function hasActiveFilter() {
   return Boolean(
-    activeGroup !== "ALL" ||
     activeBrandClick ||
     selectedArticleDesc ||
     document.getElementById("recTSH").value.trim() ||
@@ -1140,6 +1140,9 @@ document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(btn => {
     document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => x.classList.remove("active"));
     btn.classList.add("active");
     activeGroup = btn.dataset.grp;
+    if (activeGroup === "ALL") {
+      showAllTableRows = false;
+    }
     render();
   });
 });
@@ -1178,8 +1181,8 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   selectedArticleDesc = "";
   showAllTableRows = false;
   hideDd();
-  activeGroup = "ALL";
-  document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => x.classList.toggle("active", x.dataset.grp === "ALL"));
+  activeGroup = DEFAULT_GROUP;
+  document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => x.classList.toggle("active", x.dataset.grp === DEFAULT_GROUP));
   render();
 });
 
@@ -1300,7 +1303,7 @@ renderRotRows();
 async function snapEl(elId, fileName) {
   const el = document.getElementById(elId);
   if (!el || typeof htmlToImage === "undefined") return toast("Fitur capture belum siap");
-  toast("Menyiapkan screenshot...");
+  toast("Menyiapkan screenshot HD...");
 
   const scrollBoxes = [...el.querySelectorAll(".rec-list")];
   const prevStyles = scrollBoxes.map(box => ({
@@ -1314,15 +1317,20 @@ async function snapEl(elId, fileName) {
   });
 
   try {
-    const dataUrl = await htmlToImage.toPng(el, { backgroundColor: "#f1f5f9", pixelRatio: 1.25 });
+    const dataUrl = await htmlToImage.toPng(el, {
+      backgroundColor: "#f1f5f9",
+      pixelRatio: 3,
+      skipFonts: false,
+      cacheBust: true
+    });
     const res = await fetch(dataUrl);
     const blob = await res.blob();
     if (navigator.clipboard && window.ClipboardItem) {
       try {
         await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        toast("Screenshot disalin ke clipboard (siap paste ke WA) & diunduh!");
-      } catch { toast("Screenshot diunduh!"); }
-    } else { toast("Screenshot diunduh!"); }
+        toast("Screenshot HD disalin ke clipboard & diunduh!");
+      } catch { toast("Screenshot HD diunduh!"); }
+    } else { toast("Screenshot HD diunduh!"); }
     const a = document.createElement("a");
     a.href = dataUrl;
     a.download = fileName;
