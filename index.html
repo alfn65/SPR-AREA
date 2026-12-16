@@ -22,6 +22,11 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:v
 .brand-box{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 auto}
 .logo-img{height:40px;width:40px;border-radius:10px;object-fit:cover;display:block;flex-shrink:0;border:1.5px solid rgba(255,255,255,.35);box-shadow:0 2px 6px rgba(0,0,0,.22)}
 .lock-logo{height:48px;width:48px;border-radius:12px;object-fit:cover;display:block;margin-bottom:10px;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.pass-wrap{position:relative;margin-bottom:10px}
+.pass-wrap input{width:100%;padding:9px 40px 9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#f8fafc;color:#0f172a}
+.pass-wrap input:focus{outline:2px solid #dc2626;background:#fff}
+.eye-btn{position:absolute;top:50%;right:8px;transform:translateY(-50%);border:0;background:transparent;cursor:pointer;font-size:16px;line-height:1;padding:4px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#475569}
+.eye-btn:hover{background:#f1f5f9}
 .title-wrap{min-width:0}
 .title-wrap h1{font-size:17px;font-weight:800;letter-spacing:.3px;line-height:1.2}
 .upd-badge{font-size:11px;background:rgba(0,0,0,.22);padding:3px 9px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;margin-top:3px;max-width:100%}
@@ -35,7 +40,7 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:v
   .btn-icon{padding:6px 8px}
 }
 .actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.btn{border:0;border-radius:7px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.12s}
+.btn{border:0;border-radius:7px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.12s;text-decoration:none}
 .btn-icon{padding:7px 9px;justify-content:center}
 .btn-w{background:#fff;color:var(--red-dark)}.btn-w:hover{background:#fee2e2}
 .btn-y{background:#facc15;color:#1e293b}.btn-y:hover{background:#fde047}
@@ -78,6 +83,18 @@ tbody tr.brand-grp-row td.col-fix1{color:#991b1b}
 .qty-hi{font-weight:800;color:#15803d;background:#f0fdf4}
 .qty-zero{color:#cbd5e1}
 .tbl-more-bar{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;font-size:11.5px;color:#475569}
+/* PROMO ERASPACE TABLE */
+.promo-sub{font-size:11px;color:var(--mut);margin-bottom:8px}
+.promo-tbl-wrap{overflow:auto;max-height:360px;border:1px solid var(--bdr);border-radius:8px;background:#fff;-webkit-overflow-scrolling:touch}
+.promo-tbl{border-collapse:collapse;width:100%;min-width:760px;font-size:12px}
+.promo-tbl thead th{position:sticky;top:0;background:#991b1b;color:#fff;font-weight:700;padding:8px 10px;text-align:left;border-bottom:2px solid #7f1d1d;white-space:nowrap;z-index:10}
+.promo-tbl tbody td{padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:left;white-space:normal;vertical-align:top}
+.promo-tbl tbody tr:hover td{background:#fef2f2}
+.price-strike{text-decoration:line-through;color:#94a3b8;font-size:11px;display:block}
+.price-promo{font-weight:800;color:#15803d;font-size:12.5px}
+.promo-pill{display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:99px;padding:2px 8px;font-size:10.5px;font-weight:800}
+.promo-link{display:inline-flex;align-items:center;gap:4px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}
+.promo-link:hover{background:#dbeafe}
 .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
 .brand-pills{display:flex;flex-wrap:wrap;gap:6px}
 .b-chip{border:1px solid var(--bdr);background:#f8fafc;border-radius:8px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700}
@@ -130,7 +147,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
   .rot-do-wrap input{flex:1;width:auto;min-width:0}
 }
 .toast{position:fixed;bottom:16px;right:16px;background:#0f172a;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600;z-index:99;display:none;box-shadow:0 4px 12px rgba(0,0,0,.22)}
-@media print{.hdr .actions,.btn,.grp-tabs,.filters,.tbl-more-bar,.dd-menu,.rec-tsh-bar{display:none!important}.tbl-box{max-height:none;overflow:visible}}
+@media print{.hdr .actions,.btn,.grp-tabs,.filters,.tbl-more-bar,.dd-menu,.rec-tsh-bar{display:none!important}.tbl-box,.promo-tbl-wrap{max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -139,8 +156,11 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
     <img id="lockErafoneLogo" class="lock-logo" alt="erafone"/>
     <h2 style="font-size:17px;font-weight:800;margin-bottom:4px;color:#0f172a">SPR ERAFONE TANGBAN</h2>
     <p style="font-size:12px;color:#64748b;margin-bottom:14px">Masukkan password untuk membuka dashboard stok.</p>
-    <input id="passInput" type="password" placeholder="Masukkan password..." autocomplete="current-password" required style="width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;font-size:13px"/>
-    <button type="submit" style="width:100%;padding:9px;border:0;border-radius:8px;background:#dc2626;color:#fff;font-weight:700;font-size:13px;cursor:pointer">Buka Dashboard</button>
+    <div class="pass-wrap">
+      <input id="passInput" type="password" placeholder="Masukkan password..." autocomplete="current-password" required/>
+      <button type="button" class="eye-btn" id="togglePassBtn" title="Lihat / Sembunyikan Password" aria-label="Lihat / Sembunyikan Password">👁️</button>
+    </div>
+    <button type="submit" style="width:100%;padding:9px;border:0;border-radius:8px;background:#dc2626;color:#fff;font-weight:700;font-size:13px;cursor:pointer;letter-spacing:.4px">LOGIN</button>
     <div id="passErr" style="color:#dc2626;font-size:11.5px;font-weight:600;margin-top:8px;display:none">Password salah, coba lagi.</div>
   </form>
 </div>
@@ -154,15 +174,15 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
       </div>
     </div>
     <div class="actions">
-      <button class="btn btn-w" id="installPwaBtn" type="button" style="display:none" title="Install ke Desktop / Chrome">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="8 12 12 16 16 12"/><line x1="12" y1="8" x2="12" y2="16"/></svg>
-        <span>Install</span>
+      <button class="btn btn-w" id="installPwaBtn" type="button" style="display:none" title="Unduh Aplikasi SPR ke Desktop / Chrome">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span>Unduh Aplikasi SPR</span>
       </button>
-      <label class="btn btn-w btn-icon" title="Upload Excel" aria-label="Upload Excel">
+      <label class="btn btn-w btn-icon" title="Upload Excel Stok" aria-label="Upload Excel Stok">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden/>
       </label>
-      <button class="btn btn-y btn-icon" id="exportJsonBtn" type="button" title="Download JSON" aria-label="Download JSON">
+      <button class="btn btn-y btn-icon" id="exportJsonBtn" type="button" title="Download JSON Stok" aria-label="Download JSON Stok">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </button>
     </div>
@@ -199,12 +219,44 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
     <div class="grp-tabs" id="stockGroupTabs">
       <div class="grp-left">
         <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
-        <button class="tab-btn" data-grp="ALL">Semua Stok</button>
+        <button class="tab-btn" data-grp="ALL">SEMUA STOK</button>
         <button class="tab-btn active" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
         <button class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
         <button class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
         <button class="tab-btn" data-grp="STOCK DEMOLIVE">4. STOCK DEMOLIVE</button>
       </div>
+    </div>
+  </section>
+
+  <!-- TABEL PROMO ERASPACE (SINKRON DENGAN PENCARIAN ATAS) -->
+  <section class="card" id="promoEraspaceCard">
+    <div class="sec-top">
+      <div class="sec-title">Harga &amp; Promo Eraspace.com</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <span style="font-size:11px;color:var(--mut)" id="promoMetaInfo">Sumber: eraspace_promo.json</span>
+        <label class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" title="Upload Excel atau JSON Promo Eraspace">
+          <span>Upload Promo</span>
+          <input type="file" id="promoFileInput" accept=".xlsx,.xls,.csv,.json" hidden/>
+        </label>
+        <a class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="openEraspaceSearchLink" href="https://eraspace.com" target="_blank" rel="noopener noreferrer">Buka Eraspace.com ↗</a>
+      </div>
+    </div>
+    <div class="promo-sub" id="promoFilterHint">Sinkron otomatis dengan kolom <b>MAU CARI BARANG APA ?</b> &amp; <b>Filter Brand</b> di atas.</div>
+    <div class="promo-tbl-wrap">
+      <table class="promo-tbl">
+        <thead>
+          <tr>
+            <th>Nama Produk</th>
+            <th>Harga</th>
+            <th>Promo / Potongan</th>
+            <th>Detail Produk</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="promoTableBody">
+          <tr><td colspan="5" style="text-align:center;padding:18px;color:#64748b">Memuat data promo Eraspace...</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -366,7 +418,7 @@ document.getElementById("appleTouchIcon").href = ERAFONE_LOGO_URI;
       deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
       if (choice && choice.outcome === "accepted") {
-        toast("SPR ERAFONE TANGBAN sedang di-install ke desktop!");
+        toast("Aplikasi SPR sedang diunduh ke desktop!");
       }
       deferredPrompt = null;
       installBtn.style.display = "none";
@@ -402,6 +454,7 @@ document.getElementById("appleTouchIcon").href = ERAFONE_LOGO_URI;
 })();
 
 const DEVICE_GROUPS = new Set([
+  "MBLPHNS-ITEL-MBLPHNS",
   "MOBILE PHONES-SMARTP","SMARTPHONE-IQOO-SMAR","TABLET-HONOR-TABLETS",
   "TABLET-TABLETS-APPLE","TABLET-TABLETS-HUAWE","TABLET-TABLETS-INFIN",
   "TABLET-TABLETS-LENOV","TABLET-TABLETS-MOTOR","TABLET-TABLETS-OPP",
@@ -416,6 +469,8 @@ const LAPTOP_GROUPS = new Set([
 
 const DEFAULT_GROUP = "STOCK DEVICE";
 let rowsData = [];
+let promoData = [];
+let promoUpdatedLabel = "";
 let articleCatalog = [];
 let tshCatalog = [];
 let storeCatalog = [];
@@ -450,12 +505,27 @@ function isDemoOrLduDesc(artDesc) {
   return /\b(demo|ldu)\b/.test(s) || /(?:^|[^a-z0-9])(demo|ldu)(?:[^a-z0-9]|$)/i.test(s) || s.includes("demo") || s.includes("ldu");
 }
 
-function classifyStock(mg2, artDesc) {
+function isItelDevice(mg2, artDesc, brand) {
+  const m = String(mg2 || "").trim().toUpperCase().replace(/\s+/g, "");
+  const b = String(brand || "").trim().toUpperCase();
+  const d = String(artDesc || "").trim().toUpperCase();
+  return m.includes("MBLPHNS-ITEL") || m.includes("ITEL-MBLPHNS") || b === "ITEL" || /\bITEL\b/.test(d);
+}
+
+function classifyStock(mg2, artDesc, brand = "") {
   if (isDemoOrLduDesc(artDesc)) return "STOCK DEMOLIVE";
+  if (isItelDevice(mg2, artDesc, brand)) return "STOCK DEVICE";
   const k = String(mg2 || "").trim().toUpperCase();
   if (DEVICE_GROUPS.has(k)) return "STOCK DEVICE";
   if (LAPTOP_GROUPS.has(k)) return "STOCK LAPTOP";
   return "STOCK ACCESORIES";
+}
+
+function resolveRowGroup(r) {
+  if (isDemoOrLduDesc(r.d)) return "STOCK DEMOLIVE";
+  if (isItelDevice(r.mg2, r.d, r.b)) return "STOCK DEVICE";
+  if (r.g === "STOCK DEMOLIVE") return classifyStock(r.mg2, r.d, r.b);
+  return r.g || classifyStock(r.mg2, r.d, r.b);
 }
 
 function groupPriority(g) {
@@ -532,7 +602,8 @@ function normalizeRows(rawRows, fileName) {
       s: store || "UNKNOWN STORE",
       t: tsh || "-",
       b: brand || "OTHER",
-      g: classifyStock(mg2, artDesc),
+      mg2,
+      g: classifyStock(mg2, artDesc, brand),
       q: qty
     });
   }
@@ -542,6 +613,27 @@ function normalizeRows(rawRows, fileName) {
     ? `Data tgl ${m[1]}/${m[2]}/20${m[3]} (Upload: ${nowStr})`
     : `Update: ${nowStr}`;
   return list;
+}
+
+function normalizePromoRows(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  return rawList.map(r => {
+    const name = String(pickCol(r, ["name","nama produk","nama_produk","produk","product","article description","title"]) || r.name || "").trim();
+    const normalPrice = String(pickCol(r, ["normalprice","normal_price","harga normal","harga_normal","harga","price"]) || r.normalPrice || "-").trim();
+    const promoPrice = String(pickCol(r, ["promoprice","promo_price","harga promo","harga_promo","special_price","final_price"]) || r.promoPrice || normalPrice || "-").trim();
+    const promoInfo = String(pickCol(r, ["promoinfo","promo_info","promo","potongan","diskon","discount","keterangan promo"]) || r.promoInfo || "-").trim();
+    const detail = String(pickCol(r, ["detail","detail produk","detail_produk","spesifikasi","deskripsi","description"]) || r.detail || "-").trim();
+    const url = String(pickCol(r, ["url","link","product_url"]) || r.url || "").trim();
+    if (!name) return null;
+    return {
+      name,
+      normalPrice: normalPrice || "-",
+      promoPrice: promoPrice || normalPrice || "-",
+      promoInfo: promoInfo || "-",
+      detail: detail || "-",
+      url: url || `https://eraspace.com/katalog?q=${encodeURIComponent(name)}`
+    };
+  }).filter(Boolean);
 }
 
 function openDB() {
@@ -562,7 +654,7 @@ async function saveState() {
 }
 
 function applyLoadedData(list, label, mode, silentToast = false) {
-  rowsData = list;
+  rowsData = list.map(r => ({ ...r, g: resolveRowGroup(r) }));
   updateLabel = label;
   dataSourceMode = mode;
   activeBrandClick = "";
@@ -572,6 +664,25 @@ function applyLoadedData(list, label, mode, silentToast = false) {
   document.getElementById("updateInfo").textContent = updateLabel;
   render();
   if (!silentToast) toast("Data tersinkronisasi dari GitHub!");
+}
+
+async function fetchPromoJson() {
+  try {
+    const url = `./eraspace_promo.json?_t=${Date.now()}`;
+    const resp = await fetch(url, { cache: "no-store" });
+    if (!resp.ok) {
+      renderPromoTable();
+      return;
+    }
+    const parsed = await resp.json();
+    const rawItems = Array.isArray(parsed) ? parsed : (parsed.items || parsed.rowsData || []);
+    promoData = normalizePromoRows(rawItems);
+    promoUpdatedLabel = (!Array.isArray(parsed) && parsed.updatedAt) ? `Update: ${parsed.updatedAt}` : "Sumber: eraspace_promo.json";
+    document.getElementById("promoMetaInfo").textContent = promoUpdatedLabel;
+    renderPromoTable();
+  } catch (_) {
+    renderPromoTable();
+  }
 }
 
 async function fetchRemoteJson({ force = false, silent = false } = {}) {
@@ -587,10 +698,7 @@ async function fetchRemoteJson({ force = false, silent = false } = {}) {
     const parsed = await resp.json();
     const rawList = Array.isArray(parsed) ? normalizeRows(parsed, "spr_tangban_stok.json") : (parsed.rowsData || []);
     const list = Array.isArray(rawList)
-      ? rawList.map(r => ({
-          ...r,
-          g: isDemoOrLduDesc(r.d) ? "STOCK DEMOLIVE" : (r.g === "STOCK DEMOLIVE" ? classifyStock("", r.d) : r.g)
-        }))
+      ? rawList.map(r => ({ ...r, g: resolveRowGroup(r) }))
       : [];
     if (!list.length) return false;
 
@@ -621,12 +729,10 @@ async function loadState() {
       const g = tx.objectStore("kv").get("state");
       g.onsuccess = () => {
         if (g.result && Array.isArray(g.result.rowsData) && g.result.rowsData.length) {
-          const mapped = g.result.rowsData.map(r => ({
-            ...r,
-            g: isDemoOrLduDesc(r.d) ? "STOCK DEMOLIVE" : (r.g === "STOCK DEMOLIVE" ? classifyStock("", r.d) : r.g)
-          }));
+          const mapped = g.result.rowsData.map(r => ({ ...r, g: resolveRowGroup(r) }));
           hasLocal = true;
           applyLoadedData(mapped, g.result.updateLabel || updateLabel, g.result.dataSourceMode || "manual", true);
+          saveState();
         }
         resolve();
       };
@@ -634,6 +740,7 @@ async function loadState() {
     });
   }
   await fetchRemoteJson({ force: !hasLocal, silent: true });
+  await fetchPromoJson();
 }
 
 document.getElementById("excelInput").addEventListener("change", e => {
@@ -650,6 +757,34 @@ document.getElementById("excelInput").addEventListener("change", e => {
     toast(`Loaded ${rowsData.length.toLocaleString("id-ID")} baris dari ${f.name}`);
   };
   reader.readAsArrayBuffer(f);
+});
+
+document.getElementById("promoFileInput").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      if (f.name.toLowerCase().endsWith(".json")) {
+        const parsed = JSON.parse(String(ev.target.result || ""));
+        const arr = Array.isArray(parsed) ? parsed : (parsed.items || []);
+        promoData = normalizePromoRows(arr);
+      } else {
+        if (typeof XLSX === "undefined") return toast("Library Excel masih memuat");
+        const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+        const json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+        promoData = normalizePromoRows(json);
+      }
+      promoUpdatedLabel = `Upload lokal: ${f.name}`;
+      document.getElementById("promoMetaInfo").textContent = promoUpdatedLabel;
+      renderPromoTable();
+      toast(`Loaded ${promoData.length} item promo dari ${f.name}`);
+    } catch {
+      toast("Format file promo tidak valid");
+    }
+  };
+  if (f.name.toLowerCase().endsWith(".json")) reader.readAsText(f);
+  else reader.readAsArrayBuffer(f);
 });
 
 document.getElementById("exportJsonBtn").addEventListener("click", () => {
@@ -933,7 +1068,66 @@ function hasActiveFilter() {
   );
 }
 
+function renderPromoTable() {
+  const tbody = document.getElementById("promoTableBody");
+  const hint = document.getElementById("promoFilterHint");
+  const linkBtn = document.getElementById("openEraspaceSearchLink");
+  if (!tbody) return;
+
+  const descQ = (selectedArticleDesc || document.getElementById("fDesc").value || "").trim();
+  const brandQ = (activeBrandClick || document.getElementById("fBrand").value || "").trim();
+  const combinedQuery = [brandQ, descQ].filter(Boolean).join(" ").trim();
+
+  if (linkBtn) {
+    linkBtn.href = combinedQuery
+      ? `https://eraspace.com/katalog?q=${encodeURIComponent(combinedQuery)}`
+      : "https://eraspace.com";
+  }
+
+  const matched = promoData.filter(item => {
+    const hay = `${item.name} ${item.detail} ${item.promoInfo}`;
+    return matchTokens(hay, descQ) && matchTokens(hay, brandQ);
+  });
+
+  if (combinedQuery) {
+    hint.innerHTML = `Menampilkan promo Eraspace untuk pencarian <b>${combinedQuery.replace(/</g, "&lt;")}</b> (${matched.length} item).`;
+  } else {
+    hint.innerHTML = `Menampilkan daftar promo Eraspace (${matched.length} item). Ketik tipe barang di <b>MAU CARI BARANG APA ?</b> untuk menyaring otomatis.`;
+  }
+
+  if (!matched.length) {
+    const searchTarget = combinedQuery || "produk";
+    const fallbackUrl = `https://eraspace.com/katalog?q=${encodeURIComponent(combinedQuery)}`;
+    tbody.innerHTML = `<tr>
+      <td colspan="5" style="text-align:center;padding:18px;color:#64748b">
+        Belum ada data promo tersimpan untuk <b>${searchTarget.replace(/</g, "&lt;")}</b> di <code>eraspace_promo.json</code>.
+        <a class="promo-link" style="margin-left:8px" href="${fallbackUrl}" target="_blank" rel="noopener noreferrer">Cari Langsung di Eraspace.com ↗</a>
+      </td>
+    </tr>`;
+    return;
+  }
+
+  tbody.innerHTML = matched.slice(0, 60).map(item => {
+    const hasStrike = item.normalPrice && item.promoPrice && item.normalPrice !== item.promoPrice && item.normalPrice !== "-";
+    const safeName = item.name.replace(/</g, "&lt;");
+    const safeInfo = item.promoInfo.replace(/</g, "&lt;");
+    const safeDetail = item.detail.replace(/</g, "&lt;");
+    const safeUrl = (item.url || `https://eraspace.com/katalog?q=${encodeURIComponent(item.name)}`).replace(/"/g, "&quot;");
+    return `<tr>
+      <td><b>${safeName}</b></td>
+      <td>
+        ${hasStrike ? `<span class="price-strike">${item.normalPrice.replace(/</g, "&lt;")}</span>` : ""}
+        <span class="price-promo">${item.promoPrice.replace(/</g, "&lt;")}</span>
+      </td>
+      <td><span class="promo-pill">${safeInfo}</span></td>
+      <td>${safeDetail}</td>
+      <td><a class="promo-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">Cek Promo ↗</a></td>
+    </tr>`;
+  }).join("");
+}
+
 function render() {
+  renderPromoTable();
   const filtered = getFiltered();
   let totQty = 0, devQty = 0, lapQty = 0, accQty = 0, demoQty = 0;
   const stores = new Set();
@@ -1420,7 +1614,16 @@ loadState();
   const hdrEl = document.querySelector("header.hdr");
   const formEl = document.getElementById("lockForm");
   const inputEl = document.getElementById("passInput");
+  const eyeBtn = document.getElementById("togglePassBtn");
   const errEl = document.getElementById("passErr");
+
+  if (eyeBtn && inputEl) {
+    eyeBtn.addEventListener("click", function() {
+      const isHidden = inputEl.type === "password";
+      inputEl.type = isHidden ? "text" : "password";
+      eyeBtn.textContent = isHidden ? "🙈" : "👁️";
+    });
+  }
 
   function setLocked(locked) {
     if (lockEl) lockEl.style.display = locked ? "flex" : "none";
