@@ -65,19 +65,19 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:v
 .kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}
 .kpi .k-lbl{font-size:10px;color:var(--mut);font-weight:700;text-transform:uppercase}
 .kpi .k-val{font-size:16px;font-weight:900;color:#0f172a;margin-top:2px}
-/* FREEZE PANES PIVOT TABLE */
+/* FREEZE TOP ROW PIVOT TABLE */
 .tbl-box{overflow:auto;max-height:460px;border:1px solid var(--bdr);border-radius:8px;position:relative;background:#fff;-webkit-overflow-scrolling:touch}
 table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:11.5px}
 thead th{position:sticky;top:0;background:#991b1b;color:#fff;font-weight:700;padding:7px 9px;border-bottom:2px solid #7f1d1d;border-right:1px solid rgba(255,255,255,.15);white-space:nowrap;z-index:20;text-align:center}
-thead th.col-fix1,thead th.col-fix2{text-align:left;z-index:30;background:#7f1d1d}
-thead th.col-fix1{position:sticky;left:0;min-width:120px}
-thead th.col-fix2{position:sticky;left:120px;min-width:230px;box-shadow:2px 0 4px rgba(0,0,0,.12)}
+thead th.col-fix1,thead th.col-fix2{text-align:left;background:#7f1d1d}
+thead th.col-fix1{min-width:120px}
+thead th.col-fix2{min-width:230px}
 tbody td{padding:6px 9px;border-bottom:1px solid #e2e8f0;border-right:1px solid #f1f5f9;white-space:nowrap;text-align:center}
-tbody td.col-fix1,tbody td.col-fix2{text-align:left;background:#fff;font-weight:600;z-index:10}
-tbody td.col-fix1{position:sticky;left:0;min-width:120px;color:#334155}
-tbody td.col-fix2{position:sticky;left:120px;min-width:230px;box-shadow:2px 0 4px rgba(0,0,0,.08);color:#0f172a}
+tbody td.col-fix1,tbody td.col-fix2{text-align:left;background:#fff;font-weight:600}
+tbody td.col-fix1{min-width:120px;color:#334155}
+tbody td.col-fix2{min-width:230px;color:#0f172a}
 tbody tr:hover td{background:#fef2f2}
-tbody tr:hover td.col-fix1,tbody tr:hover td.col-fix2{background:#fee2e2}
+tbody tr:hover td.col-fix1,tbody tr:hover td.col-fix2{background:#fef2f2}
 tbody tr.brand-grp-row td,tbody tr.brand-grp-row td.col-fix1,tbody tr.brand-grp-row td.col-fix2,
 tbody tr.brand-grp-row:hover td,tbody tr.brand-grp-row:hover td.col-fix1,tbody tr.brand-grp-row:hover td.col-fix2{background:#e2e8f0;font-weight:900;color:#0f172a}
 tbody tr.brand-grp-row td.col-fix1{color:#991b1b}
@@ -209,7 +209,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
     </div>
     <div class="grp-tabs" id="stockGroupTabs">
       <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
-      <button type="button" class="tab-btn" data-grp="ALL">SEMUA STOK</button>
+      <button type="button" class="tab-btn" data-grp="ALL">Semua Stok</button>
       <button type="button" class="tab-btn active" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
       <button type="button" class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
       <button type="button" class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
@@ -232,8 +232,8 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
   <div class="grid-2">
     <section class="card" id="captureRecCard">
       <div class="sec-top">
-        <div class="sec-title">List Toko Yang Punya Stok</div>
-        <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi HD" aria-label="Capture Rekomendasi HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture</span></button>
+        <div class="sec-title">Rekomendasi Toko Pengambilan Stok</div>
+        <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi HD" aria-label="Capture Rekomendasi HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture HD</span></button>
       </div>
       <div class="rec-tsh-bar">
         <div class="fg">
@@ -447,7 +447,6 @@ let activeDdInput = null;
 let activeDdProvider = null;
 let activeDdCallback = null;
 
-/* Cache stok dropdown artikel agar ketik search tidak ngelag */
 let artStockCacheKey = "";
 let artStockCacheMap = new Map();
 
@@ -593,7 +592,7 @@ function pickCol(row, keys) {
   return "";
 }
 
-function normalizeRows(rawRows, fileName) {
+function normalizeRows(rawRows) {
   const list = [];
   for (const r of rawRows) {
     const artCode = stripLeadingZeros(pickCol(r, ["article","article_code","article code","material","art code","kode artikel"]));
@@ -618,11 +617,8 @@ function normalizeRows(rawRows, fileName) {
       q: qty
     });
   }
-  const m = (fileName || "").match(/(\d{2})(\d{2})(\d{2})/);
-  const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
-  updateLabel = m
-    ? `Data tgl ${m[1]}/${m[2]}/20${m[3]} (Upload: ${nowStr})`
-    : `Update: ${nowStr}`;
+  const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
+  updateLabel = `Update: ${nowStr}`;
   return list;
 }
 
@@ -667,13 +663,13 @@ async function fetchRemoteJson({ force = false, silent = false } = {}) {
       return false;
     }
     const parsed = await resp.json();
-    const rawList = Array.isArray(parsed) ? normalizeRows(parsed, "spr_tangban_stok.json") : (parsed.rowsData || []);
+    const rawList = Array.isArray(parsed) ? normalizeRows(parsed) : (parsed.rowsData || []);
     const list = Array.isArray(rawList)
       ? rawList.map(r => ({ ...r, st: cleanStatusValue(r.st), g: resolveRowGroup(r) }))
       : [];
     if (!list.length) return false;
 
-    const remoteLabel = (!Array.isArray(parsed) && parsed.updateLabel) || "Data dari spr_tangban_stok.json";
+    const remoteLabel = (!Array.isArray(parsed) && parsed.updateLabel) || "Update Data";
     const isDifferent = remoteLabel !== updateLabel || rowsData.length !== list.length;
 
     if (!force && !isDifferent && rowsData.length) {
@@ -721,7 +717,7 @@ document.getElementById("excelInput").addEventListener("change", e => {
   reader.onload = ev => {
     const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
     const json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
-    const list = normalizeRows(json, f.name);
+    const list = normalizeRows(json);
     applyLoadedData(list, updateLabel, "manual", true);
     saveState();
     toast(`Loaded ${rowsData.length.toLocaleString("id-ID")} baris dari ${f.name}`);
@@ -782,8 +778,6 @@ function getTshStockMap() {
   return map;
 }
 
-/* Stok per artikel di dropdown TIDAK terpacu tombol Kategori Stok (activeGroup),
-   dan di-cache supaya ngetik di kotak search tetap ringan & tidak ngelag */
 function getArticleStockMap() {
   const tsh = document.getElementById("fTSH").value.trim().toLowerCase();
   const st = document.getElementById("fStore").value.trim().toLowerCase();
@@ -1157,7 +1151,7 @@ function render() {
         }).join("");
         chunks.push(`<tr class="${isSel ? "art-selected" : ""}">
           <td class="col-fix1">${a.c}</td>
-          <td class="col-fix2 art-click" title="Klik untuk fokus rekomendasi stok: ${a.d.replace(/"/g,"&quot;")}" onclick="selectArticleByEncoded('${encodedDesc}')">${a.d}</td>
+          <td class="col-fix2 art-click" title="Klik untuk isi filter barang & cek promo: ${a.d.replace(/"/g,"&quot;")}" onclick="selectArticleByEncoded('${encodedDesc}')">${a.d}</td>
           <td style="font-weight:800">${a.tot.toLocaleString("id-ID")}</td>
           ${cells}
         </tr>`);
@@ -1233,19 +1227,24 @@ document.getElementById("showAllRowsBtn").addEventListener("click", () => {
 function selectArticleByEncoded(encDesc) {
   const decoded = decodeURIComponent(encDesc || "").trim();
   if (!decoded) return;
+  const descInput = document.getElementById("fDesc");
   if (selectedArticleDesc.toLowerCase() === decoded.toLowerCase()) {
     selectedArticleDesc = "";
-    toast("Fokus rekomendasi artikel dilepas");
+    if (descInput) descInput.value = "";
+    toast("Filter barang dilepas");
   } else {
     selectedArticleDesc = decoded;
+    if (descInput) descInput.value = decoded;
     syncGroupToArticle(decoded);
-    toast("Rekomendasi toko disesuaikan: " + decoded);
+    toast("Filter barang diset: " + decoded);
   }
   render();
 }
 
 function clearSelectedArticle() {
   selectedArticleDesc = "";
+  const descInput = document.getElementById("fDesc");
+  if (descInput) descInput.value = "";
   render();
 }
 
