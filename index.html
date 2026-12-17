@@ -50,6 +50,12 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:v
 .promo-mini-btn{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 9px;border-radius:6px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700;text-decoration:none;transition:.12s}
 .promo-mini-btn:hover{background:#dbeafe;border-color:#93c5fd}
 .wrap{max-width:1440px;margin:14px auto;padding:0 14px;display:flex;flex-direction:column;gap:14px}
+/* MAIN PAGE SWITCHER TABS */
+.main-nav-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--bdr);border-radius:10px;padding:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.main-tab-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--bdr);background:#f8fafc;color:#334155;font-size:12px;font-weight:800;cursor:pointer;transition:.12s}
+.main-tab-btn:hover{border-color:var(--red);background:#fef2f2}
+.main-tab-btn.active{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 2px 6px rgba(220,38,38,.25)}
+.tab-panel{display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .sec-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .sec-title{font-weight:800;font-size:13px;text-transform:uppercase;color:#1e293b;display:flex;align-items:center;gap:6px}
@@ -132,8 +138,26 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
   .rot-do-wrap{width:100%}
   .rot-do-wrap input{flex:1;width:auto;min-width:0}
 }
+/* STOK DAILY TOKO (3-BLOCK SHEET WITH MERGED CENTER BRAND ACROSS ARTICLE & DESCRIPTION) */
+.daily-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;align-items:end}
+.daily-cat-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.daily-sheet-wrap{overflow-x:auto;border:1px solid #64748b;background:#fff;-webkit-overflow-scrolling:touch}
+table.daily-3col{border-collapse:collapse;width:100%;min-width:1020px;table-layout:fixed;font-size:11px;line-height:1.25;color:#0f172a}
+table.daily-3col th,table.daily-3col td{position:static;border:1px solid #94a3b8;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;color:#0f172a;font-weight:500}
+table.daily-3col th.d-art,table.daily-3col td.d-art{width:7.5%;text-align:left;color:#334155}
+table.daily-3col th.d-desc,table.daily-3col td.d-desc{width:20.5%;text-align:left}
+table.daily-3col th.d-qty,table.daily-3col td.d-qty{width:5.33%;text-align:center;font-variant-numeric:tabular-nums}
+table.daily-3col th.d-hdr-main{background:#b4c6e7;color:#0f172a;font-weight:800;text-align:center;border-color:#64748b;padding:5px 7px}
+table.daily-3col td.d-brand-merge{font-weight:800;color:#0f172a;background:#f1f5f9;text-align:center}
+table.daily-3col td.d-brand-qty{font-weight:800;color:#0f172a;background:#f1f5f9;text-align:center}
+table.daily-3col tr.d-grand-row td{background:#e2e8f0;font-weight:900;color:#0f172a;border-top:2px solid #475569;padding:5px 7px}
+.daily-empty-box{padding:28px 16px;text-align:center;color:#64748b;font-size:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px}
+/* ACTION PASSWORD MODAL */
+.json-modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:120}
+.json-modal-card{background:#fff;padding:22px;border-radius:12px;width:100%;max-width:350px;box-shadow:0 14px 30px rgba(0,0,0,.35);border:1px solid #e2e8f0}
+.json-modal-actions{display:flex;gap:8px;margin-top:4px}
 .toast{position:fixed;bottom:16px;right:16px;background:#0f172a;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600;z-index:99;display:none;box-shadow:0 4px 12px rgba(0,0,0,.22)}
-@media print{.hdr .actions,.btn,.grp-tabs,.filters,.tbl-more-bar,.dd-menu,.rec-tsh-bar,.promo-mini-btn{display:none!important}.tbl-box{max-height:none;overflow:visible}}
+@media print{.hdr .actions,.btn,.grp-tabs,.filters,.tbl-more-bar,.dd-menu,.rec-tsh-bar,.promo-mini-btn,.json-modal-backdrop,.main-nav-bar{display:none!important}.tbl-box{max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -164,10 +188,10 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
         <span>Unduh Aplikasi SPR</span>
       </button>
-      <label class="btn btn-w btn-icon" title="Upload Excel Stok" aria-label="Upload Excel Stok">
+      <button type="button" class="btn btn-w btn-icon" id="uploadExcelBtn" title="Upload Excel Stok" aria-label="Upload Excel Stok">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden/>
-      </label>
+      </button>
+      <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden/>
       <button class="btn btn-y btn-icon" id="exportJsonBtn" type="button" title="Download JSON Stok" aria-label="Download JSON Stok">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </button>
@@ -176,141 +200,204 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
 </header>
 
 <div class="wrap" id="captureDashboard">
-  <!-- 1. FILTER SECTION -->
-  <section class="card">
-    <div class="sec-top">
-      <div class="sec-title">FILTER STOK</div>
-      <div style="display:flex;gap:6px">
-        <button class="btn btn-d" style="color:#334155;background:#e2e8f0;border:0" id="resetBtn">Reset Filter</button>
-      </div>
-    </div>
-    <div class="filters">
-      <div class="fg">
-        <label>🔍 MAU CARI BARANG APA ? Ketik aja disini</label>
-        <div class="search-wrap"><input type="text" id="fDesc" autocomplete="off" placeholder="Ketik tipe / artikel..."/></div>
-        <a id="cekPromoBtn" class="promo-mini-btn" href="https://erafone.com" target="_blank" rel="noopener noreferrer">Cek Promo ↗</a>
-      </div>
-      <div class="fg">
-        <label>Filter Brand</label>
-        <div class="search-wrap"><input type="text" id="fBrand" autocomplete="off" placeholder="Ketik brand..."/></div>
-      </div>
-      <div class="fg">
-        <label>Filter TSH</label>
-        <div class="search-wrap"><input type="text" id="fTSH" autocomplete="off" placeholder="Ketik nama TSH..."/></div>
-      </div>
-      <div class="fg">
-        <label>Filter Toko</label>
-        <div class="search-wrap"><input type="text" id="fStore" autocomplete="off" placeholder="Ketik nama toko..."/></div>
-      </div>
-      <div class="fg">
-        <label>Filter Status</label>
-        <div class="search-wrap"><input type="text" id="fStatus" autocomplete="off" placeholder="Ketik status..."/></div>
-      </div>
-    </div>
-    <div class="grp-tabs" id="stockGroupTabs">
-      <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
-      <button type="button" class="tab-btn" data-grp="ALL">SEMUA STOK</button>
-      <button type="button" class="tab-btn active" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
-      <button type="button" class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
-      <button type="button" class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
-      <button type="button" class="tab-btn" data-grp="STOCK DEMOLIVE">4. STOCK DEMOLIVE</button>
-    </div>
-  </section>
+  <!-- NAVIGASI TAB UTAMA -->
+  <nav class="main-nav-bar" id="mainNavTabs">
+    <button type="button" class="main-tab-btn active" data-page="dashboard">Dashboard Stok &amp; Rotasi</button>
+    <button type="button" class="main-tab-btn" data-page="daily">Stok Daily Toko</button>
+  </nav>
 
-  <!-- KPI SUMMARY -->
-  <div class="kpis">
-    <div class="kpi"><div class="k-lbl">Total Qty Stok</div><div class="k-val" id="kQty">0</div></div>
-    <div class="kpi"><div class="k-lbl">Jumlah Article</div><div class="k-val" id="kArt">0</div></div>
-    <div class="kpi"><div class="k-lbl">Jumlah Toko</div><div class="k-val" id="kStore">0</div></div>
-    <div class="kpi"><div class="k-lbl">Stock Device</div><div class="k-val" id="kDev">0</div></div>
-    <div class="kpi"><div class="k-lbl">Stock Laptop</div><div class="k-val" id="kLap">0</div></div>
-    <div class="kpi"><div class="k-lbl">Stock Accesories</div><div class="k-val" id="kAcc">0</div></div>
-    <div class="kpi"><div class="k-lbl">Stock Demolive</div><div class="k-val" id="kDemo">0</div></div>
-  </div>
-
-  <!-- 2. REKOMENDASI TOKO PENGAMBILAN STOK (KIRI) & FORM APPROVAL ROTASI BARANG (KANAN) -->
-  <div class="grid-2">
-    <section class="card" id="captureRecCard">
+  <!-- TAB 1: DASHBOARD STOK & ROTASI -->
+  <div id="pageDashboard" class="tab-panel">
+    <!-- 1. FILTER SECTION -->
+    <section class="card">
       <div class="sec-top">
-        <div class="sec-title">List Toko Yang Punya Stok</div>
-        <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi HD" aria-label="Capture Rekomendasi HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture</span></button>
-      </div>
-      <div class="rec-tsh-bar">
-        <div class="fg">
-          <div class="search-wrap"><input type="text" id="recTSH" autocomplete="off" placeholder="Filter Area TSH (semua area)..."/></div>
+        <div class="sec-title">FILTER STOK</div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-d" style="color:#334155;background:#e2e8f0;border:0" id="resetBtn">Reset Filter</button>
         </div>
-        <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRecTshBtn">Semua TSH</button>
       </div>
-      <div id="recHint" style="font-size:11px;color:var(--mut);margin-bottom:8px">Isi filter <b>Article Description</b> (atau filter lain) untuk melihat rekomendasi toko dengan stok terbanyak.</div>
-      <div class="rec-list" id="recList"></div>
+      <div class="filters">
+        <div class="fg">
+          <label>🔍 MAU CARI BARANG APA ? Ketik aja disini</label>
+          <div class="search-wrap"><input type="text" id="fDesc" autocomplete="off" placeholder="Ketik tipe / artikel..."/></div>
+          <a id="cekPromoBtn" class="promo-mini-btn" href="https://erafone.com" target="_blank" rel="noopener noreferrer">Cek Promo ↗</a>
+        </div>
+        <div class="fg">
+          <label>Filter Brand</label>
+          <div class="search-wrap"><input type="text" id="fBrand" autocomplete="off" placeholder="Ketik brand..."/></div>
+        </div>
+        <div class="fg">
+          <label>Filter TSH</label>
+          <div class="search-wrap"><input type="text" id="fTSH" autocomplete="off" placeholder="Ketik nama TSH..."/></div>
+        </div>
+        <div class="fg">
+          <label>Filter Toko</label>
+          <div class="search-wrap"><input type="text" id="fStore" autocomplete="off" placeholder="Ketik nama toko..."/></div>
+        </div>
+        <div class="fg">
+          <label>Filter Status</label>
+          <div class="search-wrap"><input type="text" id="fStatus" autocomplete="off" placeholder="Ketik status..."/></div>
+        </div>
+      </div>
+      <div class="grp-tabs" id="stockGroupTabs">
+        <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
+        <button type="button" class="tab-btn" data-grp="ALL">SEMUA STOK</button>
+        <button type="button" class="tab-btn active" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
+        <button type="button" class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
+        <button type="button" class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
+        <button type="button" class="tab-btn" data-grp="STOCK DEMOLIVE">4. STOCK DEMOLIVE</button>
+      </div>
     </section>
 
-    <section class="card" id="rotasiApprovalSection">
-      <div class="sec-top">
-        <div class="sec-title">FORM APPROVAL ROTASI BARANG</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="addRotRowBtn">+ Tambah Article (<span id="rotCountLabel">1</span>/100)</button>
-          <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRotFormBtn">Reset Form</button>
-        </div>
-      </div>
+    <!-- KPI SUMMARY -->
+    <div class="kpis">
+      <div class="kpi"><div class="k-lbl">Total Qty Stok</div><div class="k-val" id="kQty">0</div></div>
+      <div class="kpi"><div class="k-lbl">Jumlah Article</div><div class="k-val" id="kArt">0</div></div>
+      <div class="kpi"><div class="k-lbl">Jumlah Toko</div><div class="k-val" id="kStore">0</div></div>
+      <div class="kpi"><div class="k-lbl">Stock Device</div><div class="k-val" id="kDev">0</div></div>
+      <div class="kpi"><div class="k-lbl">Stock Laptop</div><div class="k-val" id="kLap">0</div></div>
+      <div class="kpi"><div class="k-lbl">Stock Accesories</div><div class="k-val" id="kAcc">0</div></div>
+      <div class="kpi"><div class="k-lbl">Stock Demolive</div><div class="k-val" id="kDemo">0</div></div>
+    </div>
 
-      <div class="rot-top-grid">
-        <div class="fg">
-          <label>Dari Toko</label>
-          <div class="search-wrap"><input type="text" id="rotFromStore" autocomplete="off" placeholder="Cari nama toko asal..."/></div>
+    <!-- 2. REKOMENDASI TOKO PENGAMBILAN STOK (KIRI) & FORM APPROVAL ROTASI BARANG (KANAN) -->
+    <div class="grid-2">
+      <section class="card" id="captureRecCard">
+        <div class="sec-top">
+          <div class="sec-title">List Toko Yang Punya Stok</div>
+          <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi HD" aria-label="Capture Rekomendasi HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture</span></button>
         </div>
-        <div class="fg">
-          <label>Ke Toko</label>
-          <div class="search-wrap"><input type="text" id="rotToStore" autocomplete="off" placeholder="Cari nama toko tujuan..."/></div>
+        <div class="rec-tsh-bar">
+          <div class="fg">
+            <div class="search-wrap"><input type="text" id="recTSH" autocomplete="off" placeholder="Filter Area TSH (semua area)..."/></div>
+          </div>
+          <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRecTshBtn">Semua TSH</button>
         </div>
-      </div>
+        <div id="recHint" style="font-size:11px;color:var(--mut);margin-bottom:8px">Isi filter <b>Article Description</b> (atau filter lain) untuk melihat rekomendasi toko dengan stok terbanyak.</div>
+        <div class="rec-list" id="recList"></div>
+      </section>
 
-      <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px">
-        List Article yang mau di rotasi (Maksimal 100 list &bull; Search Article Description &amp; isi Qty):
-      </div>
-      <div class="rot-list" id="rotRowsContainer"></div>
-
-      <div class="rot-foot">
-        <div class="rot-summary-box">
-          <div class="rot-total-pill">Total Qty Barang Diminta: <span id="rotTotalQty">0</span></div>
-          <div class="rot-do-wrap">
-            <label for="rotNoDO">Nomor DO</label>
-            <input type="text" id="rotNoDO" placeholder="Ketik nomor DO manual..."/>
+      <section class="card" id="rotasiApprovalSection">
+        <div class="sec-top">
+          <div class="sec-title">FORM APPROVAL ROTASI BARANG</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="addRotRowBtn">+ Tambah Article (<span id="rotCountLabel">1</span>/100)</button>
+            <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRotFormBtn">Reset Form</button>
           </div>
         </div>
-        <button type="button" class="btn btn-wa" id="copyRotWaBtn">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Copy ke Whatsapp</span>
-        </button>
+
+        <div class="rot-top-grid">
+          <div class="fg">
+            <label>Dari Toko</label>
+            <div class="search-wrap"><input type="text" id="rotFromStore" autocomplete="off" placeholder="Cari nama toko asal..."/></div>
+          </div>
+          <div class="fg">
+            <label>Ke Toko</label>
+            <div class="search-wrap"><input type="text" id="rotToStore" autocomplete="off" placeholder="Cari nama toko tujuan..."/></div>
+          </div>
+        </div>
+
+        <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px">
+          List Article yang mau di rotasi (Maksimal 100 list &bull; Search Article Description &amp; isi Qty):
+        </div>
+        <div class="rot-list" id="rotRowsContainer"></div>
+
+        <div class="rot-foot">
+          <div class="rot-summary-box">
+            <div class="rot-total-pill">Total Qty Barang Diminta: <span id="rotTotalQty">0</span></div>
+            <div class="rot-do-wrap">
+              <label for="rotNoDO">Nomor DO</label>
+              <input type="text" id="rotNoDO" placeholder="Ketik nomor DO manual..."/>
+            </div>
+          </div>
+          <button type="button" class="btn btn-wa" id="copyRotWaBtn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy ke Whatsapp</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. TABEL STOK PER TOKO -->
+    <section class="card" id="captureTableCard">
+      <div class="sec-top">
+        <div class="sec-title">Tabel Stok per Toko</div>
+        <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="exportPivotExcel()">Export Excel</button>
       </div>
+      <div class="tbl-box">
+        <table id="pivotTable">
+          <thead id="pivotHead"></thead>
+          <tbody id="pivotBody"></tbody>
+        </table>
+      </div>
+      <div class="tbl-more-bar" id="tblMoreBar" style="display:none">
+        <span id="tblMoreText"></span>
+        <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="showAllRowsBtn">Tampilkan Semua Baris</button>
+      </div>
+    </section>
+
+    <!-- 4. TOTAL STOK PERBRAND -->
+    <section class="card" id="captureBrandCard">
+      <div class="sec-top">
+        <div class="sec-title">TOTAL STOK PERBRAND (Klik untuk Filter)</div>
+      </div>
+      <div class="brand-pills" id="brandDeviceBox"><span style="color:var(--mut)">Belum ada data</span></div>
     </section>
   </div>
 
-  <!-- 3. TABEL STOK PER TOKO -->
-  <section class="card" id="captureTableCard">
-    <div class="sec-top">
-      <div class="sec-title">Tabel Stok per Toko</div>
-      <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="exportPivotExcel()">Export Excel</button>
-    </div>
-    <div class="tbl-box">
-      <table id="pivotTable">
-        <thead id="pivotHead"></thead>
-        <tbody id="pivotBody"></tbody>
-      </table>
-    </div>
-    <div class="tbl-more-bar" id="tblMoreBar" style="display:none">
-      <span id="tblMoreText"></span>
-      <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="showAllRowsBtn">Tampilkan Semua Baris</button>
-    </div>
-  </section>
+  <!-- TAB 2: STOK DAILY TOKO -->
+  <div id="pageDaily" class="tab-panel" style="display:none">
+    <section class="card">
+      <div class="sec-top">
+        <div class="sec-title">FILTER STOK DAILY TOKO</div>
+        <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="resetDailyBtn">Reset</button>
+      </div>
+      <div class="daily-filter-grid">
+        <div class="fg">
+          <label>Filter Nama Toko (Wajib Dipilih)</label>
+          <div class="search-wrap"><input type="text" id="dailyStoreInput" autocomplete="off" placeholder="Pilih / ketik nama toko..."/></div>
+        </div>
+        <div class="fg">
+          <label>Kategori Stok (Bisa Pilih Keduanya)</label>
+          <div class="daily-cat-row" id="dailyCatTabs">
+            <button type="button" class="tab-btn active" data-dcat="STOCK DEVICE">STOCK DEVICE</button>
+            <button type="button" class="tab-btn" data-dcat="STOCK LAPTOP">STOCK LAPTOP</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- 4. TOTAL STOK PERBRAND -->
-  <section class="card" id="captureBrandCard">
-    <div class="sec-top">
-      <div class="sec-title">TOTAL STOK PERBRAND (Klik untuk Filter)</div>
+    <section class="card" id="captureDailyCard">
+      <div class="sec-top">
+        <div>
+          <div class="sec-title" id="dailySheetTitle">STOK DAILY TOKO</div>
+          <div id="dailySheetSub" style="font-size:11px;color:var(--mut);margin-top:2px">Pilih nama toko terlebih dahulu untuk menampilkan tabel.</div>
+        </div>
+        <button type="button" class="btn btn-w" style="border:1px solid var(--bdr)" id="captureDailyBtn" title="Capture Stok Daily HD" aria-label="Capture Stok Daily HD">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>capture</span>
+        </button>
+      </div>
+      <div id="dailyTableContainer"></div>
+    </section>
+  </div>
+</div>
+
+<!-- MODAL PASSWORD UPLOAD EXCEL / DOWNLOAD JSON -->
+<div class="json-modal-backdrop" id="jsonPassModal">
+  <form class="json-modal-card" id="jsonPassForm">
+    <h3 id="jsonPassTitle" style="font-size:15px;font-weight:800;margin-bottom:4px;color:#0f172a">KONFIRMASI PASSWORD</h3>
+    <p id="jsonPassDesc" style="font-size:12px;color:#64748b;margin-bottom:12px">Masukkan password untuk melanjutkan.</p>
+    <div class="pass-wrap">
+      <input id="jsonPassInput" type="password" placeholder="Masukkan password..." autocomplete="off" required/>
+      <button type="button" class="eye-btn" id="toggleJsonPassBtn" title="Lihat / Sembunyikan Password" aria-label="Lihat / Sembunyikan Password">👁️</button>
     </div>
-    <div class="brand-pills" id="brandDeviceBox"><span style="color:var(--mut)">Belum ada data</span></div>
-  </section>
+    <div id="jsonPassErr" style="color:#dc2626;font-size:11.5px;font-weight:600;margin-bottom:8px;display:none">Password salah, coba lagi.</div>
+    <div class="json-modal-actions">
+      <button type="button" class="btn btn-d" style="flex:1;justify-content:center;color:#334155;background:#e2e8f0;border:0" id="cancelJsonPassBtn">Batal</button>
+      <button type="submit" id="confirmJsonPassBtn" class="btn btn-y" style="flex:1;justify-content:center">Lanjutkan</button>
+    </div>
+  </form>
 </div>
 
 <div class="dd-menu" id="customDdMenu"></div>
@@ -334,6 +421,23 @@ document.getElementById("hdrErafoneLogo").src = ERAFONE_LOGO_URI;
 document.getElementById("lockErafoneLogo").src = ERAFONE_LOGO_URI;
 document.getElementById("faviconLink").href = ERAFONE_LOGO_URI;
 document.getElementById("appleTouchIcon").href = ERAFONE_LOGO_URI;
+
+const LOGIN_PASS_HASH = "5fe3402d86de148a165d2d113c3f312b3a4d0871b9e38ebc9050c399abb967b1";
+
+async function hashPassHex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function isValidHihuPass(rawPass) {
+  return String(rawPass || "").trim().toUpperCase() === "HIHU";
+}
+
+function stripFileNameFromUpdateLabel(lbl) {
+  const s = String(lbl || "").trim();
+  if (!s) return "Update Data";
+  return s.replace(/\s*\([^)]*\)\s*$/, "").trim() || s;
+}
 
 /* PWA MANIFEST & SERVICE WORKER FOR DESKTOP INSTALL */
 (function initPwa() {
@@ -425,6 +529,9 @@ const LAPTOP_GROUPS = new Set([
 ]);
 
 const DEFAULT_GROUP = "STOCK DEVICE";
+let activeMainPage = "dashboard";
+let dailySelectedStore = "";
+let dailyCategories = new Set(["STOCK DEVICE"]);
 let rowsData = [];
 let articleCatalog = [];
 let articleGroupMap = new Map();
@@ -446,6 +553,7 @@ let ddTimer = null;
 let activeDdInput = null;
 let activeDdProvider = null;
 let activeDdCallback = null;
+let pendingProtectedAction = null;
 
 let artStockCacheKey = "";
 let artStockCacheMap = new Map();
@@ -455,6 +563,24 @@ const toast = (msg) => {
   el.textContent = msg; el.style.display = "block";
   clearTimeout(toast._t); toast._t = setTimeout(() => el.style.display = "none", 2400);
 };
+
+function setMainPage(pageKey) {
+  activeMainPage = pageKey === "daily" ? "daily" : "dashboard";
+  document.querySelectorAll("#mainNavTabs .main-tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === activeMainPage);
+  });
+  const pDash = document.getElementById("pageDashboard");
+  const pDaily = document.getElementById("pageDaily");
+  if (pDash) pDash.style.display = activeMainPage === "dashboard" ? "flex" : "none";
+  if (pDaily) pDaily.style.display = activeMainPage === "daily" ? "flex" : "none";
+  if (activeMainPage === "daily") {
+    renderDailyStock();
+  }
+}
+
+document.querySelectorAll("#mainNavTabs .main-tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => setMainPage(btn.dataset.page));
+});
 
 function scheduleRender(delay = 250) {
   clearTimeout(renderTimer);
@@ -526,7 +652,7 @@ function resolveRowGroup(r) {
 function groupPriority(g) {
   if (g === "STOCK DEVICE") return 0;
   if (g === "STOCK LAPTOP") return 1;
-  if (g === "STOCK DEMOLIVE") return 2;
+  if (g === "STOCK ACCESORIES") return 2;
   return 3;
 }
 
@@ -641,7 +767,7 @@ async function saveState() {
 
 function applyLoadedData(list, label, mode, silentToast = false) {
   rowsData = list.map(r => ({ ...r, st: cleanStatusValue(r.st), g: resolveRowGroup(r) }));
-  updateLabel = label;
+  updateLabel = stripFileNameFromUpdateLabel(label);
   dataSourceMode = mode;
   activeBrandClick = "";
   selectedArticleDesc = "";
@@ -649,6 +775,7 @@ function applyLoadedData(list, label, mode, silentToast = false) {
   rebuildCatalogs();
   document.getElementById("updateInfo").textContent = updateLabel;
   render();
+  if (activeMainPage === "daily") renderDailyStock();
   if (!silentToast) toast("Data tersinkronisasi dari GitHub!");
 }
 
@@ -669,7 +796,7 @@ async function fetchRemoteJson({ force = false, silent = false } = {}) {
       : [];
     if (!list.length) return false;
 
-    const remoteLabel = (!Array.isArray(parsed) && parsed.updateLabel) || "Update Data";
+    const remoteLabel = stripFileNameFromUpdateLabel((!Array.isArray(parsed) && parsed.updateLabel) || "Update Data");
     const isDifferent = remoteLabel !== updateLabel || rowsData.length !== list.length;
 
     if (!force && !isDifferent && rowsData.length) {
@@ -709,7 +836,15 @@ async function loadState() {
   await fetchRemoteJson({ force: !hasLocal, silent: true });
 }
 
-document.getElementById("excelInput").addEventListener("change", e => {
+const excelInputEl = document.getElementById("excelInput");
+
+function openExcelFilePicker() {
+  if (!excelInputEl) return;
+  excelInputEl.value = "";
+  excelInputEl.click();
+}
+
+excelInputEl.addEventListener("change", e => {
   const f = e.target.files[0];
   if (!f) return;
   if (typeof XLSX === "undefined") return toast("Library Excel masih memuat, coba sebentar lagi");
@@ -725,7 +860,7 @@ document.getElementById("excelInput").addEventListener("change", e => {
   reader.readAsArrayBuffer(f);
 });
 
-document.getElementById("exportJsonBtn").addEventListener("click", () => {
+function triggerJsonDownload() {
   if (!rowsData.length) return toast("Belum ada data untuk diunduh");
   const blob = new Blob([JSON.stringify({ updateLabel, rowsData })], { type: "application/json" });
   const a = document.createElement("a");
@@ -733,7 +868,89 @@ document.getElementById("exportJsonBtn").addEventListener("click", () => {
   a.download = "spr_tangban_stok.json";
   a.click();
   toast("File JSON berhasil diunduh");
+}
+
+const jsonModal = document.getElementById("jsonPassModal");
+const jsonPassForm = document.getElementById("jsonPassForm");
+const jsonPassTitle = document.getElementById("jsonPassTitle");
+const jsonPassDesc = document.getElementById("jsonPassDesc");
+const jsonPassInput = document.getElementById("jsonPassInput");
+const jsonPassErr = document.getElementById("jsonPassErr");
+const toggleJsonPassBtn = document.getElementById("toggleJsonPassBtn");
+const cancelJsonPassBtn = document.getElementById("cancelJsonPassBtn");
+const confirmJsonPassBtn = document.getElementById("confirmJsonPassBtn");
+
+function openActionPassModal({ title, desc, btnText, onSuccess }) {
+  pendingProtectedAction = onSuccess;
+  if (jsonPassTitle) jsonPassTitle.textContent = title;
+  if (jsonPassDesc) jsonPassDesc.textContent = desc;
+  if (confirmJsonPassBtn) confirmJsonPassBtn.textContent = btnText || "Lanjutkan";
+  if (jsonPassInput) {
+    jsonPassInput.value = "";
+    jsonPassInput.type = "password";
+  }
+  if (toggleJsonPassBtn) toggleJsonPassBtn.textContent = "👁️";
+  if (jsonPassErr) jsonPassErr.style.display = "none";
+  if (jsonModal) jsonModal.style.display = "flex";
+  if (jsonPassInput) setTimeout(() => jsonPassInput.focus(), 50);
+}
+
+function closeJsonPassModal() {
+  pendingProtectedAction = null;
+  if (jsonModal) jsonModal.style.display = "none";
+  if (jsonPassErr) jsonPassErr.style.display = "none";
+}
+
+document.getElementById("uploadExcelBtn").addEventListener("click", () => {
+  openActionPassModal({
+    title: "KONFIRMASI UPLOAD EXCEL",
+    desc: "Masukkan password untuk upload file Excel stok.",
+    btnText: "Upload Excel",
+    onSuccess: openExcelFilePicker
+  });
 });
+
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+  if (!rowsData.length) return toast("Belum ada data untuk diunduh");
+  openActionPassModal({
+    title: "KONFIRMASI DOWNLOAD JSON",
+    desc: "Masukkan password untuk mengunduh file JSON stok.",
+    btnText: "Download JSON",
+    onSuccess: triggerJsonDownload
+  });
+});
+
+if (toggleJsonPassBtn && jsonPassInput) {
+  toggleJsonPassBtn.addEventListener("click", () => {
+    const isHidden = jsonPassInput.type === "password";
+    jsonPassInput.type = isHidden ? "text" : "password";
+    toggleJsonPassBtn.textContent = isHidden ? "🙈" : "👁️";
+  });
+}
+
+if (cancelJsonPassBtn) {
+  cancelJsonPassBtn.addEventListener("click", closeJsonPassModal);
+}
+
+if (jsonModal) {
+  jsonModal.addEventListener("click", e => {
+    if (e.target === jsonModal) closeJsonPassModal();
+  });
+}
+
+if (jsonPassForm) {
+  jsonPassForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (isValidHihuPass(jsonPassInput.value)) {
+      const action = pendingProtectedAction;
+      closeJsonPassModal();
+      if (typeof action === "function") action();
+    } else {
+      if (jsonPassErr) jsonPassErr.style.display = "block";
+      jsonPassInput.select();
+    }
+  });
+}
 
 /* UNIFIED CUSTOM SEARCH DROPDOWN FOR ALL FILTERS & ROTATION */
 const ddMenu = document.getElementById("customDdMenu");
@@ -755,11 +972,27 @@ function positionDd(inputEl) {
   }
 }
 
+function getActiveBrandFilterValue() {
+  return (activeBrandClick || document.getElementById("fBrand").value || "").trim();
+}
+
+function matchBrandStrict(rowBrand, rawQuery) {
+  const q = String(rawQuery || "").trim().toLowerCase();
+  if (!q) return true;
+  const b = String(rowBrand || "").trim().toLowerCase();
+  if (activeBrandClick) {
+    return b === activeBrandClick.trim().toLowerCase();
+  }
+  const exactExists = brandCatalog.some(item => item.trim().toLowerCase() === q);
+  if (exactExists) return b === q;
+  return matchTokens(rowBrand, rawQuery);
+}
+
 function getTshStockMap() {
   const selArtLower = selectedArticleDesc.trim().toLowerCase();
   const descQuery = document.getElementById("fDesc").value.trim();
   const stQuery = document.getElementById("fStore").value.trim();
-  const brQuery = (activeBrandClick || document.getElementById("fBrand").value).trim();
+  const brQuery = getActiveBrandFilterValue();
   const statusQuery = document.getElementById("fStatus").value.trim();
 
   const map = new Map();
@@ -768,7 +1001,7 @@ function getTshStockMap() {
     if (activeGroup !== "ALL" && r.g !== activeGroup) continue;
     if (statusQuery && !matchTokens(r.st, statusQuery)) continue;
     if (!matchTokens(r.s, stQuery)) continue;
-    if (!matchTokens(r.b, brQuery)) continue;
+    if (!matchBrandStrict(r.b, brQuery)) continue;
     const matchesArt = selArtLower
       ? r.d.trim().toLowerCase() === selArtLower
       : (!descQuery || matchTokens(r.d, descQuery));
@@ -781,9 +1014,9 @@ function getTshStockMap() {
 function getArticleStockMap() {
   const tsh = document.getElementById("fTSH").value.trim().toLowerCase();
   const st = document.getElementById("fStore").value.trim().toLowerCase();
-  const br = (activeBrandClick || document.getElementById("fBrand").value).trim().toLowerCase();
+  const br = getActiveBrandFilterValue();
   const statusQ = document.getElementById("fStatus").value.trim().toLowerCase();
-  const key = `${statusQ}|${tsh}|${st}|${br}`;
+  const key = `${statusQ}|${tsh}|${st}|${br.toLowerCase()}|${activeBrandClick ? "1" : "0"}`;
   if (key === artStockCacheKey) return artStockCacheMap;
 
   const map = new Map();
@@ -792,7 +1025,7 @@ function getArticleStockMap() {
     if (statusQ && !matchTokens(r.st, statusQ)) continue;
     if (tsh && !matchTokens(r.t, tsh)) continue;
     if (st && !matchTokens(r.s, st)) continue;
-    if (br && !matchTokens(r.b, br)) continue;
+    if (!matchBrandStrict(r.b, br)) continue;
     const dKey = r.d.trim().toLowerCase();
     map.set(dKey, (map.get(dKey) || 0) + (Number(r.q) || 0));
   }
@@ -995,7 +1228,7 @@ function matchTokens(haystack, rawQuery) {
 function getFiltered() {
   const tsh = document.getElementById("fTSH").value;
   const st = document.getElementById("fStore").value;
-  const br = activeBrandClick || document.getElementById("fBrand").value;
+  const br = getActiveBrandFilterValue();
   const ds = document.getElementById("fDesc").value;
   const statusQ = document.getElementById("fStatus").value;
   return rowsData.filter(r => {
@@ -1003,7 +1236,7 @@ function getFiltered() {
     if (statusQ && !matchTokens(r.st, statusQ)) return false;
     if (!matchTokens(r.t, tsh)) return false;
     if (!matchTokens(r.s, st)) return false;
-    if (!matchTokens(r.b, br)) return false;
+    if (!matchBrandStrict(r.b, br)) return false;
     if (!matchTokens(r.d, ds)) return false;
     return true;
   });
@@ -1060,12 +1293,11 @@ function render() {
       const matchesArt = selArtLower
         ? r.d.trim().toLowerCase() === selArtLower
         : (!descQuery || matchTokens(r.d, descQuery));
-      if (matchesArt) {
-        const cur = storeRec.get(r.s) || { qty: 0, tsh: r.t };
-        cur.qty += r.q;
-        if ((!cur.tsh || cur.tsh === "-") && r.t && r.t !== "-") cur.tsh = r.t;
-        storeRec.set(r.s, cur);
-      }
+      if (!matchesArt) continue;
+      const cur = storeRec.get(r.s) || { qty: 0, tsh: r.t };
+      cur.qty += r.q;
+      if ((!cur.tsh || cur.tsh === "-") && r.t && r.t !== "-") cur.tsh = r.t;
+      storeRec.set(r.s, cur);
     }
   }
 
@@ -1169,12 +1401,15 @@ function render() {
   }
 
   const bBox = document.getElementById("brandDeviceBox");
-  const bSorted = [...brandDev.entries()].filter(([, q]) => q > 0).sort((a, b) => b[1] - a[1]);
+  const activeBrFilter = getActiveBrandFilterValue();
+  const bSorted = [...brandDev.entries()]
+    .filter(([b, q]) => q > 0 && (!activeBrFilter || matchBrandStrict(b, activeBrFilter)))
+    .sort((a, b) => b[1] - a[1]);
   if (!bSorted.length) {
     bBox.innerHTML = `<span style="color:var(--mut)">Tidak ada stok pada filter ini</span>`;
   } else {
     bBox.innerHTML = bSorted.map(([b, q]) => {
-      const act = activeBrandClick.toLowerCase() === b.toLowerCase() ? "active" : "";
+      const act = activeBrFilter && matchBrandStrict(b, activeBrFilter) && (activeBrandClick || brandCatalog.some(x => x.trim().toLowerCase() === activeBrFilter.toLowerCase())) ? "active" : "";
       const safeArg = String(b).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
       return `<div class="b-chip ${act}" onclick="toggleBrand('${safeArg}')">
         ${getBrandLogoHtml(b)}<span>${b}</span><span class="cnt">${q.toLocaleString("id-ID")}</span>
@@ -1183,7 +1418,7 @@ function render() {
   }
 
   const descVal = (selectedArticleDesc || document.getElementById("fDesc").value).trim();
-  const brandVal = (activeBrandClick || document.getElementById("fBrand").value).trim();
+  const brandVal = activeBrFilter;
   const storeVal = document.getElementById("fStore").value.trim();
   const tshVal = document.getElementById("fTSH").value.trim();
   const statusVal = document.getElementById("fStatus").value.trim();
@@ -1251,6 +1486,7 @@ function clearSelectedArticle() {
 function toggleBrand(b) {
   activeBrandClick = activeBrandClick.toLowerCase() === b.toLowerCase() ? "" : b;
   document.getElementById("fBrand").value = activeBrandClick;
+  artStockCacheKey = "";
   render();
 }
 
@@ -1264,22 +1500,44 @@ document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(btn => {
   });
 });
 
-function wireFilterSearch(inputId, providerType) {
+function wireFilterSearch(inputId, providerType, afterChangeCb = null) {
   const el = document.getElementById(inputId);
   const onSelect = () => {
-    if (inputId === "fBrand") activeBrandClick = "";
+    if (inputId === "fBrand") {
+      const typed = el.value.trim();
+      const matched = brandCatalog.find(b => b.trim().toLowerCase() === typed.toLowerCase());
+      activeBrandClick = matched || "";
+      artStockCacheKey = "";
+    }
     if (inputId === "fDesc") {
       selectedArticleDesc = el.value.trim();
       syncGroupToArticle(selectedArticleDesc);
     }
+    if (inputId === "dailyStoreInput") {
+      const typed = el.value.trim();
+      const matchedStore = storeCatalog.find(s => s.trim().toLowerCase() === typed.toLowerCase());
+      dailySelectedStore = matchedStore || typed;
+    }
     updateCekPromoLink();
+    if (typeof afterChangeCb === "function") afterChangeCb();
     scheduleRender(30);
   };
   el.addEventListener("focus", () => openDd(el, providerType, onSelect, 0));
   el.addEventListener("input", () => {
-    if (inputId === "fBrand") activeBrandClick = "";
+    if (inputId === "fBrand") {
+      const typed = el.value.trim();
+      const matched = brandCatalog.find(b => b.trim().toLowerCase() === typed.toLowerCase());
+      activeBrandClick = matched || "";
+      artStockCacheKey = "";
+    }
     if (inputId === "fDesc") selectedArticleDesc = "";
+    if (inputId === "dailyStoreInput") {
+      const typed = el.value.trim();
+      const matchedStore = storeCatalog.find(s => s.trim().toLowerCase() === typed.toLowerCase());
+      dailySelectedStore = matchedStore || typed;
+    }
     updateCekPromoLink();
+    if (typeof afterChangeCb === "function") afterChangeCb();
     openDd(el, providerType, onSelect, 120);
     scheduleRender(250);
   });
@@ -1291,9 +1549,208 @@ wireFilterSearch("fBrand", "brand");
 wireFilterSearch("fDesc", "article");
 wireFilterSearch("fStatus", "status");
 wireFilterSearch("recTSH", "rec_tsh");
+wireFilterSearch("dailyStoreInput", "store", () => renderDailyStock());
 
 wireFilterSearch("rotFromStore", "store");
 wireFilterSearch("rotToStore", "store");
+
+/* STOK DAILY TOKO LOGIC */
+function escHtml(str) {
+  return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function getDailyCategoryLabel() {
+  const arr = [];
+  if (dailyCategories.has("STOCK DEVICE")) arr.push("STOCK DEVICE");
+  if (dailyCategories.has("STOCK LAPTOP")) arr.push("STOCK LAPTOP");
+  return arr.join(" & ") || "STOCK DEVICE";
+}
+
+function syncDailyCatButtons() {
+  document.querySelectorAll("#dailyCatTabs .tab-btn").forEach(b => {
+    b.classList.toggle("active", dailyCategories.has(b.dataset.dcat));
+  });
+}
+
+document.querySelectorAll("#dailyCatTabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const cat = btn.dataset.dcat === "STOCK LAPTOP" ? "STOCK LAPTOP" : "STOCK DEVICE";
+    if (dailyCategories.has(cat)) {
+      if (dailyCategories.size === 1) {
+        return toast("Minimal 1 kategori stok harus dipilih");
+      }
+      dailyCategories.delete(cat);
+    } else {
+      dailyCategories.add(cat);
+    }
+    syncDailyCatButtons();
+    renderDailyStock();
+  });
+});
+
+document.getElementById("resetDailyBtn").addEventListener("click", () => {
+  dailySelectedStore = "";
+  dailyCategories = new Set(["STOCK DEVICE"]);
+  const inp = document.getElementById("dailyStoreInput");
+  if (inp) inp.value = "";
+  syncDailyCatButtons();
+  hideDd();
+  renderDailyStock();
+});
+
+function renderDailyStock() {
+  const titleEl = document.getElementById("dailySheetTitle");
+  const subEl = document.getElementById("dailySheetSub");
+  const boxEl = document.getElementById("dailyTableContainer");
+  if (!boxEl) return;
+
+  const catLabel = getDailyCategoryLabel();
+  const qStore = String(dailySelectedStore || "").trim().toLowerCase();
+  if (!qStore) {
+    if (titleEl) titleEl.textContent = `STOK DAILY TOKO — ${catLabel}`;
+    if (subEl) subEl.textContent = "Filter toko harus dipilih terlebih dahulu agar tabel menampilkan hasil.";
+    boxEl.innerHTML = `<div class="daily-empty-box">Silakan pilih <b>Nama Toko</b> pada filter di atas untuk menampilkan tabel <b>${escHtml(catLabel)}</b>.</div>`;
+    return;
+  }
+
+  const matchedStore = storeCatalog.find(s => s.trim().toLowerCase() === qStore);
+  const activeStoreLabel = matchedStore || dailySelectedStore.trim();
+
+  const matchingRows = rowsData.filter(r => {
+    if (!dailyCategories.has(r.g)) return false;
+    if (r.q <= 0) return false;
+    const sLow = String(r.s || "").trim().toLowerCase();
+    return matchedStore ? sLow === matchedStore.trim().toLowerCase() : sLow.includes(qStore);
+  });
+
+  if (titleEl) titleEl.textContent = `${activeStoreLabel} — ${catLabel}`;
+  if (subEl) subEl.textContent = `Urutan Brand & Article Description A–Z • ${updateLabel}`;
+
+  if (!matchingRows.length) {
+    boxEl.innerHTML = `<div class="daily-empty-box">Tidak ada stok <b>${escHtml(catLabel)}</b> untuk toko <b>${escHtml(activeStoreLabel)}</b>.</div>`;
+    return;
+  }
+
+  const brandMap = new Map();
+  let grandTotal = 0;
+
+  for (const r of matchingRows) {
+    const bName = (r.b || "OTHER").trim();
+    const bKey = bName.toUpperCase();
+    if (!brandMap.has(bKey)) {
+      brandMap.set(bKey, { brand: bName, total: 0, arts: new Map() });
+    }
+    const bg = brandMap.get(bKey);
+    const qty = Number(r.q) || 0;
+    bg.total += qty;
+    grandTotal += qty;
+
+    const desc = (r.d || "-").trim();
+    const artCode = String(r.c || "").trim();
+    const aKey = `${artCode.toLowerCase()}||${desc.toLowerCase()}`;
+    const prev = bg.arts.get(aKey);
+    bg.arts.set(aKey, {
+      code: prev?.code || artCode,
+      desc,
+      qty: (prev?.qty || 0) + qty
+    });
+  }
+
+  const sortedBrands = [...brandMap.values()].sort((a, b) =>
+    a.brand.localeCompare(b.brand, "en", { sensitivity: "base" })
+  );
+
+  const brandBlocks = sortedBrands.map(bg => {
+    const sortedArts = [...bg.arts.values()].sort((a, b) =>
+      a.desc.localeCompare(b.desc, "en", { sensitivity: "base" }) ||
+      a.code.localeCompare(b.code, "en", { numeric: true })
+    );
+    const cells = [
+      { kind: "brand", code: "", label: bg.brand, qty: bg.total },
+      ...sortedArts.map(a => ({ kind: "item", code: a.code, label: a.desc, qty: a.qty }))
+    ];
+    return { brand: bg.brand, cells };
+  });
+
+  const totalSlots = brandBlocks.reduce((acc, blk) => acc + blk.cells.length, 0);
+  const targetPerCol = Math.ceil(totalSlots / 3);
+  const cols = [[], [], []];
+  let colIdx = 0;
+
+  for (const blk of brandBlocks) {
+    if (colIdx < 2 && cols[colIdx].length > 0 && (cols[colIdx].length + blk.cells.length) > targetPerCol + 4) {
+      colIdx++;
+    }
+    for (const c of blk.cells) {
+      cols[colIdx].push(c);
+    }
+  }
+
+  const maxRows = Math.max(cols[0].length, cols[1].length, cols[2].length);
+
+  function renderCellTriple(cell) {
+    if (!cell) {
+      return `<td class="d-art"></td><td class="d-desc"></td><td class="d-qty"></td>`;
+    }
+    if (cell.kind === "brand") {
+      return `<td colspan="2" class="d-brand-merge">${escHtml(cell.label)}</td><td class="d-qty d-brand-qty">${cell.qty.toLocaleString("id-ID")}</td>`;
+    }
+    return `<td class="d-art">${escHtml(cell.code)}</td><td class="d-desc">${escHtml(cell.label)}</td><td class="d-qty">${cell.qty.toLocaleString("id-ID")}</td>`;
+  }
+
+  const bodyRowsHtml = [];
+  for (let i = 0; i < maxRows; i++) {
+    const c0 = cols[0][i] || null;
+    const c1 = cols[1][i] || null;
+    const c2 = cols[2][i] || null;
+    bodyRowsHtml.push(`<tr>
+      ${renderCellTriple(c0)}
+      ${renderCellTriple(c1)}
+      ${renderCellTriple(c2)}
+    </tr>`);
+  }
+
+  bodyRowsHtml.push(`<tr class="d-grand-row">
+    <td colspan="2" style="text-align:center">Grand Total</td>
+    <td class="d-qty">${grandTotal.toLocaleString("id-ID")}</td>
+    <td class="d-art"></td>
+    <td class="d-desc"></td>
+    <td class="d-qty"></td>
+    <td class="d-art"></td>
+    <td class="d-desc"></td>
+    <td class="d-qty"></td>
+  </tr>`);
+
+  boxEl.innerHTML = `<div class="daily-sheet-wrap">
+    <table class="daily-3col">
+      <thead>
+        <tr>
+          <th class="d-hdr-main d-art">Article</th>
+          <th class="d-hdr-main d-desc">Article Description</th>
+          <th class="d-hdr-main d-qty">Quantity</th>
+          <th class="d-hdr-main d-art">Article</th>
+          <th class="d-hdr-main d-desc">Article Description</th>
+          <th class="d-hdr-main d-qty">Quantity</th>
+          <th class="d-hdr-main d-art">Article</th>
+          <th class="d-hdr-main d-desc">Article Description</th>
+          <th class="d-hdr-main d-qty">Quantity</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${bodyRowsHtml.join("")}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+document.getElementById("captureDailyBtn").addEventListener("click", () => {
+  if (!String(dailySelectedStore || "").trim()) {
+    return toast("Pilih nama toko terlebih dahulu sebelum capture");
+  }
+  const safeStore = String(dailySelectedStore).trim().replace(/[^a-zA-Z0-9_-]+/g, "_");
+  const safeCat = getDailyCategoryLabel().replace(/[^a-zA-Z0-9]+/g, "_");
+  snapEl("captureDailyCard", `Stok_Daily_${safeStore}_${safeCat}.png`);
+});
 
 document.getElementById("clearRecTshBtn").addEventListener("click", () => {
   document.getElementById("recTSH").value = "";
@@ -1305,6 +1762,7 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   activeBrandClick = "";
   selectedArticleDesc = "";
   showAllTableRows = false;
+  artStockCacheKey = "";
   hideDd();
   setActiveGroup(DEFAULT_GROUP);
   render();
@@ -1423,21 +1881,24 @@ document.getElementById("copyRotWaBtn").addEventListener("click", async () => {
 });
 
 renderRotRows();
+renderDailyStock();
 
 async function snapEl(elId, fileName) {
   const el = document.getElementById(elId);
   if (!el || typeof htmlToImage === "undefined") return toast("Fitur capture belum siap");
   toast("Menyiapkan screenshot HD...");
 
-  const scrollBoxes = [...el.querySelectorAll(".rec-list")];
+  const scrollBoxes = [...el.querySelectorAll(".rec-list, .daily-sheet-wrap")];
   const prevStyles = scrollBoxes.map(box => ({
     el: box,
     maxHeight: box.style.maxHeight,
-    overflow: box.style.overflow
+    overflow: box.style.overflow,
+    overflowX: box.style.overflowX
   }));
   scrollBoxes.forEach(box => {
     box.style.maxHeight = "none";
     box.style.overflow = "visible";
+    box.style.overflowX = "visible";
   });
 
   try {
@@ -1465,6 +1926,7 @@ async function snapEl(elId, fileName) {
     prevStyles.forEach(item => {
       item.el.style.maxHeight = item.maxHeight;
       item.el.style.overflow = item.overflow;
+      item.el.style.overflowX = item.overflowX;
     });
   }
 }
@@ -1516,7 +1978,6 @@ loadState();
 
 <script>
 (function() {
-  const PASS_HASH = "5fe3402d86de148a165d2d113c3f312b3a4d0871b9e38ebc9050c399abb967b1";
   const SESSION_KEY = "spr_tangban_unlocked_v1";
   const lockEl = document.getElementById("lockScreen");
   const appEl = document.getElementById("captureDashboard");
@@ -1540,11 +2001,6 @@ loadState();
     if (appEl) appEl.style.display = locked ? "none" : "";
   }
 
-  async function sha256Hex(str) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
-  }
-
   if (sessionStorage.getItem(SESSION_KEY) === "1") {
     setLocked(false);
   } else {
@@ -1555,8 +2011,8 @@ loadState();
   if (formEl) {
     formEl.addEventListener("submit", async function(e) {
       e.preventDefault();
-      const digest = await sha256Hex(inputEl.value);
-      if (digest === PASS_HASH) {
+      const digest = await hashPassHex(inputEl.value);
+      if (digest === LOGIN_PASS_HASH) {
         sessionStorage.setItem(SESSION_KEY, "1");
         if (errEl) errEl.style.display = "none";
         setLocked(false);
