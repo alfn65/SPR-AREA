@@ -40,18 +40,20 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:v
   .btn-icon{padding:6px 8px}
 }
 .actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.btn{border:0;border-radius:7px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.12s}
+.btn{border:0;border-radius:7px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.12s;text-decoration:none}
 .btn-icon{padding:7px 9px;justify-content:center}
 .btn-w{background:#fff;color:var(--red-dark)}.btn-w:hover{background:#fee2e2}
 .btn-y{background:#facc15;color:#1e293b}.btn-y:hover{background:#fde047}
 .btn-d{background:rgba(0,0,0,.28);color:#fff;border:1px solid rgba(255,255,255,.25)}.btn-d:hover{background:rgba(0,0,0,.42)}
 .btn-wa{background:#16a34a;color:#fff}.btn-wa:hover{background:#15803d}
 .btn-sm{padding:5px 9px;font-size:11px;border-radius:6px}
+.promo-mini-btn{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 9px;border-radius:6px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700;text-decoration:none;transition:.12s}
+.promo-mini-btn:hover{background:#dbeafe;border-color:#93c5fd}
 .wrap{max-width:1440px;margin:14px auto;padding:0 14px;display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .sec-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .sec-title{font-weight:800;font-size:13px;text-transform:uppercase;color:#1e293b;display:flex;align-items:center;gap:6px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:start}
 .fg{position:relative}
 .fg label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
 .fg input,.fg select{width:100%;padding:7px 9px;border:1px solid var(--bdr);border-radius:7px;font-size:12px;background:#f8fafc;color:var(--txt)}
@@ -135,7 +137,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
   .rot-do-wrap input{flex:1;width:auto;min-width:0}
 }
 .toast{position:fixed;bottom:16px;right:16px;background:#0f172a;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600;z-index:99;display:none;box-shadow:0 4px 12px rgba(0,0,0,.22)}
-@media print{.hdr .actions,.btn,.grp-tabs,.filters,.tbl-more-bar,.dd-menu,.rec-tsh-bar{display:none!important}.tbl-box{max-height:none;overflow:visible}}
+@media print{.hdr .actions,.btn,.grp-tabs,.filters,.tbl-more-bar,.dd-menu,.rec-tsh-bar,.promo-mini-btn{display:none!important}.tbl-box{max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -166,11 +168,11 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
         <span>Unduh Aplikasi SPR</span>
       </button>
-      <label class="btn btn-w btn-icon" title="Upload Excel" aria-label="Upload Excel">
+      <label class="btn btn-w btn-icon" title="Upload Excel Stok" aria-label="Upload Excel Stok">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden/>
       </label>
-      <button class="btn btn-y btn-icon" id="exportJsonBtn" type="button" title="Download JSON" aria-label="Download JSON">
+      <button class="btn btn-y btn-icon" id="exportJsonBtn" type="button" title="Download JSON Stok" aria-label="Download JSON Stok">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </button>
     </div>
@@ -190,6 +192,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
       <div class="fg">
         <label>🔍 MAU CARI BARANG APA ? Ketik aja disini</label>
         <div class="search-wrap"><input type="text" id="fDesc" autocomplete="off" placeholder="Ketik tipe / artikel..."/></div>
+        <a id="cekPromoBtn" class="promo-mini-btn" href="https://eraspace.com" target="_blank" rel="noopener noreferrer">Cek Promo ↗</a>
       </div>
       <div class="fg">
         <label>Filter Brand</label>
@@ -207,7 +210,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
     <div class="grp-tabs" id="stockGroupTabs">
       <div class="grp-left">
         <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
-        <button class="tab-btn" data-grp="ALL">SEMUA STOK</button>
+        <button class="tab-btn" data-grp="ALL">Semua Stok</button>
         <button class="tab-btn active" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
         <button class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
         <button class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
@@ -232,7 +235,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
     <section class="card" id="captureRecCard">
       <div class="sec-top">
         <div class="sec-title">Rekomendasi Toko Pengambilan Stok</div>
-        <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi HD" aria-label="Capture Rekomendasi HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture</span></button>
+        <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi HD" aria-label="Capture Rekomendasi HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture HD</span></button>
       </div>
       <div class="rec-tsh-bar">
         <div class="fg">
@@ -454,17 +457,46 @@ function scheduleRender(delay = 140) {
   renderTimer = setTimeout(() => render(), delay);
 }
 
+function updateCekPromoLink() {
+  const btn = document.getElementById("cekPromoBtn");
+  if (!btn) return;
+  const descQ = (selectedArticleDesc || document.getElementById("fDesc").value || "").trim();
+  const brandQ = (activeBrandClick || document.getElementById("fBrand").value || "").trim();
+  const q = descQ || brandQ;
+  btn.href = q
+    ? `https://eraspace.com/search?q=${encodeURIComponent(q)}`
+    : "https://eraspace.com";
+  btn.title = q
+    ? `Cek promo "${q}" di eraspace.com`
+    : "Buka eraspace.com";
+}
+
 function isDemoOrLduDesc(artDesc) {
   const s = String(artDesc || "").trim().toLowerCase();
   return /\b(demo|ldu)\b/.test(s) || /(?:^|[^a-z0-9])(demo|ldu)(?:[^a-z0-9]|$)/i.test(s) || s.includes("demo") || s.includes("ldu");
 }
 
-function classifyStock(mg2, artDesc) {
+function isItelDevice(mg2, artDesc, brand) {
+  const m = String(mg2 || "").trim().toUpperCase().replace(/\s+/g, "");
+  const b = String(brand || "").trim().toUpperCase();
+  const d = String(artDesc || "").trim().toUpperCase();
+  return m.includes("MBLPHNS-ITEL") || m.includes("ITEL-MBLPHNS") || b === "ITEL" || /\bITEL\b/.test(d);
+}
+
+function classifyStock(mg2, artDesc, brand = "") {
   if (isDemoOrLduDesc(artDesc)) return "STOCK DEMOLIVE";
+  if (isItelDevice(mg2, artDesc, brand)) return "STOCK DEVICE";
   const k = String(mg2 || "").trim().toUpperCase();
   if (DEVICE_GROUPS.has(k)) return "STOCK DEVICE";
   if (LAPTOP_GROUPS.has(k)) return "STOCK LAPTOP";
   return "STOCK ACCESORIES";
+}
+
+function resolveRowGroup(r) {
+  if (isDemoOrLduDesc(r.d)) return "STOCK DEMOLIVE";
+  if (isItelDevice(r.mg2, r.d, r.b)) return "STOCK DEVICE";
+  if (r.g === "STOCK DEMOLIVE") return classifyStock(r.mg2, r.d, r.b);
+  return r.g || classifyStock(r.mg2, r.d, r.b);
 }
 
 function groupPriority(g) {
@@ -541,7 +573,8 @@ function normalizeRows(rawRows, fileName) {
       s: store || "UNKNOWN STORE",
       t: tsh || "-",
       b: brand || "OTHER",
-      g: classifyStock(mg2, artDesc),
+      mg2,
+      g: classifyStock(mg2, artDesc, brand),
       q: qty
     });
   }
@@ -571,7 +604,7 @@ async function saveState() {
 }
 
 function applyLoadedData(list, label, mode, silentToast = false) {
-  rowsData = list;
+  rowsData = list.map(r => ({ ...r, g: resolveRowGroup(r) }));
   updateLabel = label;
   dataSourceMode = mode;
   activeBrandClick = "";
@@ -596,10 +629,7 @@ async function fetchRemoteJson({ force = false, silent = false } = {}) {
     const parsed = await resp.json();
     const rawList = Array.isArray(parsed) ? normalizeRows(parsed, "spr_tangban_stok.json") : (parsed.rowsData || []);
     const list = Array.isArray(rawList)
-      ? rawList.map(r => ({
-          ...r,
-          g: isDemoOrLduDesc(r.d) ? "STOCK DEMOLIVE" : (r.g === "STOCK DEMOLIVE" ? classifyStock("", r.d) : r.g)
-        }))
+      ? rawList.map(r => ({ ...r, g: resolveRowGroup(r) }))
       : [];
     if (!list.length) return false;
 
@@ -630,12 +660,10 @@ async function loadState() {
       const g = tx.objectStore("kv").get("state");
       g.onsuccess = () => {
         if (g.result && Array.isArray(g.result.rowsData) && g.result.rowsData.length) {
-          const mapped = g.result.rowsData.map(r => ({
-            ...r,
-            g: isDemoOrLduDesc(r.d) ? "STOCK DEMOLIVE" : (r.g === "STOCK DEMOLIVE" ? classifyStock("", r.d) : r.g)
-          }));
+          const mapped = g.result.rowsData.map(r => ({ ...r, g: resolveRowGroup(r) }));
           hasLocal = true;
           applyLoadedData(mapped, g.result.updateLabel || updateLabel, g.result.dataSourceMode || "manual", true);
+          saveState();
         }
         resolve();
       };
@@ -943,6 +971,7 @@ function hasActiveFilter() {
 }
 
 function render() {
+  updateCekPromoLink();
   const filtered = getFiltered();
   let totQty = 0, devQty = 0, lapQty = 0, accQty = 0, demoQty = 0;
   const stores = new Set();
@@ -1182,6 +1211,7 @@ function wireFilterSearch(inputId, providerType) {
   const onUpdate = () => {
     if (inputId === "fBrand") activeBrandClick = "";
     if (inputId === "fDesc") selectedArticleDesc = "";
+    updateCekPromoLink();
     scheduleRender(90);
   };
   el.addEventListener("focus", () => openDd(el, providerType, onUpdate));
