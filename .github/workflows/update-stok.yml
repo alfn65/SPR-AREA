@@ -45,12 +45,8 @@ jobs:
               "COMPUTER-LAPTOP-LENO","COMPUTER-LAPTOP-ZYRE","COMPUTER-PC-APPLE"
             ]);
 
-            function normalizeStatus(raw) {
-              const s = String(raw || "").replace(/\s+/g, " ").trim().toUpperCase();
-              if (!s || s === "-") return "";
-              if (s.includes("EDEL")) return "EDEL ESTO";
-              if (s === "ESTO" || /\bESTO\b/.test(s)) return "ESTO";
-              return s;
+            function cleanStatusValue(raw) {
+              return String(raw ?? "").replace(/\s+/g, " ").trim();
             }
             function isDemoOrLduDesc(artDesc) {
               const s = String(artDesc || "").trim().toLowerCase();
@@ -107,21 +103,23 @@ jobs:
               const tsh = String(pickCol(r, ["tsh","area","spv"]) || "").replace(/\s+/g, " ").trim();
               const brand = String(pickCol(r, ["brand name","brand_name","brand","merek"]) || "").replace(/\s+/g, " ").trim();
               const mg2 = String(pickCol(r, ["material grp desc. 2","material grp desc 2","material_grp_desc_2","mat grp desc 2","mg2"]) || "").replace(/\s+/g, " ").trim();
-              const status = normalizeStatus(pickCol(r, ["status","stock status","status stok","status_stok","status barang","esto / edel esto","esto"]));
+              const status = cleanStatusValue(pickCol(r, ["status"]));
               const qtyRaw = pickCol(r, ["quantity","stock","qty","stok","avail stock","available stock","unrestricted"]);
               const qty = Number(String(qtyRaw ?? 0).replace(/[^0-9.-]/g, "")) || 0;
               if (!artCode && !artDesc && !store) continue;
               list.push({ c: artCode, d: artDesc, s: store || "UNKNOWN STORE", t: tsh || "-", b: brand || "OTHER", mg2, st: status, g: classifyStock(mg2, artDesc, brand), q: qty });
             }
 
-            const nowWib = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 16).replace("T", " ") + " WIB";
-            const m = latestFile.match(/(\d{2})(\d{2})(\d{2})/);
-            const updateLabel = m
-              ? `Data tgl ${m[1]}/${m[2]}/20${m[3]} (Update: ${nowWib})`
-              : `Update: ${nowWib} (${latestFile})`;
+            const wibDate = new Date(Date.now() + 7 * 3600 * 1000);
+            const dd = String(wibDate.getUTCDate()).padStart(2, "0");
+            const mm = String(wibDate.getUTCMonth() + 1).padStart(2, "0");
+            const yyyy = wibDate.getUTCFullYear();
+            const hh = String(wibDate.getUTCHours()).padStart(2, "0");
+            const min = String(wibDate.getUTCMinutes()).padStart(2, "0");
+            const updateLabel = `Update: ${dd}/${mm}/${yyyy} ${hh}:${min} WIB`;
 
             fs.writeFileSync("spr_tangban_stok.json", JSON.stringify({ updateLabel, rowsData: list }));
-            console.log("Sukses update spr_tangban_stok.json dari", latestFile, "total baris:", list.length);
+            console.log("Sukses update spr_tangban_stok.json, total baris:", list.length);
           '
 
       - name: Commit & Push spr_tangban_stok.json
