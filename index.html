@@ -53,13 +53,12 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:v
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .sec-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .sec-title{font-weight:800;font-size:13px;text-transform:uppercase;color:#1e293b;display:flex;align-items:center;gap:6px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:start}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;align-items:start}
 .fg{position:relative}
 .fg label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
 .fg input,.fg select{width:100%;padding:7px 9px;border:1px solid var(--bdr);border-radius:7px;font-size:12px;background:#f8fafc;color:var(--txt)}
 .fg input:focus,.fg select:focus{outline:2px solid var(--red);background:#fff}
-.grp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;align-items:center;justify-content:space-between}
-.grp-left{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;align-items:center}
 .tab-btn{padding:6px 12px;border-radius:99px;border:1px solid var(--bdr);background:#f8fafc;font-size:11px;font-weight:700;cursor:pointer;color:#334155}
 .tab-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
@@ -112,9 +111,6 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
 .dd-item:hover,.dd-item.is-dev{background:#fef2f2}
 .dd-name{font-weight:600;line-height:1.3;word-break:break-word}
 .dd-tag{font-size:10px;font-weight:800;padding:2px 6px;border-radius:99px;white-space:nowrap;flex-shrink:0}
-.tag-dev{background:#dcfce7;color:#166534}
-.tag-lap{background:#dbeafe;color:#1e40af}
-.tag-other{background:#f1f5f9;color:#475569}
 .tag-stk{background:#dcfce7;color:#166534}
 /* ROTASI APPROVAL FORM */
 .rot-top-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}
@@ -206,16 +202,22 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
         <label>Filter Toko</label>
         <div class="search-wrap"><input type="text" id="fStore" autocomplete="off" placeholder="Ketik nama toko..."/></div>
       </div>
+      <div class="fg">
+        <label>Filter Status Stok</label>
+        <select id="fStatus">
+          <option value="ALL">Semua Status</option>
+          <option value="ESTO">ESTO</option>
+          <option value="EDEL ESTO">EDEL ESTO</option>
+        </select>
+      </div>
     </div>
     <div class="grp-tabs" id="stockGroupTabs">
-      <div class="grp-left">
-        <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
-        <button class="tab-btn" data-grp="ALL">SEMUA STOK</button>
-        <button class="tab-btn active" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
-        <button class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
-        <button class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
-        <button class="tab-btn" data-grp="STOCK DEMOLIVE">4. STOCK DEMOLIVE</button>
-      </div>
+      <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
+      <button type="button" class="tab-btn" data-grp="ALL">SEMUA STOCK</button>
+      <button type="button" class="tab-btn active" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
+      <button type="button" class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
+      <button type="button" class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
+      <button type="button" class="tab-btn" data-grp="STOCK DEMOLIVE">4. STOCK DEMOLIVE</button>
     </div>
   </section>
 
@@ -234,7 +236,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
   <div class="grid-2">
     <section class="card" id="captureRecCard">
       <div class="sec-top">
-        <div class="sec-title">Rekomendasi Toko Pengambilan Stok</div>
+        <div class="sec-title">List Toko Yang Punya Stok</div>
         <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi HD" aria-label="Capture Rekomendasi HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture</span></button>
       </div>
       <div class="rec-tsh-bar">
@@ -429,11 +431,13 @@ const LAPTOP_GROUPS = new Set([
 const DEFAULT_GROUP = "STOCK DEVICE";
 let rowsData = [];
 let articleCatalog = [];
+let articleGroupMap = new Map();
 let tshCatalog = [];
 let storeCatalog = [];
 let brandCatalog = [];
 let updateLabel = "Belum ada file diupload";
 let activeGroup = DEFAULT_GROUP;
+let activeStatus = "ALL";
 let activeBrandClick = "";
 let selectedArticleDesc = "";
 let dataSourceMode = "none";
@@ -442,9 +446,14 @@ const INITIAL_ROW_LIMIT = 80;
 const MAX_ROT_ITEMS = 100;
 let rotItems = [{ desc: "", qty: "" }];
 let renderTimer = null;
+let ddTimer = null;
 let activeDdInput = null;
 let activeDdProvider = null;
 let activeDdCallback = null;
+
+/* Cache stok dropdown artikel agar ketik search tidak ngelag */
+let artStockCacheKey = "";
+let artStockCacheMap = new Map();
 
 const toast = (msg) => {
   const el = document.getElementById("toast");
@@ -452,9 +461,25 @@ const toast = (msg) => {
   clearTimeout(toast._t); toast._t = setTimeout(() => el.style.display = "none", 2400);
 };
 
-function scheduleRender(delay = 140) {
+function scheduleRender(delay = 250) {
   clearTimeout(renderTimer);
   renderTimer = setTimeout(() => render(), delay);
+}
+
+function setActiveGroup(grp) {
+  activeGroup = grp;
+  document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => {
+    x.classList.toggle("active", x.dataset.grp === grp);
+  });
+}
+
+function syncGroupToArticle(descStr) {
+  const key = String(descStr || "").trim().toLowerCase();
+  if (!key) return;
+  const g = articleGroupMap.get(key);
+  if (g && activeGroup !== g) {
+    setActiveGroup(g);
+  }
 }
 
 function updateCekPromoLink() {
@@ -469,6 +494,14 @@ function updateCekPromoLink() {
   btn.title = q
     ? `Cek promo "${q}" di eraspace.com`
     : "Buka eraspace.com";
+}
+
+function normalizeStatus(rawStatus) {
+  const s = String(rawStatus || "").replace(/\s+/g, " ").trim().toUpperCase();
+  if (!s || s === "-") return "";
+  if (s.includes("EDEL")) return "EDEL ESTO";
+  if (s === "ESTO" || /\bESTO\b/.test(s)) return "ESTO";
+  return s;
 }
 
 function isDemoOrLduDesc(artDesc) {
@@ -520,7 +553,7 @@ function rebuildCatalogs() {
       const key = r.d.toLowerCase();
       const prio = groupPriority(r.g);
       if (!artMap.has(key) || prio < artMap.get(key).prio) {
-        artMap.set(key, { d: r.d, g: r.g, prio });
+        artMap.set(key, { d: r.d, dLow: key, g: r.g, prio });
       }
     }
   }
@@ -528,9 +561,15 @@ function rebuildCatalogs() {
   articleCatalog = [...artMap.values()].sort((a, b) =>
     a.prio - b.prio || a.d.localeCompare(b.d, "id", { sensitivity: "base" })
   );
+  articleGroupMap = new Map();
+  for (const it of articleCatalog) {
+    articleGroupMap.set(it.dLow, it.g);
+  }
   tshCatalog = [...tshSet].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
   storeCatalog = [...storeSet].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
   brandCatalog = [...brandSet].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
+  artStockCacheKey = "";
+  artStockCacheMap = new Map();
 }
 
 function stripLeadingZeros(code) {
@@ -564,6 +603,8 @@ function normalizeRows(rawRows, fileName) {
     const tsh = String(pickCol(r, ["tsh","area","spv"]) || "").replace(/\s+/g, " ").trim();
     const brand = String(pickCol(r, ["brand name","brand_name","brand","merek"]) || "").replace(/\s+/g, " ").trim();
     const mg2 = String(pickCol(r, ["material grp desc. 2","material grp desc 2","material_grp_desc_2","mat grp desc 2","mg2"]) || "").replace(/\s+/g, " ").trim();
+    const statusRaw = pickCol(r, ["status","stock status","status stok","status_stok","status barang","esto / edel esto","esto"]);
+    const status = normalizeStatus(statusRaw);
     const qtyRaw = pickCol(r, ["quantity","stock","qty","stok","avail stock","available stock","unrestricted"]);
     const qty = Number(String(qtyRaw ?? 0).replace(/[^0-9.-]/g, "")) || 0;
     if (!artCode && !artDesc && !store) continue;
@@ -574,6 +615,7 @@ function normalizeRows(rawRows, fileName) {
       t: tsh || "-",
       b: brand || "OTHER",
       mg2,
+      st: status,
       g: classifyStock(mg2, artDesc, brand),
       q: qty
     });
@@ -604,7 +646,7 @@ async function saveState() {
 }
 
 function applyLoadedData(list, label, mode, silentToast = false) {
-  rowsData = list.map(r => ({ ...r, g: resolveRowGroup(r) }));
+  rowsData = list.map(r => ({ ...r, st: normalizeStatus(r.st), g: resolveRowGroup(r) }));
   updateLabel = label;
   dataSourceMode = mode;
   activeBrandClick = "";
@@ -629,7 +671,7 @@ async function fetchRemoteJson({ force = false, silent = false } = {}) {
     const parsed = await resp.json();
     const rawList = Array.isArray(parsed) ? normalizeRows(parsed, "spr_tangban_stok.json") : (parsed.rowsData || []);
     const list = Array.isArray(rawList)
-      ? rawList.map(r => ({ ...r, g: resolveRowGroup(r) }))
+      ? rawList.map(r => ({ ...r, st: normalizeStatus(r.st), g: resolveRowGroup(r) }))
       : [];
     if (!list.length) return false;
 
@@ -660,7 +702,7 @@ async function loadState() {
       const g = tx.objectStore("kv").get("state");
       g.onsuccess = () => {
         if (g.result && Array.isArray(g.result.rowsData) && g.result.rowsData.length) {
-          const mapped = g.result.rowsData.map(r => ({ ...r, g: resolveRowGroup(r) }));
+          const mapped = g.result.rowsData.map(r => ({ ...r, st: normalizeStatus(r.st), g: resolveRowGroup(r) }));
           hasLocal = true;
           applyLoadedData(mapped, g.result.updateLabel || updateLabel, g.result.dataSourceMode || "manual", true);
           saveState();
@@ -729,6 +771,7 @@ function getTshStockMap() {
   for (const r of rowsData) {
     if (!r.t || r.t === "-" || r.q <= 0) continue;
     if (activeGroup !== "ALL" && r.g !== activeGroup) continue;
+    if (activeStatus !== "ALL" && normalizeStatus(r.st) !== activeStatus) continue;
     if (!matchTokens(r.s, stQuery)) continue;
     if (!matchTokens(r.b, brQuery)) continue;
     const matchesArt = selArtLower
@@ -740,45 +783,49 @@ function getTshStockMap() {
   return map;
 }
 
-function getArticleStockMap(ignoreDescFilter = false) {
-  const tsh = document.getElementById("fTSH").value;
-  const st = document.getElementById("fStore").value;
-  const br = activeBrandClick || document.getElementById("fBrand").value;
-  const ds = ignoreDescFilter ? "" : document.getElementById("fDesc").value;
+/* Stok per artikel di dropdown TIDAK terpacu tombol Kategori Stok (activeGroup),
+   dan di-cache supaya ngetik di kotak search tetap ringan & tidak ngelag */
+function getArticleStockMap() {
+  const tsh = document.getElementById("fTSH").value.trim().toLowerCase();
+  const st = document.getElementById("fStore").value.trim().toLowerCase();
+  const br = (activeBrandClick || document.getElementById("fBrand").value).trim().toLowerCase();
+  const key = `${activeStatus}|${tsh}|${st}|${br}`;
+  if (key === artStockCacheKey) return artStockCacheMap;
 
   const map = new Map();
   for (const r of rowsData) {
     if (!r.d) continue;
-    if (activeGroup !== "ALL" && r.g !== activeGroup) continue;
-    if (!matchTokens(r.t, tsh)) continue;
-    if (!matchTokens(r.s, st)) continue;
-    if (!matchTokens(r.b, br)) continue;
-    if (!matchTokens(r.d, ds)) continue;
-    const key = r.d.trim().toLowerCase();
-    map.set(key, (map.get(key) || 0) + (Number(r.q) || 0));
+    if (activeStatus !== "ALL" && normalizeStatus(r.st) !== activeStatus) continue;
+    if (tsh && !matchTokens(r.t, tsh)) continue;
+    if (st && !matchTokens(r.s, st)) continue;
+    if (br && !matchTokens(r.b, br)) continue;
+    const dKey = r.d.trim().toLowerCase();
+    map.set(dKey, (map.get(dKey) || 0) + (Number(r.q) || 0));
   }
+  artStockCacheKey = key;
+  artStockCacheMap = map;
   return map;
 }
 
-function getDdItems(providerType, queryStr, inputEl = null) {
+function getDdItems(providerType, queryStr) {
   const rawQ = String(queryStr || "").trim().toLowerCase();
   const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
 
   if (providerType === "article") {
     if (!articleCatalog.length) return [];
-    const isFilterArticleInput = inputEl && inputEl.id === "fDesc";
-    const qtyMap = getArticleStockMap(Boolean(isFilterArticleInput));
-    const list = tokens.length
-      ? articleCatalog.filter(it => {
-          const hay = it.d.toLowerCase();
-          return tokens.every(tk => hay.includes(tk));
-        })
-      : articleCatalog.slice(0, 80);
+    const qtyMap = getArticleStockMap();
+    const list = [];
+    for (let i = 0; i < articleCatalog.length; i++) {
+      const it = articleCatalog[i];
+      if (!tokens.length || tokens.every(tk => it.dLow.includes(tk))) {
+        list.push(it);
+        if (list.length >= 60) break;
+      }
+    }
     return list.map(it => {
-      const qty = qtyMap.get(it.d.trim().toLowerCase()) || 0;
+      const qty = qtyMap.get(it.dLow) || 0;
       return {
         value: it.d,
-        isDev: false,
         tag: `Stok: ${qty.toLocaleString("id-ID")}`,
         tagCls: "tag-stk"
       };
@@ -794,11 +841,11 @@ function getDdItems(providerType, queryStr, inputEl = null) {
         const hay = it.value.toLowerCase();
         return tokens.every(tk => hay.includes(tk));
       })
-      .sort((a, b) => b.qty - a.qty || a.value.localeCompare(b.value, "id", { sensitivity: "base" }));
+      .sort((a, b) => b.qty - a.qty || a.value.localeCompare(b.value, "id", { sensitivity: "base" }))
+      .slice(0, 60);
 
     return candidates.map(it => ({
       value: it.value,
-      isDev: false,
       tag: `Stok: ${it.qty.toLocaleString("id-ID")}`,
       tagCls: "tag-stk"
     }));
@@ -809,16 +856,17 @@ function getDdItems(providerType, queryStr, inputEl = null) {
     : providerType === "brand" ? brandCatalog : [];
   if (!sourceArr.length) return [];
 
-  const filtered = tokens.length
-    ? sourceArr.filter(v => {
-        const hay = v.toLowerCase();
-        return tokens.every(tk => hay.includes(tk));
-      })
-    : sourceArr.slice(0, 80);
+  const filtered = [];
+  for (let i = 0; i < sourceArr.length; i++) {
+    const v = sourceArr[i];
+    if (!tokens.length || tokens.every(tk => v.toLowerCase().includes(tk))) {
+      filtered.push(v);
+      if (filtered.length >= 60) break;
+    }
+  }
 
   return filtered.map(v => ({
     value: v,
-    isDev: false,
     tag: "",
     tagCls: ""
   }));
@@ -832,7 +880,7 @@ function renderDd(inputEl) {
     return;
   }
 
-  const items = getDdItems(activeDdProvider, inputEl.value, inputEl);
+  const items = getDdItems(activeDdProvider, inputEl.value);
   if (!items.length) {
     ddMenu.innerHTML = `<div class="dd-item" style="color:#64748b;cursor:default">Tidak ada hasil yang cocok</div>`;
     positionDd(inputEl);
@@ -841,7 +889,7 @@ function renderDd(inputEl) {
   }
 
   ddMenu.innerHTML = items.map((it, idx) => `
-    <div class="dd-item ${it.isDev ? "is-dev" : ""}" data-idx="${idx}">
+    <div class="dd-item" data-idx="${idx}">
       <span class="dd-name">${it.value.replace(/</g,"&lt;")}</span>
       ${it.tag ? `<span class="dd-tag ${it.tagCls}">${it.tag}</span>` : ""}
     </div>
@@ -853,6 +901,10 @@ function renderDd(inputEl) {
       const chosen = items[Number(el.dataset.idx)];
       if (!chosen || !activeDdInput) return;
       activeDdInput.value = chosen.value;
+      if (activeDdInput.id === "fDesc") {
+        selectedArticleDesc = chosen.value;
+        syncGroupToArticle(chosen.value);
+      }
       if (typeof activeDdCallback === "function") activeDdCallback(chosen.value);
       hideDd();
     });
@@ -862,14 +914,20 @@ function renderDd(inputEl) {
   ddMenu.style.display = "block";
 }
 
-function openDd(inputEl, providerType, onSelectCb) {
+function openDd(inputEl, providerType, onSelectCb, debounceMs = 0) {
   activeDdInput = inputEl;
   activeDdProvider = providerType;
   activeDdCallback = onSelectCb;
-  renderDd(inputEl);
+  clearTimeout(ddTimer);
+  if (debounceMs > 0) {
+    ddTimer = setTimeout(() => renderDd(inputEl), debounceMs);
+  } else {
+    renderDd(inputEl);
+  }
 }
 
 function hideDd() {
+  clearTimeout(ddTimer);
   ddMenu.style.display = "none";
 }
 
@@ -946,6 +1004,7 @@ function getFiltered() {
   const ds = document.getElementById("fDesc").value;
   return rowsData.filter(r => {
     if (activeGroup !== "ALL" && r.g !== activeGroup) return false;
+    if (activeStatus !== "ALL" && normalizeStatus(r.st) !== activeStatus) return false;
     if (!matchTokens(r.t, tsh)) return false;
     if (!matchTokens(r.s, st)) return false;
     if (!matchTokens(r.b, br)) return false;
@@ -960,6 +1019,7 @@ function getVisibleStores(filtered) {
 
 function hasActiveFilter() {
   return Boolean(
+    activeStatus !== "ALL" ||
     activeBrandClick ||
     selectedArticleDesc ||
     document.getElementById("recTSH").value.trim() ||
@@ -1135,10 +1195,11 @@ function render() {
   const recSorted = [...storeRec.entries()].filter(([, info]) => info.qty > 0).sort((a, b) => b[1].qty - a[1].qty);
 
   const areaTag = recTshQuery ? ` • Area TSH: <b>${recTshQuery}</b>` : "";
+  const statusTag = activeStatus !== "ALL" ? ` • Status: <b>${activeStatus}</b>` : "";
   if (selectedArticleDesc) {
-    recHint.innerHTML = `Rekomendasi stok untuk artikel terpilih: <b>${selectedArticleDesc}</b>${areaTag} (${recSorted.length} toko) <button type="button" onclick="clearSelectedArticle()" style="margin-left:6px;padding:1px 7px;font-size:10.5px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700">Lepas Pilihan</button>`;
-  } else if (descVal || brandVal || storeVal || tshVal || recTshQuery || activeGroup !== "ALL") {
-    const labelParts = [descVal, brandVal, storeVal, tshVal, activeGroup !== "ALL" ? activeGroup : ""].filter(Boolean);
+    recHint.innerHTML = `Rekomendasi stok untuk artikel terpilih: <b>${selectedArticleDesc}</b>${statusTag}${areaTag} (${recSorted.length} toko) <button type="button" onclick="clearSelectedArticle()" style="margin-left:6px;padding:1px 7px;font-size:10.5px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700">Lepas Pilihan</button>`;
+  } else if (descVal || brandVal || storeVal || tshVal || recTshQuery || activeGroup !== "ALL" || activeStatus !== "ALL") {
+    const labelParts = [descVal, brandVal, storeVal, tshVal, activeGroup !== "ALL" ? activeGroup : "", activeStatus !== "ALL" ? activeStatus : ""].filter(Boolean);
     const mainLbl = labelParts.length ? `<b>${labelParts.join(" • ")}</b>` : "filter aktif";
     recHint.innerHTML = `Rekomendasi toko untuk ${mainLbl}${areaTag} (${recSorted.length} toko, stok terbanyak di atas):`;
   } else {
@@ -1159,10 +1220,6 @@ function render() {
       `;
     }).join("");
   }
-
-  if (ddMenu.style.display === "block" && activeDdInput && (activeDdProvider === "rec_tsh" || activeDdProvider === "article")) {
-    renderDd(activeDdInput);
-  }
 }
 
 document.getElementById("showAllRowsBtn").addEventListener("click", () => {
@@ -1178,6 +1235,7 @@ function selectArticleByEncoded(encDesc) {
     toast("Fokus rekomendasi artikel dilepas");
   } else {
     selectedArticleDesc = decoded;
+    syncGroupToArticle(decoded);
     toast("Rekomendasi toko disesuaikan: " + decoded);
   }
   render();
@@ -1196,9 +1254,7 @@ function toggleBrand(b) {
 
 document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => x.classList.remove("active"));
-    btn.classList.add("active");
-    activeGroup = btn.dataset.grp;
+    setActiveGroup(btn.dataset.grp);
     if (activeGroup === "ALL") {
       showAllTableRows = false;
     }
@@ -1206,18 +1262,29 @@ document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(btn => {
   });
 });
 
+document.getElementById("fStatus").addEventListener("change", e => {
+  activeStatus = e.target.value || "ALL";
+  render();
+});
+
 function wireFilterSearch(inputId, providerType) {
   const el = document.getElementById(inputId);
-  const onUpdate = () => {
+  const onSelect = () => {
+    if (inputId === "fBrand") activeBrandClick = "";
+    if (inputId === "fDesc") {
+      selectedArticleDesc = el.value.trim();
+      syncGroupToArticle(selectedArticleDesc);
+    }
+    updateCekPromoLink();
+    scheduleRender(30);
+  };
+  el.addEventListener("focus", () => openDd(el, providerType, onSelect, 0));
+  el.addEventListener("input", () => {
     if (inputId === "fBrand") activeBrandClick = "";
     if (inputId === "fDesc") selectedArticleDesc = "";
     updateCekPromoLink();
-    scheduleRender(90);
-  };
-  el.addEventListener("focus", () => openDd(el, providerType, onUpdate));
-  el.addEventListener("input", () => {
-    onUpdate();
-    openDd(el, providerType, onUpdate);
+    openDd(el, providerType, onSelect, 120);
+    scheduleRender(250);
   });
 }
 
@@ -1241,8 +1308,9 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   selectedArticleDesc = "";
   showAllTableRows = false;
   hideDd();
-  activeGroup = DEFAULT_GROUP;
-  document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => x.classList.toggle("active", x.dataset.grp === DEFAULT_GROUP));
+  setActiveGroup(DEFAULT_GROUP);
+  activeStatus = "ALL";
+  document.getElementById("fStatus").value = "ALL";
   render();
 });
 
@@ -1262,7 +1330,7 @@ function renderRotRows() {
     return `
       <div class="rot-row">
         <div class="rot-idx">${idx + 1}.</div>
-        <input type="text" class="rot-desc-input" autocomplete="off" placeholder="Cari Article Description..." value="${safeDesc}" onfocus="openDd(this, 'article', v => updateRotItem(${idx}, 'desc', v))" oninput="updateRotItem(${idx}, 'desc', this.value); openDd(this, 'article', v => updateRotItem(${idx}, 'desc', v))"/>
+        <input type="text" class="rot-desc-input" autocomplete="off" placeholder="Cari Article Description..." value="${safeDesc}" onfocus="openDd(this, 'article', v => updateRotItem(${idx}, 'desc', v), 0)" oninput="updateRotItem(${idx}, 'desc', this.value); openDd(this, 'article', v => updateRotItem(${idx}, 'desc', v), 120)"/>
         <input type="number" min="0" step="1" placeholder="Qty" value="${safeQty}" oninput="updateRotItem(${idx}, 'qty', this.value)"/>
         <button type="button" class="rot-del" title="Hapus baris" onclick="removeRotRow(${idx})">&times;</button>
       </div>
