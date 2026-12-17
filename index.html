@@ -188,7 +188,7 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
       <div class="fg">
         <label>🔍 MAU CARI BARANG APA ? Ketik aja disini</label>
         <div class="search-wrap"><input type="text" id="fDesc" autocomplete="off" placeholder="Ketik tipe / artikel..."/></div>
-        <a id="cekPromoBtn" class="promo-mini-btn" href="https://eraspace.com" target="_blank" rel="noopener noreferrer">Cek Promo ↗</a>
+        <a id="cekPromoBtn" class="promo-mini-btn" href="https://erafone.com" target="_blank" rel="noopener noreferrer">Cek Promo ↗</a>
       </div>
       <div class="fg">
         <label>Filter Brand</label>
@@ -203,17 +203,13 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
         <div class="search-wrap"><input type="text" id="fStore" autocomplete="off" placeholder="Ketik nama toko..."/></div>
       </div>
       <div class="fg">
-        <label>Filter Status Stok</label>
-        <select id="fStatus">
-          <option value="ALL">Semua Status</option>
-          <option value="ESTO">ESTO</option>
-          <option value="EDEL ESTO">EDEL ESTO</option>
-        </select>
+        <label>Filter Status</label>
+        <div class="search-wrap"><input type="text" id="fStatus" autocomplete="off" placeholder="Ketik status..."/></div>
       </div>
     </div>
     <div class="grp-tabs" id="stockGroupTabs">
       <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
-      <button type="button" class="tab-btn" data-grp="ALL">SEMUA STOCK</button>
+      <button type="button" class="tab-btn" data-grp="ALL">SEMUA STOK</button>
       <button type="button" class="tab-btn active" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
       <button type="button" class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
       <button type="button" class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
@@ -435,9 +431,9 @@ let articleGroupMap = new Map();
 let tshCatalog = [];
 let storeCatalog = [];
 let brandCatalog = [];
+let statusCatalog = [];
 let updateLabel = "Belum ada file diupload";
 let activeGroup = DEFAULT_GROUP;
-let activeStatus = "ALL";
 let activeBrandClick = "";
 let selectedArticleDesc = "";
 let dataSourceMode = "none";
@@ -489,19 +485,15 @@ function updateCekPromoLink() {
   const brandQ = (activeBrandClick || document.getElementById("fBrand").value || "").trim();
   const q = descQ || brandQ;
   btn.href = q
-    ? `https://eraspace.com/search?q=${encodeURIComponent(q)}`
-    : "https://eraspace.com";
+    ? `https://erafone.com/search?q=${encodeURIComponent(q)}`
+    : "https://erafone.com";
   btn.title = q
-    ? `Cek promo "${q}" di eraspace.com`
-    : "Buka eraspace.com";
+    ? `Cek promo "${q}" di erafone.com`
+    : "Buka erafone.com";
 }
 
-function normalizeStatus(rawStatus) {
-  const s = String(rawStatus || "").replace(/\s+/g, " ").trim().toUpperCase();
-  if (!s || s === "-") return "";
-  if (s.includes("EDEL")) return "EDEL ESTO";
-  if (s === "ESTO" || /\bESTO\b/.test(s)) return "ESTO";
-  return s;
+function cleanStatusValue(rawStatus) {
+  return String(rawStatus ?? "").replace(/\s+/g, " ").trim();
 }
 
 function isDemoOrLduDesc(artDesc) {
@@ -544,11 +536,17 @@ function rebuildCatalogs() {
   const tshSet = new Set();
   const storeSet = new Set();
   const brandSet = new Set();
+  const statusMap = new Map();
 
   for (const r of rowsData) {
     if (r.t && r.t !== "-") tshSet.add(r.t);
     if (r.s) storeSet.add(r.s);
     if (r.b) brandSet.add(r.b);
+    const stClean = cleanStatusValue(r.st);
+    if (stClean && stClean !== "-") {
+      const sKey = stClean.toLowerCase();
+      if (!statusMap.has(sKey)) statusMap.set(sKey, stClean);
+    }
     if (r.d) {
       const key = r.d.toLowerCase();
       const prio = groupPriority(r.g);
@@ -568,6 +566,7 @@ function rebuildCatalogs() {
   tshCatalog = [...tshSet].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
   storeCatalog = [...storeSet].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
   brandCatalog = [...brandSet].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
+  statusCatalog = [...statusMap.values()].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
   artStockCacheKey = "";
   artStockCacheMap = new Map();
 }
@@ -603,8 +602,7 @@ function normalizeRows(rawRows, fileName) {
     const tsh = String(pickCol(r, ["tsh","area","spv"]) || "").replace(/\s+/g, " ").trim();
     const brand = String(pickCol(r, ["brand name","brand_name","brand","merek"]) || "").replace(/\s+/g, " ").trim();
     const mg2 = String(pickCol(r, ["material grp desc. 2","material grp desc 2","material_grp_desc_2","mat grp desc 2","mg2"]) || "").replace(/\s+/g, " ").trim();
-    const statusRaw = pickCol(r, ["status","stock status","status stok","status_stok","status barang","esto / edel esto","esto"]);
-    const status = normalizeStatus(statusRaw);
+    const status = cleanStatusValue(pickCol(r, ["status"]));
     const qtyRaw = pickCol(r, ["quantity","stock","qty","stok","avail stock","available stock","unrestricted"]);
     const qty = Number(String(qtyRaw ?? 0).replace(/[^0-9.-]/g, "")) || 0;
     if (!artCode && !artDesc && !store) continue;
@@ -646,7 +644,7 @@ async function saveState() {
 }
 
 function applyLoadedData(list, label, mode, silentToast = false) {
-  rowsData = list.map(r => ({ ...r, st: normalizeStatus(r.st), g: resolveRowGroup(r) }));
+  rowsData = list.map(r => ({ ...r, st: cleanStatusValue(r.st), g: resolveRowGroup(r) }));
   updateLabel = label;
   dataSourceMode = mode;
   activeBrandClick = "";
@@ -671,7 +669,7 @@ async function fetchRemoteJson({ force = false, silent = false } = {}) {
     const parsed = await resp.json();
     const rawList = Array.isArray(parsed) ? normalizeRows(parsed, "spr_tangban_stok.json") : (parsed.rowsData || []);
     const list = Array.isArray(rawList)
-      ? rawList.map(r => ({ ...r, st: normalizeStatus(r.st), g: resolveRowGroup(r) }))
+      ? rawList.map(r => ({ ...r, st: cleanStatusValue(r.st), g: resolveRowGroup(r) }))
       : [];
     if (!list.length) return false;
 
@@ -702,7 +700,7 @@ async function loadState() {
       const g = tx.objectStore("kv").get("state");
       g.onsuccess = () => {
         if (g.result && Array.isArray(g.result.rowsData) && g.result.rowsData.length) {
-          const mapped = g.result.rowsData.map(r => ({ ...r, st: normalizeStatus(r.st), g: resolveRowGroup(r) }));
+          const mapped = g.result.rowsData.map(r => ({ ...r, st: cleanStatusValue(r.st), g: resolveRowGroup(r) }));
           hasLocal = true;
           applyLoadedData(mapped, g.result.updateLabel || updateLabel, g.result.dataSourceMode || "manual", true);
           saveState();
@@ -766,12 +764,13 @@ function getTshStockMap() {
   const descQuery = document.getElementById("fDesc").value.trim();
   const stQuery = document.getElementById("fStore").value.trim();
   const brQuery = (activeBrandClick || document.getElementById("fBrand").value).trim();
+  const statusQuery = document.getElementById("fStatus").value.trim();
 
   const map = new Map();
   for (const r of rowsData) {
     if (!r.t || r.t === "-" || r.q <= 0) continue;
     if (activeGroup !== "ALL" && r.g !== activeGroup) continue;
-    if (activeStatus !== "ALL" && normalizeStatus(r.st) !== activeStatus) continue;
+    if (statusQuery && !matchTokens(r.st, statusQuery)) continue;
     if (!matchTokens(r.s, stQuery)) continue;
     if (!matchTokens(r.b, brQuery)) continue;
     const matchesArt = selArtLower
@@ -789,13 +788,14 @@ function getArticleStockMap() {
   const tsh = document.getElementById("fTSH").value.trim().toLowerCase();
   const st = document.getElementById("fStore").value.trim().toLowerCase();
   const br = (activeBrandClick || document.getElementById("fBrand").value).trim().toLowerCase();
-  const key = `${activeStatus}|${tsh}|${st}|${br}`;
+  const statusQ = document.getElementById("fStatus").value.trim().toLowerCase();
+  const key = `${statusQ}|${tsh}|${st}|${br}`;
   if (key === artStockCacheKey) return artStockCacheMap;
 
   const map = new Map();
   for (const r of rowsData) {
     if (!r.d) continue;
-    if (activeStatus !== "ALL" && normalizeStatus(r.st) !== activeStatus) continue;
+    if (statusQ && !matchTokens(r.st, statusQ)) continue;
     if (tsh && !matchTokens(r.t, tsh)) continue;
     if (st && !matchTokens(r.s, st)) continue;
     if (br && !matchTokens(r.b, br)) continue;
@@ -853,7 +853,8 @@ function getDdItems(providerType, queryStr) {
 
   const sourceArr = providerType === "tsh" ? tshCatalog
     : providerType === "store" ? storeCatalog
-    : providerType === "brand" ? brandCatalog : [];
+    : providerType === "brand" ? brandCatalog
+    : providerType === "status" ? statusCatalog : [];
   if (!sourceArr.length) return [];
 
   const filtered = [];
@@ -1002,9 +1003,10 @@ function getFiltered() {
   const st = document.getElementById("fStore").value;
   const br = activeBrandClick || document.getElementById("fBrand").value;
   const ds = document.getElementById("fDesc").value;
+  const statusQ = document.getElementById("fStatus").value;
   return rowsData.filter(r => {
     if (activeGroup !== "ALL" && r.g !== activeGroup) return false;
-    if (activeStatus !== "ALL" && normalizeStatus(r.st) !== activeStatus) return false;
+    if (statusQ && !matchTokens(r.st, statusQ)) return false;
     if (!matchTokens(r.t, tsh)) return false;
     if (!matchTokens(r.s, st)) return false;
     if (!matchTokens(r.b, br)) return false;
@@ -1019,7 +1021,7 @@ function getVisibleStores(filtered) {
 
 function hasActiveFilter() {
   return Boolean(
-    activeStatus !== "ALL" ||
+    document.getElementById("fStatus").value.trim() ||
     activeBrandClick ||
     selectedArticleDesc ||
     document.getElementById("recTSH").value.trim() ||
@@ -1190,16 +1192,17 @@ function render() {
   const brandVal = (activeBrandClick || document.getElementById("fBrand").value).trim();
   const storeVal = document.getElementById("fStore").value.trim();
   const tshVal = document.getElementById("fTSH").value.trim();
+  const statusVal = document.getElementById("fStatus").value.trim();
   const recList = document.getElementById("recList");
   const recHint = document.getElementById("recHint");
   const recSorted = [...storeRec.entries()].filter(([, info]) => info.qty > 0).sort((a, b) => b[1].qty - a[1].qty);
 
   const areaTag = recTshQuery ? ` • Area TSH: <b>${recTshQuery}</b>` : "";
-  const statusTag = activeStatus !== "ALL" ? ` • Status: <b>${activeStatus}</b>` : "";
+  const statusTag = statusVal ? ` • Status: <b>${statusVal}</b>` : "";
   if (selectedArticleDesc) {
     recHint.innerHTML = `Rekomendasi stok untuk artikel terpilih: <b>${selectedArticleDesc}</b>${statusTag}${areaTag} (${recSorted.length} toko) <button type="button" onclick="clearSelectedArticle()" style="margin-left:6px;padding:1px 7px;font-size:10.5px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700">Lepas Pilihan</button>`;
-  } else if (descVal || brandVal || storeVal || tshVal || recTshQuery || activeGroup !== "ALL" || activeStatus !== "ALL") {
-    const labelParts = [descVal, brandVal, storeVal, tshVal, activeGroup !== "ALL" ? activeGroup : "", activeStatus !== "ALL" ? activeStatus : ""].filter(Boolean);
+  } else if (descVal || brandVal || storeVal || tshVal || recTshQuery || activeGroup !== "ALL" || statusVal) {
+    const labelParts = [descVal, brandVal, storeVal, tshVal, statusVal, activeGroup !== "ALL" ? activeGroup : ""].filter(Boolean);
     const mainLbl = labelParts.length ? `<b>${labelParts.join(" • ")}</b>` : "filter aktif";
     recHint.innerHTML = `Rekomendasi toko untuk ${mainLbl}${areaTag} (${recSorted.length} toko, stok terbanyak di atas):`;
   } else {
@@ -1262,11 +1265,6 @@ document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(btn => {
   });
 });
 
-document.getElementById("fStatus").addEventListener("change", e => {
-  activeStatus = e.target.value || "ALL";
-  render();
-});
-
 function wireFilterSearch(inputId, providerType) {
   const el = document.getElementById(inputId);
   const onSelect = () => {
@@ -1292,6 +1290,7 @@ wireFilterSearch("fTSH", "tsh");
 wireFilterSearch("fStore", "store");
 wireFilterSearch("fBrand", "brand");
 wireFilterSearch("fDesc", "article");
+wireFilterSearch("fStatus", "status");
 wireFilterSearch("recTSH", "rec_tsh");
 
 wireFilterSearch("rotFromStore", "store");
@@ -1303,14 +1302,12 @@ document.getElementById("clearRecTshBtn").addEventListener("click", () => {
 });
 
 document.getElementById("resetBtn").addEventListener("click", () => {
-  ["fTSH","fStore","fBrand","fDesc","recTSH"].forEach(id => document.getElementById(id).value = "");
+  ["fTSH","fStore","fBrand","fDesc","fStatus","recTSH"].forEach(id => document.getElementById(id).value = "");
   activeBrandClick = "";
   selectedArticleDesc = "";
   showAllTableRows = false;
   hideDd();
   setActiveGroup(DEFAULT_GROUP);
-  activeStatus = "ALL";
-  document.getElementById("fStatus").value = "ALL";
   render();
 });
 
