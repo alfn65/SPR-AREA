@@ -131,24 +131,21 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
 .s-tag{display:inline-flex;align-items:center;gap:5px;background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700}
 .s-tag button{border:0;background:transparent;color:#991b1b;font-weight:900;cursor:pointer;padding:0;line-height:1}
 .daily-sheet-wrap{overflow-x:auto;border:1px solid #64748b;background:#fff;-webkit-overflow-scrolling:touch}
-table.daily-3col{border-collapse:collapse;width:100%;table-layout:fixed;font-size:11px;line-height:1.25;color:#0f172a}
-table.daily-3col.cols-1{min-width:520px}
-table.daily-3col.cols-2{min-width:960px}
-table.daily-3col.cols-3{min-width:1320px}
-table.daily-3col th,table.daily-3col td{position:static;border:1px solid #94a3b8;padding:3px 7px;white-space:nowrap;background:#fff;color:#0f172a;font-weight:500}
-table.daily-3col.cols-1 th.d-art,table.daily-3col.cols-1 td.d-art{width:22%}
-table.daily-3col.cols-1 th.d-desc,table.daily-3col.cols-1 td.d-desc{width:62%;text-align:left;overflow:hidden;text-overflow:ellipsis}
-table.daily-3col.cols-1 th.d-qty,table.daily-3col.cols-1 td.d-qty{width:16%;text-align:center;font-variant-numeric:tabular-nums}
-table.daily-3col.cols-2 th.d-art,table.daily-3col.cols-2 td.d-art{width:13%}
-table.daily-3col.cols-2 th.d-desc,table.daily-3col.cols-2 td.d-desc{width:29%;text-align:left;overflow:hidden;text-overflow:ellipsis}
-table.daily-3col.cols-2 th.d-qty,table.daily-3col.cols-2 td.d-qty{width:8%;text-align:center;font-variant-numeric:tabular-nums}
-table.daily-3col.cols-3 th.d-art,table.daily-3col.cols-3 td.d-art{width:10.2%;text-align:left;color:#334155}
-table.daily-3col.cols-3 th.d-desc,table.daily-3col.cols-3 td.d-desc{width:17.8%;text-align:left;overflow:hidden;text-overflow:ellipsis}
-table.daily-3col.cols-3 th.d-qty,table.daily-3col.cols-3 td.d-qty{width:5.33%;text-align:center;font-variant-numeric:tabular-nums}
-table.daily-3col th.d-hdr-main{background:#b4c6e7;color:#0f172a;font-weight:800;text-align:center;border-color:#64748b;padding:5px 7px}
-table.daily-3col td.d-brand-merge{font-weight:800;color:#0f172a;background:#f1f5f9;text-align:center;overflow:hidden;text-overflow:ellipsis}
-table.daily-3col td.d-brand-qty{font-weight:800;color:#0f172a;background:#f1f5f9;text-align:center}
-table.daily-3col tr.d-grand-row td{background:#e2e8f0;font-weight:900;color:#0f172a;border-top:2px solid #475569;padding:5px 7px}
+table.daily-3col{border-collapse:collapse;width:max-content;min-width:100%;font-size:11.5px;line-height:1.28;color:#0f172a;background:#fff}
+table.daily-3col th,table.daily-3col td{position:static;border:1px solid #94a3b8;padding:4px 9px;background:#fff;color:#0f172a;font-weight:500}
+table.daily-3col td{white-space:nowrap}
+table.daily-3col th.d-hdr-main{background:#c9d6ee;color:#0f172a;font-weight:900;text-align:center;border-color:#64748b;padding:6px 7px;vertical-align:middle;white-space:normal;overflow-wrap:break-word;word-break:break-word;line-height:1.18}
+table.daily-3col th.d-hdr-store{width:132px;min-width:108px;max-width:156px;font-size:10px}
+table.daily-3col th.d-art{text-align:center;width:96px;min-width:86px;max-width:115px;font-weight:900}
+table.daily-3col td.d-art{text-align:left;min-width:105px;color:#334155}
+table.daily-3col th.d-desc{text-align:center;width:230px;min-width:190px;max-width:270px;font-weight:900}
+table.daily-3col td.d-desc{text-align:left;min-width:250px;font-weight:600}
+table.daily-3col th.d-qty{width:124px;min-width:96px;max-width:156px;font-weight:900}
+table.daily-3col td.d-qty{text-align:center;font-variant-numeric:tabular-nums;min-width:86px}
+table.daily-3col td.d-qty.d-zero{color:#94a3b8}
+table.daily-3col td.d-brand-merge{font-weight:900;color:#0f172a;background:#eef2f7;text-align:center;letter-spacing:.3px;padding:5px 10px;border-top:1.5px solid #64748b;border-bottom:1.5px solid #64748b}
+table.daily-3col td.d-brand-qty{font-weight:900;color:#0f172a;background:#eef2f7;text-align:center;border-top:1.5px solid #64748b;border-bottom:1.5px solid #64748b}
+table.daily-3col tr.d-grand-row td{background:#dbe4f0;font-weight:900;color:#0f172a;border-top:2px solid #475569;padding:6px 10px;text-align:center}
 .daily-empty-box{padding:28px 16px;text-align:center;color:#64748b;font-size:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px}
 .json-modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:120}
 .json-modal-card{background:#fff;padding:22px;border-radius:12px;width:100%;max-width:350px;box-shadow:0 14px 30px rgba(0,0,0,.35);border:1px solid #e2e8f0}
@@ -406,6 +403,15 @@ table.daily-3col tr.d-grand-row td{background:#e2e8f0;font-weight:900;color:#0f1
 <div class="toast" id="toast"></div>
 
 <script>
+function escHtml(v) {
+  return String(v ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 const ERAFONE_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">` +
   `<rect width="128" height="128" fill="#ea212d"/>` +
@@ -703,7 +709,11 @@ async function fetchRemoteJson({ force = false, silent = false } = {}) {
     applyLoadedData(list, remoteLabel, "remote", silent);
     await saveState();
     return true;
-  } catch { return false; }
+  } catch (err) {
+    const badge = document.getElementById("updateInfo");
+    if (badge && !rowsData.length) badge.textContent = "Update Data: Gagal memuat JSON";
+    return false;
+  }
 }
 
 async function loadState() {
@@ -1000,7 +1010,7 @@ function render() {
   const bSorted = [...brandDev.entries()].filter(([b, q]) => q > 0 && (!activeBrFilter || matchBrandStrict(b, activeBrFilter))).sort((a, b) => b[1] - a[1]);
   document.getElementById("brandDeviceBox").innerHTML = !bSorted.length ? `<span style="color:var(--mut)">Tidak ada stok pada filter ini</span>` : bSorted.map(([b, q]) => {
     const act = activeBrandClick && activeBrandClick.toLowerCase() === b.toLowerCase() ? "active" : "";
-    return `<div class="b-chip ${act}" onclick="toggleBrand('${escHtml(b).replace(/'/g, "\\'")}')">${getBrandLogoHtml(b)}<span>${escHtml(b)}</span><span class="cnt">${q.toLocaleString("id-ID")}</span></div>`;
+    return `<div class="b-chip ${act}" onclick="toggleBrand(decodeURIComponent('${encodeURIComponent(b)}'))">${getBrandLogoHtml(b)}<span>${escHtml(b)}</span><span class="cnt">${q.toLocaleString("id-ID")}</span></div>`;
   }).join("");
 
   const recSorted = [...storeRec.entries()].filter(([, info]) => info.qty > 0).sort((a, b) => b[1].qty - a[1].qty);
@@ -1082,52 +1092,106 @@ function renderDailyStock() {
     boxEl.innerHTML = `<div class="daily-empty-box">Silakan pilih <b>Nama Toko</b> (bisa lebih dari 1) pada filter di atas.</div>`;
     return;
   }
-  const storeSet = new Set(dailySelectedStores.map(s => s.toLowerCase()));
+
+  const orderedStores = [...dailySelectedStores];
+  const storeKeyList = orderedStores.map(s => String(s || "").trim().toLowerCase());
+  const storeSet = new Set(storeKeyList);
   const brQuery = dailyBrandFilter.trim();
-  const matchingRows = rowsData.filter(r => r.q > 0 && dailyCategories.has(r.g) && storeSet.has(String(r.s || "").trim().toLowerCase()) && (!brQuery || matchTokens(r.b, brQuery)));
-  const storeTitle = dailySelectedStores.length === 1 ? dailySelectedStores[0] : `${dailySelectedStores.length} Toko`;
+
+  const matchingRows = rowsData.filter(r =>
+    r.q > 0 &&
+    dailyCategories.has(r.g) &&
+    storeSet.has(String(r.s || "").trim().toLowerCase()) &&
+    (!brQuery || matchTokens(r.b, brQuery))
+  );
+
+  const storeTitle = orderedStores.length === 1 ? orderedStores[0] : `${orderedStores.length} Toko`;
   titleEl.textContent = `${storeTitle} — ${catLabel}${brQuery ? ` (${brQuery})` : ""}`;
+
   if (!matchingRows.length) {
     boxEl.innerHTML = `<div class="daily-empty-box">Tidak ada stok untuk filter toko, brand, dan kategori yang dipilih.</div>`;
     return;
   }
 
   const brandMap = new Map();
+  const storeGrandTotals = new Map(orderedStores.map(s => [String(s || "").trim().toLowerCase(), 0]));
   let grandTotal = 0;
-  for (const r of matchingRows) {
-    const bName = (r.b || "OTHER").trim(), bKey = bName.toUpperCase();
-    if (!brandMap.has(bKey)) brandMap.set(bKey, { brand: bName, total: 0, arts: new Map() });
-    const bg = brandMap.get(bKey);
-    const qty = Number(r.q) || 0;
-    bg.total += qty; grandTotal += qty;
-    const desc = (r.d || "-").trim(), artCode = String(r.c || "").trim();
-    const aKey = `${artCode.toLowerCase()}||${desc.toLowerCase()}`;
-    const prev = bg.arts.get(aKey);
-    bg.arts.set(aKey, { code: prev?.code || artCode, desc, qty: (prev?.qty || 0) + qty });
-  }
-  const sortedBrands = [...brandMap.values()].sort((a, b) => a.brand.localeCompare(b.brand, "en", { sensitivity: "base" }));
-  const brandBlocks = sortedBrands.map(bg => ({
-    brand: bg.brand,
-    cells: [{ kind: "brand", label: bg.brand, qty: bg.total }, ...[...bg.arts.values()].sort((a, b) => a.desc.localeCompare(b.desc, "en", { sensitivity: "base" })).map(a => ({ kind: "item", code: a.code, label: a.desc, qty: a.qty }))]
-  }));
-  const totalSlots = brandBlocks.reduce((acc, blk) => acc + blk.cells.length, 0);
-  const numCols = totalSlots <= 150 ? 1 : (totalSlots <= 300 ? 2 : 3);
-  subEl.textContent = `Urutan Brand & Article Description A–Z • ${totalSlots} baris (${numCols} kolom) • ${updateLabel}`;
-  const targetPerCol = Math.ceil(totalSlots / numCols), cols = Array.from({ length: numCols }, () => []);
-  let colIdx = 0;
-  for (const blk of brandBlocks) {
-    if (colIdx < numCols - 1 && cols[colIdx].length > 0 && (cols[colIdx].length + blk.cells.length) > targetPerCol + 4) colIdx++;
-    cols[colIdx].push(...blk.cells);
-  }
-  const maxRows = Math.max(...cols.map(c => c.length), 1);
-  const renderCellTriple = cell => !cell ? `<td class="d-art"></td><td class="d-desc"></td><td class="d-qty"></td>` : cell.kind === "brand" ? `<td colspan="2" class="d-brand-merge">${escHtml(cell.label)}</td><td class="d-qty d-brand-qty">${cell.qty.toLocaleString("id-ID")}</td>` : `<td class="d-art">${escHtml(cell.code)}</td><td class="d-desc">${escHtml(cell.label)}</td><td class="d-qty">${cell.qty.toLocaleString("id-ID")}</td>`;
-  const headerBlockHtml = `<th class="d-hdr-main d-art">Article</th><th class="d-hdr-main d-desc">Article Description</th><th class="d-hdr-main d-qty">Quantity</th>`.repeat(numCols);
-  const bodyRowsHtml = [];
-  for (let i = 0; i < maxRows; i++) bodyRowsHtml.push(`<tr>${cols.map(col => renderCellTriple(col[i] || null)).join("")}</tr>`);
-  bodyRowsHtml.push(`<tr class="d-grand-row"><td colspan="2" style="text-align:center">Grand Total</td><td class="d-qty">${grandTotal.toLocaleString("id-ID")}</td>${`<td class="d-art"></td><td class="d-desc"></td><td class="d-qty"></td>`.repeat(numCols - 1)}</tr>`);
-  boxEl.innerHTML = `<div class="daily-sheet-wrap"><table class="daily-3col cols-${numCols}"><thead><tr>${headerBlockHtml}</tr></thead><tbody>${bodyRowsHtml.join("")}</tbody></table></div>`;
-}
 
+  for (const r of matchingRows) {
+    const qty = Number(r.q) || 0;
+    const sKey = String(r.s || "").trim().toLowerCase();
+    const bName = (r.b || "OTHER").trim();
+    const bKey = bName.toUpperCase();
+
+    if (!brandMap.has(bKey)) {
+      brandMap.set(bKey, {
+        brand: bName,
+        total: 0,
+        byStore: new Map(orderedStores.map(s => [String(s || "").trim().toLowerCase(), 0])),
+        arts: new Map()
+      });
+    }
+    const bg = brandMap.get(bKey);
+    bg.total += qty;
+    bg.byStore.set(sKey, (bg.byStore.get(sKey) || 0) + qty);
+    storeGrandTotals.set(sKey, (storeGrandTotals.get(sKey) || 0) + qty);
+    grandTotal += qty;
+
+    const desc = (r.d || "-").trim();
+    const artCode = String(r.c || "").trim();
+    const aKey = `${artCode.toLowerCase()}||${desc.toLowerCase()}`;
+    if (!bg.arts.has(aKey)) {
+      bg.arts.set(aKey, {
+        code: artCode,
+        desc,
+        total: 0,
+        byStore: new Map(orderedStores.map(s => [String(s || "").trim().toLowerCase(), 0]))
+      });
+    }
+    const ao = bg.arts.get(aKey);
+    ao.total += qty;
+    ao.byStore.set(sKey, (ao.byStore.get(sKey) || 0) + qty);
+  }
+
+  const sortedBrands = [...brandMap.values()].sort((a, b) => a.brand.localeCompare(b.brand, "en", { sensitivity: "base" }));
+
+  const storeHeaderCells = orderedStores
+    .map(s => `<th class="d-hdr-main d-hdr-store d-qty">${escHtml(s)}</th>`)
+    .join("");
+  const headerHtml = `<tr><th class="d-hdr-main d-art">Article</th><th class="d-hdr-main d-desc"><b>Article Description</b></th>${storeHeaderCells}</tr>`;
+
+  const bodyRowsHtml = [];
+  let totalRows = 0;
+
+  for (const bg of sortedBrands) {
+    const brandStoreCells = orderedStores.map(s => {
+      const q = bg.byStore.get(String(s || "").trim().toLowerCase()) || 0;
+      return `<td class="d-brand-qty">${q ? q.toLocaleString("id-ID") : ""}</td>`;
+    }).join("");
+    bodyRowsHtml.push(`<tr><td colspan="2" class="d-brand-merge">${escHtml(bg.brand)}</td>${brandStoreCells}</tr>`);
+    totalRows++;
+
+    const sortedArts = [...bg.arts.values()].sort((a, b) => a.desc.localeCompare(b.desc, "en", { sensitivity: "base" }));
+    for (const a of sortedArts) {
+      const artStoreCells = orderedStores.map(s => {
+        const q = a.byStore.get(String(s || "").trim().toLowerCase()) || 0;
+        return `<td class="d-qty ${q > 0 ? "" : "d-zero"}">${q ? q.toLocaleString("id-ID") : ""}</td>`;
+      }).join("");
+      bodyRowsHtml.push(`<tr><td class="d-art">${escHtml(a.code)}</td><td class="d-desc">${escHtml(a.desc)}</td>${artStoreCells}</tr>`);
+      totalRows++;
+    }
+  }
+
+  const grandStoreCells = orderedStores.map(s => {
+    const q = storeGrandTotals.get(String(s || "").trim().toLowerCase()) || 0;
+    return `<td>${q.toLocaleString("id-ID")}</td>`;
+  }).join("");
+  bodyRowsHtml.push(`<tr class="d-grand-row"><td colspan="2" style="text-align:center">Grand Total (${grandTotal.toLocaleString("id-ID")})</td>${grandStoreCells}</tr>`);
+
+  const colCount = 2 + orderedStores.length;
+  subEl.textContent = `${colCount} Kolom (Article, Article Description, ${orderedStores.join(" / ")}) • Urutan A–Z • ${totalRows} baris • ${updateLabel}`;
+  boxEl.innerHTML = `<div class="daily-sheet-wrap"><table class="daily-3col cols-${Math.min(colCount, 3)}"><thead>${headerHtml}</thead><tbody>${bodyRowsHtml.join("")}</tbody></table></div>`;
+}
 document.getElementById("captureDailyBtn").addEventListener("click", () => {
   if (!dailySelectedStores.length) return toast("Pilih minimal 1 toko sebelum capture");
   const safeStore = dailySelectedStores.join("_").replace(/[^a-zA-Z0-9_-]+/g, "_");
