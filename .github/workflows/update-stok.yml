@@ -24,6 +24,8 @@ jobs:
           node-version: "20"
 
       - name: Convert Excel/CSV to spr_tangban_stok.json
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
         run: |
           npm install xlsx --no-save
           node -e '
@@ -31,39 +33,59 @@ jobs:
             const path = require("path");
             const XLSX = require("xlsx");
 
-            const DEVICE_GROUPS = new Set([
-              "MBLPHNS-ITEL-MBLPHNS",
-              "MOBILE PHONES-SMARTP","SMARTPHONE-IQOO-SMAR","TABLET-HONOR-TABLETS",
-              "TABLET-TABLETS-APPLE","TABLET-TABLETS-HUAWE","TABLET-TABLETS-INFIN",
-              "TABLET-TABLETS-LENOV","TABLET-TABLETS-MOTOR","TABLET-TABLETS-OPP",
-              "TABLET-TABLETS-REALM","TABLET-TABLETS-SAMSU","TABLET-TABLETS-TECNO",
-              "TABLET-TABLETS-XIAOM"
+            const normKey = s => String(s || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+            const DEVICE_MG2_KEYS = new Set([
+              "mblphns itel mblphns",
+              "mobile phones smartp",
+              "smartphone iqoo smar",
+              "tablet honor tablets",
+              "tablet itel tablets",
+              "tablet tablets apple",
+              "tablet tablets huawe",
+              "tablet tablets infin",
+              "tablet tablets lenov",
+              "tablet tablets motor",
+              "tablet tablets opp",
+              "tablet tablets realm",
+              "tablet tablets samsu",
+              "tablet tablets tecno",
+              "tablet tablets xiaom"
             ]);
-            const LAPTOP_GROUPS = new Set([
-              "COMPUTER - LAPTOP -","COMPUTER-LAPTOP-ACER","COMPUTER-LAPTOP-APPL",
-              "COMPUTER-LAPTOP-ASUS","COMPUTER-LAPTOP-HP","COMPUTER-LAPTOP-INFI",
-              "COMPUTER-LAPTOP-LENO","COMPUTER-LAPTOP-ZYRE","COMPUTER-PC-APPLE"
+
+            const LAPTOP_MG2_KEYS = new Set([
+              "computer laptop",
+              "computer laptop acer",
+              "computer laptop appl",
+              "computer laptop asus",
+              "computer laptop hp",
+              "computer laptop infi",
+              "computer laptop leno",
+              "computer laptop zyre",
+              "laptop tecno"
+            ]);
+
+            const CE_MG2_KEYS = new Set([
+              "ce big appliances",
+              "consumer electronics",
+              "television changho",
+              "television infinix"
             ]);
 
             function cleanStatusValue(raw) {
               return String(raw ?? "").replace(/\s+/g, " ").trim();
             }
-            function isDemoOrLduDesc(artDesc) {
-              const s = String(artDesc || "").trim().toLowerCase();
-              return /\b(demo|ldu)\b/.test(s) || s.includes("demo") || s.includes("ldu");
+            function isDemoOrLdu(mg2, artDesc) {
+              const m = String(mg2 || "").toLowerCase();
+              const d = String(artDesc || "").toLowerCase();
+              return /\b(demo|demolive|ldu|dummy)\b/.test(m) || /\b(demo|ldu)\b/.test(d);
             }
-            function isItelDevice(mg2, artDesc, brand) {
-              const m = String(mg2 || "").trim().toUpperCase().replace(/\s+/g, "");
-              const b = String(brand || "").trim().toUpperCase();
-              const d = String(artDesc || "").trim().toUpperCase();
-              return m.includes("MBLPHNS-ITEL") || m.includes("ITEL-MBLPHNS") || b === "ITEL" || /\bITEL\b/.test(d);
-            }
-            function classifyStock(mg2, artDesc, brand) {
-              if (isDemoOrLduDesc(artDesc)) return "STOCK DEMOLIVE";
-              if (isItelDevice(mg2, artDesc, brand)) return "STOCK DEVICE";
-              const k = String(mg2 || "").trim().toUpperCase();
-              if (DEVICE_GROUPS.has(k)) return "STOCK DEVICE";
-              if (LAPTOP_GROUPS.has(k)) return "STOCK LAPTOP";
+            function classifyStock(mg2, artDesc) {
+              if (isDemoOrLdu(mg2, artDesc)) return "STOCK DEMOLIVE";
+              const k = normKey(mg2);
+              if (DEVICE_MG2_KEYS.has(k) || k.includes("mblphns itel") || k.includes("tablet itel")) return "STOCK DEVICE";
+              if (LAPTOP_MG2_KEYS.has(k) || k.startsWith("computer laptop") || k.startsWith("laptop tecno")) return "STOCK LAPTOP";
+              if (CE_MG2_KEYS.has(k) || k.startsWith("ce big appliances") || k.startsWith("television ")) return "STOCK CE";
               return "STOCK ACCESORIES";
             }
             function stripLeadingZeros(code) {
@@ -107,7 +129,7 @@ jobs:
               const qtyRaw = pickCol(r, ["quantity","stock","qty","stok","avail stock","available stock","unrestricted"]);
               const qty = Number(String(qtyRaw ?? 0).replace(/[^0-9.-]/g, "")) || 0;
               if (!artCode && !artDesc && !store) continue;
-              list.push({ c: artCode, d: artDesc, s: store || "UNKNOWN STORE", t: tsh || "-", b: brand || "OTHER", mg2, st: status, g: classifyStock(mg2, artDesc, brand), q: qty });
+              list.push({ c: artCode, d: artDesc, s: store || "UNKNOWN STORE", t: tsh || "-", b: brand || "OTHER", mg2, st: status, g: classifyStock(mg2, artDesc), q: qty });
             }
 
             const wibDate = new Date(Date.now() + 7 * 3600 * 1000);
