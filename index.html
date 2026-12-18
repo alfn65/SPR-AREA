@@ -57,7 +57,7 @@ body{background:var(--bg);color:var(--txt);font-size:13px}
 .grp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;align-items:center}
 .tab-btn{padding:6px 12px;border-radius:99px;border:1px solid var(--bdr);background:#f8fafc;font-size:11px;font-weight:700;cursor:pointer;color:#334155}
 .tab-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
 .kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}
 .kpi .k-lbl{font-size:10px;color:var(--mut);font-weight:700;text-transform:uppercase}
 .kpi .k-val{font-size:16px;font-weight:900;color:#0f172a;margin-top:2px}
@@ -125,8 +125,11 @@ tr.art-selected td,tr.art-selected td.col-fix1,tr.art-selected td.col-fix2{backg
   .rot-do-wrap{width:100%}
   .rot-do-wrap input{flex:1;width:auto;min-width:0}
 }
-.daily-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;align-items:end}
-.daily-cat-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.daily-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;align-items:start}
+.daily-cat-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0}
+.store-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.s-tag{display:inline-flex;align-items:center;gap:5px;background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700}
+.s-tag button{border:0;background:transparent;color:#991b1b;font-weight:900;cursor:pointer;padding:0;line-height:1}
 .daily-sheet-wrap{overflow-x:auto;border:1px solid #64748b;background:#fff;-webkit-overflow-scrolling:touch}
 table.daily-3col{border-collapse:collapse;width:100%;table-layout:fixed;font-size:11px;line-height:1.25;color:#0f172a}
 table.daily-3col.cols-1{min-width:520px}
@@ -151,7 +154,6 @@ table.daily-3col tr.d-grand-row td{background:#e2e8f0;font-weight:900;color:#0f1
 .json-modal-card{background:#fff;padding:22px;border-radius:12px;width:100%;max-width:350px;box-shadow:0 14px 30px rgba(0,0,0,.35);border:1px solid #e2e8f0}
 .json-modal-actions{display:flex;gap:8px;margin-top:4px}
 .toast{position:fixed;bottom:16px;right:16px;background:#0f172a;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600;z-index:99;display:none;box-shadow:0 4px 12px rgba(0,0,0,.22)}
-/* Offscreen capture sandbox */
 #captureSandbox{position:fixed;left:-99999px;top:0;z-index:-1;pointer-events:none;background:#f1f5f9;padding:16px}
 @media print{.hdr .actions,.btn,.grp-tabs,.filters,.tbl-more-bar,.dd-menu,.rec-tsh-bar,.promo-mini-btn,.json-modal-backdrop,.main-nav-bar{display:none!important}.tbl-box{max-height:none;overflow:visible}}
 </style>
@@ -235,10 +237,11 @@ table.daily-3col tr.d-grand-row td{background:#e2e8f0;font-weight:900;color:#0f1
       <div class="grp-tabs" id="stockGroupTabs">
         <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok:</span>
         <button type="button" class="tab-btn" data-grp="ALL">SEMUA STOK</button>
-        <button type="button" class="tab-btn active" data-grp="STOCK DEVICE">1. STOCK DEVICE</button>
-        <button type="button" class="tab-btn" data-grp="STOCK LAPTOP">2. STOCK LAPTOP</button>
-        <button type="button" class="tab-btn" data-grp="STOCK ACCESORIES">3. STOCK ACCESORIES</button>
-        <button type="button" class="tab-btn" data-grp="STOCK DEMOLIVE">4. STOCK DEMOLIVE</button>
+        <button type="button" class="tab-btn active" data-grp="STOCK DEVICE">1. STOK DEVICE</button>
+        <button type="button" class="tab-btn" data-grp="STOCK LAPTOP">2. STOK LAPTOP</button>
+        <button type="button" class="tab-btn" data-grp="STOCK CE">3. STOK CE</button>
+        <button type="button" class="tab-btn" data-grp="STOCK ACCESORIES">4. STOK ACCESORIES</button>
+        <button type="button" class="tab-btn" data-grp="STOCK DEMOLIVE">5. STOK DEMOLIVE</button>
       </div>
     </section>
 
@@ -248,6 +251,7 @@ table.daily-3col tr.d-grand-row td{background:#e2e8f0;font-weight:900;color:#0f1
       <div class="kpi"><div class="k-lbl">Jumlah Toko</div><div class="k-val" id="kStore">0</div></div>
       <div class="kpi"><div class="k-lbl">Stock Device</div><div class="k-val" id="kDev">0</div></div>
       <div class="kpi"><div class="k-lbl">Stock Laptop</div><div class="k-val" id="kLap">0</div></div>
+      <div class="kpi"><div class="k-lbl">Stock CE</div><div class="k-val" id="kCe">0</div></div>
       <div class="kpi"><div class="k-lbl">Stock Accesories</div><div class="k-val" id="kAcc">0</div></div>
       <div class="kpi"><div class="k-lbl">Stock Demolive</div><div class="k-val" id="kDemo">0</div></div>
     </div>
@@ -255,9 +259,8 @@ table.daily-3col tr.d-grand-row td{background:#e2e8f0;font-weight:900;color:#0f1
     <div class="grid-2">
       <section class="card" id="captureRecCard">
         <div class="sec-top">
-          <div class="sec-title">List Toko Yang Punya Stok</div>
-          <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi HD" aria-label="Capture Rekomendasi HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture
-</span></button>
+          <div class="sec-title">Rekomendasi Toko Pengambilan Stok</div>
+          <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureRecCard','SPR_Tangban_Rekomendasi_Toko.png')" title="Capture Rekomendasi HD" aria-label="Capture Rekomendasi HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture</span></button>
         </div>
         <div class="rec-tsh-bar">
           <div class="fg">
@@ -314,7 +317,7 @@ table.daily-3col tr.d-grand-row td{background:#e2e8f0;font-weight:900;color:#0f1
       <div class="sec-top">
         <div class="sec-title">Tabel Stok per Toko</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureTableCard','SPR_Tangban_Tabel_Stok.png')" title="Capture Tabel HD" aria-label="Capture Tabel HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Capture</span></button>
+          <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="snapEl('captureTableCard','SPR_Tangban_Tabel_Stok.png')" title="Capture Tabel HD" aria-label="Capture Tabel HD"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>capture</span></button>
           <button class="btn btn-w" style="border:1px solid var(--bdr)" onclick="exportPivotExcel()">Export Excel</button>
         </div>
       </div>
@@ -346,16 +349,22 @@ table.daily-3col tr.d-grand-row td{background:#e2e8f0;font-weight:900;color:#0f1
       </div>
       <div class="daily-filter-grid">
         <div class="fg">
-          <label>Filter Nama Toko (Wajib Dipilih)</label>
-          <div class="search-wrap"><input type="text" id="dailyStoreInput" autocomplete="off" placeholder="Pilih / ketik nama toko..."/></div>
+          <label>Filter Nama Toko (Bisa Pilih &gt; 1 Toko)</label>
+          <div class="search-wrap"><input type="text" id="dailyStoreInput" autocomplete="off" placeholder="Ketik / klik untuk tambah toko..."/></div>
+          <div class="store-chips" id="dailySelectedStoresBox"></div>
         </div>
         <div class="fg">
-          <label>Kategori Stok (Bisa Pilih Keduanya)</label>
-          <div class="daily-cat-row" id="dailyCatTabs">
-            <button type="button" class="tab-btn active" data-dcat="STOCK DEVICE">STOCK DEVICE</button>
-            <button type="button" class="tab-btn" data-dcat="STOCK LAPTOP">STOCK LAPTOP</button>
-          </div>
+          <label>Filter Brand</label>
+          <div class="search-wrap"><input type="text" id="dailyBrandInput" autocomplete="off" placeholder="Ketik / pilih brand..."/></div>
         </div>
+      </div>
+      <div class="daily-cat-row" id="dailyCatTabs">
+        <span style="font-size:11px;font-weight:700;color:#475569">Kategori Stok (Multi-pilih):</span>
+        <button type="button" class="tab-btn active" data-dcat="STOCK DEVICE">1. STOCK DEVICE</button>
+        <button type="button" class="tab-btn" data-dcat="STOCK LAPTOP">2. STOCK LAPTOP</button>
+        <button type="button" class="tab-btn" data-dcat="STOCK CE">3. STOCK CE</button>
+        <button type="button" class="tab-btn" data-dcat="STOCK ACCESORIES">4. STOCK ACCESORIES</button>
+        <button type="button" class="tab-btn" data-dcat="STOCK DEMOLIVE">5. STOCK DEMOLIVE</button>
       </div>
     </section>
 
@@ -363,11 +372,11 @@ table.daily-3col tr.d-grand-row td{background:#e2e8f0;font-weight:900;color:#0f1
       <div class="sec-top">
         <div>
           <div class="sec-title" id="dailySheetTitle">STOK DAILY TOKO</div>
-          <div id="dailySheetSub" style="font-size:11px;color:var(--mut);margin-top:2px">Pilih nama toko terlebih dahulu untuk menampilkan tabel.</div>
+          <div id="dailySheetSub" style="font-size:11px;color:var(--mut);margin-top:2px">Pilih minimal 1 nama toko terlebih dahulu untuk menampilkan tabel.</div>
         </div>
         <button type="button" class="btn btn-w" style="border:1px solid var(--bdr)" id="captureDailyBtn" title="Capture Stok Daily HD" aria-label="Capture Stok Daily HD">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <span>Capture</span>
+          <span>capture</span>
         </button>
       </div>
       <div id="dailyTableContainer"></div>
@@ -436,14 +445,8 @@ function stripFileNameFromUpdateLabel(lbl) {
   try {
     const startUrl = location.origin && location.origin !== "null" ? location.href.split("#")[0] : "./";
     const manifestObj = {
-      name: "SPR ERAFONE TANGBAN",
-      short_name: "SPR TANGBAN",
-      description: "Dashboard Stok & Rotasi SPR Erafone Tangban",
-      start_url: startUrl,
-      scope: "./",
-      display: "standalone",
-      background_color: "#0f172a",
-      theme_color: "#b91c1c",
+      name: "SPR ERAFONE TANGBAN", short_name: "SPR TANGBAN", description: "Dashboard Stok & Rotasi SPR Erafone Tangban",
+      start_url: startUrl, scope: "./", display: "standalone", background_color: "#0f172a", theme_color: "#b91c1c",
       icons: [
         { src: ERAFONE_LOGO_URI, sizes: "128x128", type: "image/svg+xml", purpose: "any" },
         { src: ERAFONE_LOGO_URI, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
@@ -451,72 +454,99 @@ function stripFileNameFromUpdateLabel(lbl) {
       ]
     };
     const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-    const manifestUrl = URL.createObjectURL(manifestBlob);
-    const manifestLink = document.getElementById("pwaManifestLink");
-    if (manifestLink) manifestLink.href = manifestUrl;
+    document.getElementById("pwaManifestLink").href = URL.createObjectURL(manifestBlob);
   } catch (_) {}
 
   let deferredPrompt = null;
   const installBtn = document.getElementById("installPwaBtn");
-
-  window.addEventListener("beforeinstallprompt", e => {
-    e.preventDefault();
-    deferredPrompt = e;
-    if (installBtn) installBtn.style.display = "inline-flex";
-  });
-
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; if (installBtn) installBtn.style.display = "inline-flex"; });
   if (installBtn) {
     installBtn.addEventListener("click", async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
-      if (choice && choice.outcome === "accepted") {
-        toast("Aplikasi SPR sedang diunduh ke desktop!");
-      }
-      deferredPrompt = null;
-      installBtn.style.display = "none";
+      if (choice && choice.outcome === "accepted") toast("Aplikasi SPR sedang diunduh ke desktop!");
+      deferredPrompt = null; installBtn.style.display = "none";
     });
   }
-
-  window.addEventListener("appinstalled", () => {
-    deferredPrompt = null;
-    if (installBtn) installBtn.style.display = "none";
-    toast("Aplikasi SPR ERAFONE TANGBAN sudah terpasang di desktop!");
-  });
-
+  window.addEventListener("appinstalled", () => { deferredPrompt = null; if (installBtn) installBtn.style.display = "none"; toast("Aplikasi SPR ERAFONE TANGBAN sudah terpasang di desktop!"); });
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    const swCode = `
-      const CACHE_NAME = "spr-tangban-pwa-v1";
-      self.addEventListener("install", e => { self.skipWaiting(); });
-      self.addEventListener("activate", e => { e.waitUntil(self.clients.claim()); });
-      self.addEventListener("fetch", e => {
-        if (e.request.method !== "GET") return;
-        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-      });
-    `;
-    const swBlob = new Blob([swCode], { type: "application/javascript" });
-    const swUrl = URL.createObjectURL(swBlob);
-    navigator.serviceWorker.register(swUrl).catch(() => {});
+    const swBlob = new Blob([`const CACHE_NAME="spr-tangban-pwa-v2";self.addEventListener("install",e=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});`], { type: "application/javascript" });
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
   }
 })();
 
-const DEVICE_GROUPS = new Set([
-  "MBLPHNS-ITEL-MBLPHNS",
-  "MOBILE PHONES-SMARTP","SMARTPHONE-IQOO-SMAR","TABLET-HONOR-TABLETS",
-  "TABLET-TABLETS-APPLE","TABLET-TABLETS-HUAWE","TABLET-TABLETS-INFIN",
-  "TABLET-TABLETS-LENOV","TABLET-TABLETS-MOTOR","TABLET-TABLETS-OPP",
-  "TABLET-TABLETS-REALM","TABLET-TABLETS-SAMSU","TABLET-TABLETS-TECNO",
-  "TABLET-TABLETS-XIAOM"
+/* KATEGORI STOK BARU (5 KATEGORI + DEFAULT STOCK DEVICE) */
+const normKey = s => String(s || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+const DEVICE_MG2_KEYS = new Set([
+  "mblphns itel mblphns",
+  "mobile phones smartp",
+  "smartphone iqoo smar",
+  "tablet honor tablets",
+  "tablet itel tablets",
+  "tablet tablets apple",
+  "tablet tablets huawe",
+  "tablet tablets infin",
+  "tablet tablets lenov",
+  "tablet tablets motor",
+  "tablet tablets opp",
+  "tablet tablets realm",
+  "tablet tablets samsu",
+  "tablet tablets tecno",
+  "tablet tablets xiaom"
 ]);
-const LAPTOP_GROUPS = new Set([
-  "COMPUTER - LAPTOP -","COMPUTER-LAPTOP-ACER","COMPUTER-LAPTOP-APPL",
-  "COMPUTER-LAPTOP-ASUS","COMPUTER-LAPTOP-HP","COMPUTER-LAPTOP-INFI",
-  "COMPUTER-LAPTOP-LENO","COMPUTER-LAPTOP-ZYRE","COMPUTER-PC-APPLE"
+
+const LAPTOP_MG2_KEYS = new Set([
+  "computer laptop",
+  "computer laptop acer",
+  "computer laptop appl",
+  "computer laptop asus",
+  "computer laptop hp",
+  "computer laptop infi",
+  "computer laptop leno",
+  "computer laptop zyre",
+  "laptop tecno"
 ]);
+
+const CE_MG2_KEYS = new Set([
+  "ce big appliances",
+  "consumer electronics",
+  "television changho",
+  "television infinix"
+]);
+
+function isDemoOrLdu(mg2, artDesc) {
+  const m = String(mg2 || "").toLowerCase();
+  const d = String(artDesc || "").toLowerCase();
+  return /\b(demo|demolive|ldu|dummy)\b/.test(m) || /\b(demo|ldu)\b/.test(d);
+}
+
+function classifyStock(mg2, artDesc, brand = "") {
+  if (isDemoOrLdu(mg2, artDesc)) return "STOCK DEMOLIVE";
+  const k = normKey(mg2);
+  if (DEVICE_MG2_KEYS.has(k) || k.includes("mblphns itel") || k.includes("tablet itel")) return "STOCK DEVICE";
+  if (LAPTOP_MG2_KEYS.has(k) || k.startsWith("computer laptop") || k.startsWith("laptop tecno")) return "STOCK LAPTOP";
+  if (CE_MG2_KEYS.has(k) || k.startsWith("ce big appliances") || k.startsWith("television ")) return "STOCK CE";
+  return "STOCK ACCESORIES";
+}
+
+function resolveRowGroup(r) {
+  return classifyStock(r.mg2, r.d, r.b);
+}
+
+function groupPriority(g) {
+  if (g === "STOCK DEVICE") return 0;
+  if (g === "STOCK LAPTOP") return 1;
+  if (g === "STOCK CE") return 2;
+  if (g === "STOCK ACCESORIES") return 3;
+  return 4;
+}
 
 const DEFAULT_GROUP = "STOCK DEVICE";
 let activeMainPage = "dashboard";
-let dailySelectedStore = "";
+let dailySelectedStores = [];
+let dailyBrandFilter = "";
 let dailyCategories = new Set(["STOCK DEVICE"]);
 let rowsData = [];
 let articleCatalog = [];
@@ -552,138 +582,60 @@ const toast = (msg) => {
 
 function setMainPage(pageKey) {
   activeMainPage = pageKey === "daily" ? "daily" : "dashboard";
-  document.querySelectorAll("#mainNavTabs .main-tab-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.page === activeMainPage);
-  });
-  const pDash = document.getElementById("pageDashboard");
-  const pDaily = document.getElementById("pageDaily");
-  if (pDash) pDash.style.display = activeMainPage === "dashboard" ? "flex" : "none";
-  if (pDaily) pDaily.style.display = activeMainPage === "daily" ? "flex" : "none";
-  if (activeMainPage === "daily") renderDailyStock();
+  document.querySelectorAll("#mainNavTabs .main-tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.page === activeMainPage));
+  document.getElementById("pageDashboard").style.display = activeMainPage === "dashboard" ? "flex" : "none";
+  document.getElementById("pageDaily").style.display = activeMainPage === "daily" ? "flex" : "none";
+  if (activeMainPage === "daily") { renderDailyStoreChips(); renderDailyStock(); }
 }
 
-document.querySelectorAll("#mainNavTabs .main-tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => setMainPage(btn.dataset.page));
-});
+document.querySelectorAll("#mainNavTabs .main-tab-btn").forEach(btn => btn.addEventListener("click", () => setMainPage(btn.dataset.page)));
 
-function scheduleRender(delay = 250) {
-  clearTimeout(renderTimer);
-  renderTimer = setTimeout(() => render(), delay);
-}
-
-function setActiveGroup(grp) {
-  activeGroup = grp;
-  document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => {
-    x.classList.toggle("active", x.dataset.grp === grp);
-  });
-}
+function scheduleRender(delay = 250) { clearTimeout(renderTimer); renderTimer = setTimeout(() => render(), delay); }
+function setActiveGroup(grp) { activeGroup = grp; document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(x => x.classList.toggle("active", x.dataset.grp === grp)); }
 
 function syncGroupToArticle(descStr) {
-  const key = String(descStr || "").trim().toLowerCase();
-  if (!key) return;
-  const g = articleGroupMap.get(key);
+  const g = articleGroupMap.get(String(descStr || "").trim().toLowerCase());
   if (g && activeGroup !== g) setActiveGroup(g);
 }
 
 function updateCekPromoLink() {
   const btn = document.getElementById("cekPromoBtn");
   if (!btn) return;
-  const descQ = (selectedArticleDesc || document.getElementById("fDesc").value || "").trim();
-  const brandQ = (activeBrandClick || document.getElementById("fBrand").value || "").trim();
-  const q = descQ || brandQ;
+  const q = (selectedArticleDesc || document.getElementById("fDesc").value || "").trim() || (activeBrandClick || document.getElementById("fBrand").value || "").trim();
   btn.href = q ? `https://erafone.com/search?q=${encodeURIComponent(q)}` : "https://erafone.com";
-  btn.title = q ? `Cek promo "${q}" di erafone.com` : "Buka erafone.com";
 }
 
-function cleanStatusValue(rawStatus) {
-  return String(rawStatus ?? "").replace(/\s+/g, " ").trim();
-}
-
-function isDemoOrLduDesc(artDesc) {
-  const s = String(artDesc || "").trim().toLowerCase();
-  return /\b(demo|ldu)\b/.test(s) || /(?:^|[^a-z0-9])(demo|ldu)(?:[^a-z0-9]|$)/i.test(s) || s.includes("demo") || s.includes("ldu");
-}
-
-function isItelDevice(mg2, artDesc, brand) {
-  const m = String(mg2 || "").trim().toUpperCase().replace(/\s+/g, "");
-  const b = String(brand || "").trim().toUpperCase();
-  const d = String(artDesc || "").trim().toUpperCase();
-  return m.includes("MBLPHNS-ITEL") || m.includes("ITEL-MBLPHNS") || b === "ITEL" || /\bITEL\b/.test(d);
-}
-
-function classifyStock(mg2, artDesc, brand = "") {
-  if (isDemoOrLduDesc(artDesc)) return "STOCK DEMOLIVE";
-  if (isItelDevice(mg2, artDesc, brand)) return "STOCK DEVICE";
-  const k = String(mg2 || "").trim().toUpperCase();
-  if (DEVICE_GROUPS.has(k)) return "STOCK DEVICE";
-  if (LAPTOP_GROUPS.has(k)) return "STOCK LAPTOP";
-  return "STOCK ACCESORIES";
-}
-
-function resolveRowGroup(r) {
-  if (isDemoOrLduDesc(r.d)) return "STOCK DEMOLIVE";
-  if (isItelDevice(r.mg2, r.d, r.b)) return "STOCK DEVICE";
-  if (r.g === "STOCK DEMOLIVE") return classifyStock(r.mg2, r.d, r.b);
-  return r.g || classifyStock(r.mg2, r.d, r.b);
-}
-
-function groupPriority(g) {
-  if (g === "STOCK DEVICE") return 0;
-  if (g === "STOCK LAPTOP") return 1;
-  if (g === "STOCK ACCESORIES") return 2;
-  return 3;
-}
+function cleanStatusValue(rawStatus) { return String(rawStatus ?? "").replace(/\s+/g, " ").trim(); }
 
 function rebuildCatalogs() {
-  const artMap = new Map();
-  const tshSet = new Set();
-  const storeSet = new Set();
-  const brandSet = new Set();
-  const statusMap = new Map();
-
+  const artMap = new Map(), tshSet = new Set(), storeSet = new Set(), brandSet = new Set(), statusMap = new Map();
   for (const r of rowsData) {
     if (r.t && r.t !== "-") tshSet.add(r.t);
     if (r.s) storeSet.add(r.s);
     if (r.b) brandSet.add(r.b);
     const stClean = cleanStatusValue(r.st);
-    if (stClean && stClean !== "-") {
-      const sKey = stClean.toLowerCase();
-      if (!statusMap.has(sKey)) statusMap.set(sKey, stClean);
-    }
+    if (stClean && stClean !== "-" && !statusMap.has(stClean.toLowerCase())) statusMap.set(stClean.toLowerCase(), stClean);
     if (r.d) {
-      const key = r.d.toLowerCase();
-      const prio = groupPriority(r.g);
-      if (!artMap.has(key) || prio < artMap.get(key).prio) {
-        artMap.set(key, { d: r.d, dLow: key, g: r.g, prio });
-      }
+      const key = r.d.toLowerCase(), prio = groupPriority(r.g);
+      if (!artMap.has(key) || prio < artMap.get(key).prio) artMap.set(key, { d: r.d, dLow: key, g: r.g, prio });
     }
   }
-
-  articleCatalog = [...artMap.values()].sort((a, b) =>
-    a.prio - b.prio || a.d.localeCompare(b.d, "id", { sensitivity: "base" })
-  );
-  articleGroupMap = new Map();
-  for (const it of articleCatalog) articleGroupMap.set(it.dLow, it.g);
+  articleCatalog = [...artMap.values()].sort((a, b) => a.prio - b.prio || a.d.localeCompare(b.d, "id", { sensitivity: "base" }));
+  articleGroupMap = new Map(articleCatalog.map(it => [it.dLow, it.g]));
   tshCatalog = [...tshSet].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
   storeCatalog = [...storeSet].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
   brandCatalog = [...brandSet].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
   statusCatalog = [...statusMap.values()].sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
-  artStockCacheKey = "";
-  artStockCacheMap = new Map();
+  artStockCacheKey = ""; artStockCacheMap = new Map();
 }
 
-function stripLeadingZeros(code) {
-  const s = String(code ?? "").trim();
-  if (!s) return "";
-  const stripped = s.replace(/^0+/, "");
-  return stripped || "0";
-}
+function stripLeadingZeros(code) { const s = String(code ?? "").trim(); return s ? (s.replace(/^0+/, "") || "0") : ""; }
 
 function pickCol(row, keys) {
   const map = {};
   Object.keys(row).forEach(k => {
-    const cleanKey = String(k).replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
-    if (cleanKey && (map[cleanKey] === undefined || map[cleanKey] === "")) map[cleanKey] = row[k];
+    const ck = String(k).replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (ck && (map[ck] === undefined || map[ck] === "")) map[ck] = row[k];
   });
   for (const k of keys) {
     const nk = String(k).replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -705,13 +657,9 @@ function normalizeRows(rawRows) {
     const qtyRaw = pickCol(r, ["quantity","stock","qty","stok","avail stock","available stock","unrestricted"]);
     const qty = Number(String(qtyRaw ?? 0).replace(/[^0-9.-]/g, "")) || 0;
     if (!artCode && !artDesc && !store) continue;
-    list.push({
-      c: artCode, d: artDesc, s: store || "UNKNOWN STORE", t: tsh || "-",
-      b: brand || "OTHER", mg2, st: status, g: classifyStock(mg2, artDesc, brand), q: qty
-    });
+    list.push({ c: artCode, d: artDesc, s: store || "UNKNOWN STORE", t: tsh || "-", b: brand || "OTHER", mg2, st: status, g: classifyStock(mg2, artDesc, brand), q: qty });
   }
-  const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
-  updateLabel = `Update: ${nowStr}`;
+  updateLabel = `Update: ${new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" })}`;
   return list;
 }
 
@@ -728,48 +676,34 @@ function openDB() {
 async function saveState() {
   const db = await openDB();
   if (!db) return;
-  const tx = db.transaction("kv", "readwrite");
-  tx.objectStore("kv").put({ rowsData, updateLabel, dataSourceMode, updatedAt: Date.now() }, "state");
+  db.transaction("kv", "readwrite").objectStore("kv").put({ rowsData, updateLabel, dataSourceMode, updatedAt: Date.now() }, "state");
 }
 
 function applyLoadedData(list, label, mode, silentToast = false) {
   rowsData = list.map(r => ({ ...r, st: cleanStatusValue(r.st), g: resolveRowGroup(r) }));
   updateLabel = stripFileNameFromUpdateLabel(label);
-  dataSourceMode = mode;
-  activeBrandClick = "";
-  selectedArticleDesc = "";
-  showAllTableRows = false;
+  dataSourceMode = mode; activeBrandClick = ""; selectedArticleDesc = ""; showAllTableRows = false;
   rebuildCatalogs();
   document.getElementById("updateInfo").textContent = updateLabel;
   render();
-  if (activeMainPage === "daily") renderDailyStock();
+  if (activeMainPage === "daily") { renderDailyStoreChips(); renderDailyStock(); }
   if (!silentToast) toast("Data tersinkronisasi dari GitHub!");
 }
 
 async function fetchRemoteJson({ force = false, silent = false } = {}) {
   try {
-    const url = `./spr_tangban_stok.json?_t=${Date.now()}&_r=${Math.random().toString(36).slice(2, 7)}`;
-    const resp = await fetch(url, { cache: "no-store" });
-    if (!resp.ok) {
-      if (!rowsData.length) document.getElementById("updateInfo").textContent = "Update Data: Belum ada file diupload";
-      return false;
-    }
+    const resp = await fetch(`./spr_tangban_stok.json?_t=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) return false;
     const parsed = await resp.json();
     const rawList = Array.isArray(parsed) ? normalizeRows(parsed) : (parsed.rowsData || []);
-    const list = Array.isArray(rawList)
-      ? rawList.map(r => ({ ...r, st: cleanStatusValue(r.st), g: resolveRowGroup(r) }))
-      : [];
+    const list = rawList.map(r => ({ ...r, st: cleanStatusValue(r.st), g: resolveRowGroup(r) }));
     if (!list.length) return false;
     const remoteLabel = stripFileNameFromUpdateLabel((!Array.isArray(parsed) && parsed.updateLabel) || "Update Data");
-    const isDifferent = remoteLabel !== updateLabel || rowsData.length !== list.length;
-    if (!force && !isDifferent && rowsData.length) return true;
+    if (!force && remoteLabel === updateLabel && rowsData.length === list.length) return true;
     applyLoadedData(list, remoteLabel, "remote", silent);
     await saveState();
     return true;
-  } catch (e) {
-    if (!rowsData.length) document.getElementById("updateInfo").textContent = "Update Data: Belum ada file diupload";
-    return false;
-  }
+  } catch { return false; }
 }
 
 async function loadState() {
@@ -777,14 +711,11 @@ async function loadState() {
   let hasLocal = false;
   if (db) {
     await new Promise(resolve => {
-      const tx = db.transaction("kv", "readonly");
-      const g = tx.objectStore("kv").get("state");
+      const g = db.transaction("kv", "readonly").objectStore("kv").get("state");
       g.onsuccess = () => {
         if (g.result && Array.isArray(g.result.rowsData) && g.result.rowsData.length) {
-          const mapped = g.result.rowsData.map(r => ({ ...r, st: cleanStatusValue(r.st), g: resolveRowGroup(r) }));
           hasLocal = true;
-          applyLoadedData(mapped, g.result.updateLabel || updateLabel, g.result.dataSourceMode || "manual", true);
-          saveState();
+          applyLoadedData(g.result.rowsData, g.result.updateLabel || updateLabel, g.result.dataSourceMode || "manual", true);
         }
         resolve();
       };
@@ -795,12 +726,6 @@ async function loadState() {
 }
 
 const excelInputEl = document.getElementById("excelInput");
-function openExcelFilePicker() {
-  if (!excelInputEl) return;
-  excelInputEl.value = "";
-  excelInputEl.click();
-}
-
 excelInputEl.addEventListener("change", e => {
   const f = e.target.files[0];
   if (!f || typeof XLSX === "undefined") return;
@@ -808,8 +733,7 @@ excelInputEl.addEventListener("change", e => {
   reader.onload = ev => {
     const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
     const json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
-    const list = normalizeRows(json);
-    applyLoadedData(list, updateLabel, "manual", true);
+    applyLoadedData(normalizeRows(json), updateLabel, "manual", true);
     saveState();
     toast(`Loaded ${rowsData.length.toLocaleString("id-ID")} baris dari ${f.name}`);
   };
@@ -819,113 +743,64 @@ excelInputEl.addEventListener("change", e => {
 function triggerJsonDownload() {
   if (!rowsData.length) return toast("Belum ada data untuk diunduh");
   const blob = new Blob([JSON.stringify({ updateLabel, rowsData })], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "spr_tangban_stok.json";
-  a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "spr_tangban_stok.json"; a.click();
   toast("File JSON berhasil diunduh");
 }
 
 const jsonModal = document.getElementById("jsonPassModal");
 const jsonPassForm = document.getElementById("jsonPassForm");
-const jsonPassTitle = document.getElementById("jsonPassTitle");
-const jsonPassDesc = document.getElementById("jsonPassDesc");
 const jsonPassInput = document.getElementById("jsonPassInput");
 const jsonPassErr = document.getElementById("jsonPassErr");
-const toggleJsonPassBtn = document.getElementById("toggleJsonPassBtn");
-const cancelJsonPassBtn = document.getElementById("cancelJsonPassBtn");
-const confirmJsonPassBtn = document.getElementById("confirmJsonPassBtn");
 
 function openActionPassModal({ title, desc, btnText, onSuccess }) {
   pendingProtectedAction = onSuccess;
-  if (jsonPassTitle) jsonPassTitle.textContent = title;
-  if (jsonPassDesc) jsonPassDesc.textContent = desc;
-  if (confirmJsonPassBtn) confirmJsonPassBtn.textContent = btnText || "Lanjutkan";
-  if (jsonPassInput) { jsonPassInput.value = ""; jsonPassInput.type = "password"; }
-  if (toggleJsonPassBtn) toggleJsonPassBtn.textContent = "👁️";
-  if (jsonPassErr) jsonPassErr.style.display = "none";
-  if (jsonModal) jsonModal.style.display = "flex";
-  if (jsonPassInput) setTimeout(() => jsonPassInput.focus(), 50);
+  document.getElementById("jsonPassTitle").textContent = title;
+  document.getElementById("jsonPassDesc").textContent = desc;
+  document.getElementById("confirmJsonPassBtn").textContent = btnText || "Lanjutkan";
+  jsonPassInput.value = ""; jsonPassInput.type = "password";
+  jsonPassErr.style.display = "none"; jsonModal.style.display = "flex";
+  setTimeout(() => jsonPassInput.focus(), 50);
 }
+function closeJsonPassModal() { pendingProtectedAction = null; jsonModal.style.display = "none"; jsonPassErr.style.display = "none"; }
 
-function closeJsonPassModal() {
-  pendingProtectedAction = null;
-  if (jsonModal) jsonModal.style.display = "none";
-  if (jsonPassErr) jsonPassErr.style.display = "none";
-}
-
-document.getElementById("uploadExcelBtn").addEventListener("click", () => {
-  openActionPassModal({
-    title: "KONFIRMASI UPLOAD EXCEL",
-    desc: "Masukkan password untuk upload file Excel stok.",
-    btnText: "Upload Excel",
-    onSuccess: openExcelFilePicker
-  });
+document.getElementById("uploadExcelBtn").addEventListener("click", () => openActionPassModal({ title: "KONFIRMASI UPLOAD EXCEL", desc: "Masukkan password untuk upload file Excel stok.", btnText: "Upload Excel", onSuccess: () => { excelInputEl.value = ""; excelInputEl.click(); } }));
+document.getElementById("exportJsonBtn").addEventListener("click", () => { if (!rowsData.length) return toast("Belum ada data untuk diunduh"); openActionPassModal({ title: "KONFIRMASI DOWNLOAD JSON", desc: "Masukkan password untuk mengunduh file JSON stok.", btnText: "Download JSON", onSuccess: triggerJsonDownload }); });
+document.getElementById("toggleJsonPassBtn").addEventListener("click", () => { jsonPassInput.type = jsonPassInput.type === "password" ? "text" : "password"; });
+document.getElementById("cancelJsonPassBtn").addEventListener("click", closeJsonPassModal);
+jsonModal.addEventListener("click", e => { if (e.target === jsonModal) closeJsonPassModal(); });
+jsonPassForm.addEventListener("submit", e => {
+  e.preventDefault();
+  if (isValidHihuPass(jsonPassInput.value)) { const act = pendingProtectedAction; closeJsonPassModal(); if (typeof act === "function") act(); }
+  else { jsonPassErr.style.display = "block"; jsonPassInput.select(); }
 });
-
-document.getElementById("exportJsonBtn").addEventListener("click", () => {
-  if (!rowsData.length) return toast("Belum ada data untuk diunduh");
-  openActionPassModal({
-    title: "KONFIRMASI DOWNLOAD JSON",
-    desc: "Masukkan password untuk mengunduh file JSON stok.",
-    btnText: "Download JSON",
-    onSuccess: triggerJsonDownload
-  });
-});
-
-if (toggleJsonPassBtn && jsonPassInput) {
-  toggleJsonPassBtn.addEventListener("click", () => {
-    const isHidden = jsonPassInput.type === "password";
-    jsonPassInput.type = isHidden ? "text" : "password";
-    toggleJsonPassBtn.textContent = isHidden ? "🙈" : "👁️";
-  });
-}
-if (cancelJsonPassBtn) cancelJsonPassBtn.addEventListener("click", closeJsonPassModal);
-if (jsonModal) jsonModal.addEventListener("click", e => { if (e.target === jsonModal) closeJsonPassModal(); });
-if (jsonPassForm) {
-  jsonPassForm.addEventListener("submit", e => {
-    e.preventDefault();
-    if (isValidHihuPass(jsonPassInput.value)) {
-      const action = pendingProtectedAction;
-      closeJsonPassModal();
-      if (typeof action === "function") action();
-    } else {
-      if (jsonPassErr) jsonPassErr.style.display = "block";
-      jsonPassInput.select();
-    }
-  });
-}
 
 const ddMenu = document.getElementById("customDdMenu");
-
 function positionDd(inputEl) {
   if (!inputEl || !document.body.contains(inputEl)) return hideDd();
   const rect = inputEl.getBoundingClientRect();
   const spaceBelow = window.innerHeight - rect.bottom - 10;
-  const maxH = Math.max(140, Math.min(270, spaceBelow));
   ddMenu.style.left = `${Math.max(8, rect.left)}px`;
   ddMenu.style.width = `${Math.max(210, rect.width)}px`;
-  ddMenu.style.maxHeight = `${maxH}px`;
-  if (spaceBelow < 150 && rect.top > 180) {
-    ddMenu.style.top = "auto";
-    ddMenu.style.bottom = `${window.innerHeight - rect.top + 4}px`;
-  } else {
-    ddMenu.style.bottom = "auto";
-    ddMenu.style.top = `${rect.bottom + 4}px`;
-  }
+  ddMenu.style.maxHeight = `${Math.max(140, Math.min(270, spaceBelow))}px`;
+  if (spaceBelow < 150 && rect.top > 180) { ddMenu.style.top = "auto"; ddMenu.style.bottom = `${window.innerHeight - rect.top + 4}px`; }
+  else { ddMenu.style.bottom = "auto"; ddMenu.style.top = `${rect.bottom + 4}px`; }
 }
 
-function getActiveBrandFilterValue() {
-  return (activeBrandClick || document.getElementById("fBrand").value || "").trim();
+function matchTokens(haystack, rawQuery) {
+  const q = String(rawQuery || "").trim().toLowerCase();
+  if (!q) return true;
+  const h = String(haystack || "").toLowerCase();
+  return q.split(/\s+/).filter(Boolean).every(tk => h.includes(tk));
 }
+
+function getActiveBrandFilterValue() { return (activeBrandClick || document.getElementById("fBrand").value || "").trim(); }
 
 function matchBrandStrict(rowBrand, rawQuery) {
   const q = String(rawQuery || "").trim().toLowerCase();
   if (!q) return true;
   const b = String(rowBrand || "").trim().toLowerCase();
   if (activeBrandClick) return b === activeBrandClick.trim().toLowerCase();
-  const exactExists = brandCatalog.some(item => item.trim().toLowerCase() === q);
-  if (exactExists) return b === q;
+  if (brandCatalog.some(item => item.trim().toLowerCase() === q)) return b === q;
   return matchTokens(rowBrand, rawQuery);
 }
 
@@ -940,10 +815,8 @@ function getTshStockMap() {
     if (!r.t || r.t === "-" || r.q <= 0) continue;
     if (activeGroup !== "ALL" && r.g !== activeGroup) continue;
     if (statusQuery && !matchTokens(r.st, statusQuery)) continue;
-    if (!matchTokens(r.s, stQuery)) continue;
-    if (!matchBrandStrict(r.b, brQuery)) continue;
-    const matchesArt = selArtLower ? r.d.trim().toLowerCase() === selArtLower : (!descQuery || matchTokens(r.d, descQuery));
-    if (!matchesArt) continue;
+    if (!matchTokens(r.s, stQuery) || !matchBrandStrict(r.b, brQuery)) continue;
+    if (!(selArtLower ? r.d.trim().toLowerCase() === selArtLower : (!descQuery || matchTokens(r.d, descQuery)))) continue;
     map.set(r.t, (map.get(r.t) || 0) + r.q);
   }
   return map;
@@ -966,84 +839,45 @@ function getArticleStockMap() {
     const dKey = r.d.trim().toLowerCase();
     map.set(dKey, (map.get(dKey) || 0) + (Number(r.q) || 0));
   }
-  artStockCacheKey = key;
-  artStockCacheMap = map;
+  artStockCacheKey = key; artStockCacheMap = map;
   return map;
 }
 
 function getDdItems(providerType, queryStr) {
-  const rawQ = String(queryStr || "").trim().toLowerCase();
-  const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
+  const tokens = String(queryStr || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (providerType === "article") {
-    if (!articleCatalog.length) return [];
     const qtyMap = getArticleStockMap();
-    const list = [];
-    for (let i = 0; i < articleCatalog.length; i++) {
-      const it = articleCatalog[i];
-      if (!tokens.length || tokens.every(tk => it.dLow.includes(tk))) {
-        list.push(it);
-        if (list.length >= 60) break;
-      }
-    }
-    return list.map(it => ({ value: it.d, tag: `Stok: ${(qtyMap.get(it.dLow) || 0).toLocaleString("id-ID")}`, tagCls: "tag-stk" }));
+    return articleCatalog.filter(it => !tokens.length || tokens.every(tk => it.dLow.includes(tk))).slice(0, 60)
+      .map(it => ({ value: it.d, tag: `Stok: ${(qtyMap.get(it.dLow) || 0).toLocaleString("id-ID")}`, tagCls: "tag-stk" }));
   }
   if (providerType === "rec_tsh") {
     const stockMap = getTshStockMap();
-    return tshCatalog
-      .map(tsh => ({ value: tsh, qty: stockMap.get(tsh) || 0 }))
+    return tshCatalog.map(tsh => ({ value: tsh, qty: stockMap.get(tsh) || 0 }))
       .filter(it => !tokens.length || tokens.every(tk => it.value.toLowerCase().includes(tk)))
-      .sort((a, b) => b.qty - a.qty || a.value.localeCompare(b.value, "id", { sensitivity: "base" }))
-      .slice(0, 60)
+      .sort((a, b) => b.qty - a.qty || a.value.localeCompare(b.value, "id", { sensitivity: "base" })).slice(0, 60)
       .map(it => ({ value: it.value, tag: `Stok: ${it.qty.toLocaleString("id-ID")}`, tagCls: "tag-stk" }));
   }
-  const sourceArr = providerType === "tsh" ? tshCatalog
-    : providerType === "store" ? storeCatalog
-    : providerType === "brand" ? brandCatalog
-    : providerType === "status" ? statusCatalog : [];
-  if (!sourceArr.length) return [];
-  const filtered = [];
-  for (let i = 0; i < sourceArr.length; i++) {
-    const v = sourceArr[i];
-    if (!tokens.length || tokens.every(tk => v.toLowerCase().includes(tk))) {
-      filtered.push(v);
-      if (filtered.length >= 60) break;
-    }
-  }
-  return filtered.map(v => ({ value: v, tag: "", tagCls: "" }));
+  const sourceArr = providerType === "tsh" ? tshCatalog : providerType === "store" ? storeCatalog : providerType === "brand" ? brandCatalog : providerType === "status" ? statusCatalog : [];
+  return sourceArr.filter(v => !tokens.length || tokens.every(tk => v.toLowerCase().includes(tk))).slice(0, 60).map(v => ({ value: v, tag: "", tagCls: "" }));
 }
 
 function renderDd(inputEl) {
-  if (!rowsData.length) {
-    ddMenu.innerHTML = `<div class="dd-item" style="color:#64748b;cursor:default">Belum ada data</div>`;
-    positionDd(inputEl); ddMenu.style.display = "block"; return;
-  }
+  if (!rowsData.length) { ddMenu.innerHTML = `<div class="dd-item" style="color:#64748b">Belum ada data</div>`; positionDd(inputEl); ddMenu.style.display = "block"; return; }
   const items = getDdItems(activeDdProvider, inputEl.value);
-  if (!items.length) {
-    ddMenu.innerHTML = `<div class="dd-item" style="color:#64748b;cursor:default">Tidak ada hasil yang cocok</div>`;
-    positionDd(inputEl); ddMenu.style.display = "block"; return;
-  }
-  ddMenu.innerHTML = items.map((it, idx) => `
-    <div class="dd-item" data-idx="${idx}">
-      <span class="dd-name">${it.value.replace(/</g,"&lt;")}</span>
-      ${it.tag ? `<span class="dd-tag ${it.tagCls}">${it.tag}</span>` : ""}
-    </div>
-  `).join("");
+  if (!items.length) { ddMenu.innerHTML = `<div class="dd-item" style="color:#64748b">Tidak ada hasil yang cocok</div>`; positionDd(inputEl); ddMenu.style.display = "block"; return; }
+  ddMenu.innerHTML = items.map((it, idx) => `<div class="dd-item" data-idx="${idx}"><span class="dd-name">${escHtml(it.value)}</span>${it.tag ? `<span class="dd-tag ${it.tagCls}">${it.tag}</span>` : ""}</div>`).join("");
   ddMenu.querySelectorAll(".dd-item[data-idx]").forEach(el => {
     el.addEventListener("mousedown", ev => {
       ev.preventDefault();
       const chosen = items[Number(el.dataset.idx)];
       if (!chosen || !activeDdInput) return;
       activeDdInput.value = chosen.value;
-      if (activeDdInput.id === "fDesc") {
-        selectedArticleDesc = chosen.value;
-        syncGroupToArticle(chosen.value);
-      }
+      if (activeDdInput.id === "fDesc") { selectedArticleDesc = chosen.value; syncGroupToArticle(chosen.value); }
       if (typeof activeDdCallback === "function") activeDdCallback(chosen.value);
       hideDd();
     });
   });
-  positionDd(inputEl);
-  ddMenu.style.display = "block";
+  positionDd(inputEl); ddMenu.style.display = "block";
 }
 
 function openDd(inputEl, providerType, onSelectCb, debounceMs = 0) {
@@ -1052,99 +886,45 @@ function openDd(inputEl, providerType, onSelectCb, debounceMs = 0) {
   if (debounceMs > 0) ddTimer = setTimeout(() => renderDd(inputEl), debounceMs);
   else renderDd(inputEl);
 }
-
 function hideDd() { clearTimeout(ddTimer); ddMenu.style.display = "none"; }
 
 document.addEventListener("mousedown", e => { if (!ddMenu.contains(e.target) && e.target !== activeDdInput) hideDd(); });
 window.addEventListener("scroll", () => { if (ddMenu.style.display === "block" && activeDdInput) positionDd(activeDdInput); }, true);
 window.addEventListener("resize", () => { if (ddMenu.style.display === "block" && activeDdInput) positionDd(activeDdInput); });
 
-function makeBadgeSvgDataUrl(bg, fg, label, fontSize = 20, letterSpacing = -0.5) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="${bg}"/><text x="32" y="39" text-anchor="middle" fill="${fg}" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="${fontSize}" font-weight="900" letter-spacing="${letterSpacing}">${label}</text></svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+function makeBadgeSvgDataUrl(bg, fg, label, fontSize = 20) {
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="${bg}"/><text x="32" y="39" text-anchor="middle" fill="${fg}" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="${fontSize}" font-weight="900">${label}</text></svg>`);
 }
-
-const APPLE_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#ffffff"/><path d="M44.3 33.7c0-5.4 4.4-8 4.6-8.1-2.5-3.7-6.4-4.2-7.8-4.3-3.3-.3-6.5 2-8.2 2-1.7 0-4.3-1.9-7.1-1.9-3.6.1-7 2.1-8.8 5.4-3.8 6.6-1 16.3 2.7 21.7 1.8 2.6 4 5.5 6.8 5.4 2.7-.1 3.8-1.8 7.1-1.8 3.3 0 4.3 1.8 7.1 1.7 2.9-.1 4.8-2.6 6.6-5.3 2.1-3.1 2.9-6.1 3-6.2-.1-.1-5.7-2.2-5.7-10.2zM38.8 18.2c1.5-1.8 2.5-4.3 2.2-6.8-2.1.1-4.7 1.4-6.2 3.2-1.3 1.5-2.5 4.1-2.2 6.5 2.4.2 4.8-1.2 6.2-2.9z" fill="#0f172a"/></svg>`);
-const MOTOROLA_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0f172a"/><path d="M32 14L20.5 46h4.6l6.9-19.2L38.9 46h4.6L32 14zm-2.3 17.5L25.4 44h4.3v-12.5zm4.6 0V44h4.3l-4.3-12.5z" fill="#ffffff"/></svg>`);
-const XIAOMI_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#ff6700"/><path d="M13 46V18h21.5c6.9 0 11.5 4.4 11.5 11.3V46h-6.2V29.6c0-3.6-2.2-5.8-5.8-5.8H19.2V46H13zm9.5 0V27.2h5.8V46h-5.8zm27.5 0V18h6v28h-6z" fill="#ffffff"/></svg>`);
-const REALME_LOGO_URI = makeBadgeSvgDataUrl("#facc15", "#0f172a", "realme", 14.5, -0.4);
-const HUAWEI_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#ffffff"/><g fill="#dc2626"><ellipse cx="32" cy="18" rx="4.2" ry="10"/><ellipse cx="22" cy="21" rx="3.8" ry="9.5" transform="rotate(-28 22 21)"/><ellipse cx="42" cy="21" rx="3.8" ry="9.5" transform="rotate(28 42 21)"/><ellipse cx="16.5" cy="29.5" rx="3.6" ry="8.8" transform="rotate(-55 16.5 29.5)"/><ellipse cx="47.5" cy="29.5" rx="3.6" ry="8.8" transform="rotate(55 47.5 29.5)"/><ellipse cx="18" cy="39" rx="3.3" ry="7.5" transform="rotate(-80 18 39)"/><ellipse cx="46" cy="39" rx="3.3" ry="7.5" transform="rotate(80 46 39)"/></g><text x="32" y="56" text-anchor="middle" fill="#0f172a" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.6">HUAWEI</text></svg>`);
-const LENOVO_LOGO_URI = makeBadgeSvgDataUrl("#dc2626", "#ffffff", "Lenovo", 14, -0.3);
-const IQOO_LOGO_URI = makeBadgeSvgDataUrl("#090d16", "#f5b800", "iQOO", 16.5, -0.4);
-const SHARP_LOGO_URI = makeBadgeSvgDataUrl("#ffffff", "#dc2626", "SHARP", 14, -0.3);
-const ZTE_LOGO_URI = makeBadgeSvgDataUrl("#ffffff", "#0ea5e9", "ZTE", 21, 0.5);
-const HONOR_LOGO_URI = makeBadgeSvgDataUrl("#0284c7", "#ffffff", "honor", 16, -0.4);
-
 const BRAND_LOGOS = {
-  "APPLE": APPLE_LOGO_URI, "MOTOROLA": MOTOROLA_LOGO_URI, "XIAOMI": XIAOMI_LOGO_URI,
-  "XIOAMI": XIAOMI_LOGO_URI, "REALME": REALME_LOGO_URI, "HUAWEI": HUAWEI_LOGO_URI,
-  "LENOVO": LENOVO_LOGO_URI, "IQOO": IQOO_LOGO_URI, "SHARP": SHARP_LOGO_URI,
-  "ZTE": ZTE_LOGO_URI, "HONOR": HONOR_LOGO_URI
+  "APPLE": makeBadgeSvgDataUrl("#0f172a", "#ffffff", "", 28),
+  "XIAOMI": makeBadgeSvgDataUrl("#ff6700", "#ffffff", "MI", 22),
+  "REALME": makeBadgeSvgDataUrl("#facc15", "#0f172a", "RM", 20),
+  "LENOVO": makeBadgeSvgDataUrl("#dc2626", "#ffffff", "LNV", 18),
+  "IQOO": makeBadgeSvgDataUrl("#090d16", "#f5b800", "IQ", 20),
+  "HONOR": makeBadgeSvgDataUrl("#0284c7", "#ffffff", "HN", 20)
 };
-
 function getBrandLogoHtml(brandName) {
-  const raw = String(brandName || "").trim();
-  const k = raw.toUpperCase();
-  for (const key of Object.keys(BRAND_LOGOS)) {
-    if (k === key || k.includes(key)) return `<img class="b-logo" src="${BRAND_LOGOS[key]}" alt="${raw.replace(/"/g, "&quot;")}"/>`;
-  }
-  const palette = ["#1e293b", "#1d4ed8", "#047857", "#b91c1c", "#6d28d9", "#c2410c", "#0f766e"];
-  let h = 0;
-  for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
-  const bg = palette[h % palette.length];
+  const raw = String(brandName || "").trim(), k = raw.toUpperCase();
+  for (const key of Object.keys(BRAND_LOGOS)) if (k === key || k.includes(key)) return `<img class="b-logo" src="${BRAND_LOGOS[key]}" alt=""/>`;
   const abbr = raw.replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "BR";
-  return `<span class="b-logo-fb" style="background:${bg}">${abbr}</span>`;
-}
-
-function matchTokens(haystack, rawQuery) {
-  const q = String(rawQuery || "").trim().toLowerCase();
-  if (!q) return true;
-  const tokens = q.split(/\s+/).filter(Boolean);
-  const h = String(haystack || "").toLowerCase();
-  return tokens.every(tk => h.includes(tk));
+  return `<span class="b-logo-fb" style="background:#334155">${abbr}</span>`;
 }
 
 function getFiltered() {
-  const tsh = document.getElementById("fTSH").value;
-  const st = document.getElementById("fStore").value;
-  const br = getActiveBrandFilterValue();
-  const ds = document.getElementById("fDesc").value;
-  const statusQ = document.getElementById("fStatus").value;
-  return rowsData.filter(r => {
-    if (activeGroup !== "ALL" && r.g !== activeGroup) return false;
-    if (statusQ && !matchTokens(r.st, statusQ)) return false;
-    if (!matchTokens(r.t, tsh)) return false;
-    if (!matchTokens(r.s, st)) return false;
-    if (!matchBrandStrict(r.b, br)) return false;
-    if (!matchTokens(r.d, ds)) return false;
-    return true;
-  });
+  const tsh = document.getElementById("fTSH").value, st = document.getElementById("fStore").value, br = getActiveBrandFilterValue(), ds = document.getElementById("fDesc").value, statusQ = document.getElementById("fStatus").value;
+  return rowsData.filter(r => (activeGroup === "ALL" || r.g === activeGroup) && (!statusQ || matchTokens(r.st, statusQ)) && matchTokens(r.t, tsh) && matchTokens(r.s, st) && matchBrandStrict(r.b, br) && matchTokens(r.d, ds));
 }
-
-function getVisibleStores(filtered) {
-  return [...new Set(filtered.map(r => r.s))].sort();
-}
-
+function getVisibleStores(filtered) { return [...new Set(filtered.map(r => r.s))].sort(); }
 function hasActiveFilter() {
-  return Boolean(
-    document.getElementById("fStatus").value.trim() ||
-    activeBrandClick || selectedArticleDesc ||
-    document.getElementById("recTSH").value.trim() ||
-    document.getElementById("fTSH").value.trim() ||
-    document.getElementById("fStore").value.trim() ||
-    document.getElementById("fBrand").value.trim() ||
-    document.getElementById("fDesc").value.trim()
-  );
+  return Boolean(document.getElementById("fStatus").value.trim() || activeBrandClick || selectedArticleDesc || document.getElementById("recTSH").value.trim() || document.getElementById("fTSH").value.trim() || document.getElementById("fStore").value.trim() || document.getElementById("fBrand").value.trim() || document.getElementById("fDesc").value.trim());
 }
 
 function render() {
   updateCekPromoLink();
   const filtered = getFiltered();
-  let totQty = 0, devQty = 0, lapQty = 0, accQty = 0, demoQty = 0;
+  let totQty = 0, devQty = 0, lapQty = 0, ceQty = 0, accQty = 0, demoQty = 0;
   const stores = new Set(), articles = new Set(), brandDev = new Map(), storeRec = new Map();
-  const selArtLower = selectedArticleDesc.trim().toLowerCase();
-  const descQuery = document.getElementById("fDesc").value.trim();
-  const recTshQuery = document.getElementById("recTSH").value.trim();
+  const selArtLower = selectedArticleDesc.trim().toLowerCase(), descQuery = document.getElementById("fDesc").value.trim(), recTshQuery = document.getElementById("recTSH").value.trim();
 
   for (const r of filtered) {
     totQty += r.q;
@@ -1153,12 +933,10 @@ function render() {
     if (r.g === "STOCK DEMOLIVE") demoQty += r.q;
     else if (r.g === "STOCK DEVICE") devQty += r.q;
     else if (r.g === "STOCK LAPTOP") lapQty += r.q;
+    else if (r.g === "STOCK CE") ceQty += r.q;
     else accQty += r.q;
     articles.add(`${r.b}||${r.c}||${r.d}`);
-    if (r.q > 0) {
-      if (recTshQuery && !matchTokens(r.t, recTshQuery)) continue;
-      const matchesArt = selArtLower ? r.d.trim().toLowerCase() === selArtLower : (!descQuery || matchTokens(r.d, descQuery));
-      if (!matchesArt) continue;
+    if (r.q > 0 && (!recTshQuery || matchTokens(r.t, recTshQuery)) && (selArtLower ? r.d.trim().toLowerCase() === selArtLower : (!descQuery || matchTokens(r.d, descQuery)))) {
       const cur = storeRec.get(r.s) || { qty: 0, tsh: r.t };
       cur.qty += r.q;
       if ((!cur.tsh || cur.tsh === "-") && r.t && r.t !== "-") cur.tsh = r.t;
@@ -1171,172 +949,94 @@ function render() {
   document.getElementById("kStore").textContent = stores.size.toLocaleString("id-ID");
   document.getElementById("kDev").textContent = devQty.toLocaleString("id-ID");
   document.getElementById("kLap").textContent = lapQty.toLocaleString("id-ID");
+  document.getElementById("kCe").textContent = ceQty.toLocaleString("id-ID");
   document.getElementById("kAcc").textContent = accQty.toLocaleString("id-ID");
   document.getElementById("kDemo").textContent = demoQty.toLocaleString("id-ID");
 
   const colStores = getVisibleStores(filtered);
-  const headEl = document.getElementById("pivotHead");
-  const bodyEl = document.getElementById("pivotBody");
-  const moreBar = document.getElementById("tblMoreBar");
-  const moreText = document.getElementById("tblMoreText");
-
-  headEl.innerHTML = `<tr>
-    <th class="col-fix1">Brand / Article</th>
-    <th class="col-fix2">Article Description</th>
-    <th>Total</th>
-    ${colStores.map(s => `<th>${s}</th>`).join("")}
-  </tr>`;
+  document.getElementById("pivotHead").innerHTML = `<tr><th class="col-fix1">Brand / Article</th><th class="col-fix2">Article Description</th><th>Total</th>${colStores.map(s => `<th>${escHtml(s)}</th>`).join("")}</tr>`;
 
   const brandGroups = new Map();
   for (const r of filtered) {
     const bName = r.b || "OTHER";
     if (!brandGroups.has(bName)) brandGroups.set(bName, { brand: bName, tot: 0, byStore: new Map(), arts: new Map() });
     const bg = brandGroups.get(bName);
-    bg.tot += r.q;
-    bg.byStore.set(r.s, (bg.byStore.get(r.s) || 0) + r.q);
+    bg.tot += r.q; bg.byStore.set(r.s, (bg.byStore.get(r.s) || 0) + r.q);
     const aKey = `${r.c}||${r.d}`;
     if (!bg.arts.has(aKey)) bg.arts.set(aKey, { c: r.c, d: r.d, byStore: new Map(), tot: 0, prio: groupPriority(r.g) });
     const ao = bg.arts.get(aKey);
-    ao.byStore.set(r.s, (ao.byStore.get(r.s) || 0) + r.q);
-    ao.tot += r.q;
-    const p = groupPriority(r.g);
-    if (p < ao.prio) ao.prio = p;
+    ao.byStore.set(r.s, (ao.byStore.get(r.s) || 0) + r.q); ao.tot += r.q;
+    ao.prio = Math.min(ao.prio, groupPriority(r.g));
   }
 
+  const bodyEl = document.getElementById("pivotBody"), moreBar = document.getElementById("tblMoreBar"), moreText = document.getElementById("tblMoreText");
   const sortedBrandsPivot = [...brandGroups.values()].sort((a, b) => b.tot - a.tot);
   if (!sortedBrandsPivot.length) {
     bodyEl.innerHTML = `<tr><td colspan="${colStores.length + 3}" style="text-align:center;padding:24px;color:#64748b">Tidak ada data stok sesuai filter</td></tr>`;
     moreBar.style.display = "none";
   } else {
-    const isUnlimited = showAllTableRows || hasActiveFilter();
-    const rowLimit = isUnlimited ? Infinity : INITIAL_ROW_LIMIT;
+    const isUnlimited = showAllTableRows || hasActiveFilter(), rowLimit = isUnlimited ? Infinity : INITIAL_ROW_LIMIT;
     let renderedCount = 0, totalAllRows = 0;
     const chunks = [];
     for (const bg of sortedBrandsPivot) {
-      const artList = [...bg.arts.values()].sort((a, b) => a.prio - b.prio || a.d.localeCompare(b.d, "id", { sensitivity: "base" }) || a.c.localeCompare(b.c, "id", { numeric: true }));
+      const artList = [...bg.arts.values()].sort((a, b) => a.prio - b.prio || a.d.localeCompare(b.d, "id", { sensitivity: "base" }));
       totalAllRows += 1 + artList.length;
       if (renderedCount >= rowLimit) continue;
-      const bCells = colStores.map(s => `<td>${(bg.byStore.get(s) || 0) ? (bg.byStore.get(s) || 0).toLocaleString("id-ID") : ""}</td>`).join("");
-      chunks.push(`<tr class="brand-grp-row"><td class="col-fix1">${bg.brand}</td><td class="col-fix2">Subtotal ${bg.brand}</td><td>${bg.tot.toLocaleString("id-ID")}</td>${bCells}</tr>`);
+      chunks.push(`<tr class="brand-grp-row"><td class="col-fix1">${escHtml(bg.brand)}</td><td class="col-fix2">Subtotal ${escHtml(bg.brand)}</td><td>${bg.tot.toLocaleString("id-ID")}</td>${colStores.map(s => `<td>${(bg.byStore.get(s) || 0) ? (bg.byStore.get(s) || 0).toLocaleString("id-ID") : ""}</td>`).join("")}</tr>`);
       renderedCount++;
       for (const a of artList) {
         if (renderedCount >= rowLimit) break;
         const isSel = selectedArticleDesc && a.d.trim().toLowerCase() === selectedArticleDesc.trim().toLowerCase();
-        const encodedDesc = encodeURIComponent(a.d);
-        const cells = colStores.map(s => {
-          const q = a.byStore.get(s) || 0;
-          return `<td class="${q > 0 ? "qty-hi" : "qty-zero"}">${q ? q.toLocaleString("id-ID") : ""}</td>`;
-        }).join("");
-        chunks.push(`<tr class="${isSel ? "art-selected" : ""}"><td class="col-fix1">${a.c}</td><td class="col-fix2 art-click" onclick="selectArticleByEncoded('${encodedDesc}')">${a.d}</td><td style="font-weight:800">${a.tot.toLocaleString("id-ID")}</td>${cells}</tr>`);
+        chunks.push(`<tr class="${isSel ? "art-selected" : ""}"><td class="col-fix1">${escHtml(a.c)}</td><td class="col-fix2 art-click" onclick="selectArticleByEncoded('${encodeURIComponent(a.d)}')">${escHtml(a.d)}</td><td style="font-weight:800">${a.tot.toLocaleString("id-ID")}</td>${colStores.map(s => { const q = a.byStore.get(s) || 0; return `<td class="${q > 0 ? "qty-hi" : "qty-zero"}">${q ? q.toLocaleString("id-ID") : ""}</td>`; }).join("")}</tr>`);
         renderedCount++;
       }
     }
     bodyEl.innerHTML = chunks.join("");
-    if (!isUnlimited && totalAllRows > renderedCount) {
-      moreBar.style.display = "flex";
-      moreText.textContent = `Menampilkan ${renderedCount} dari ${totalAllRows} baris (mode ringan HP). Gunakan filter atau klik tampilkan semua.`;
-    } else moreBar.style.display = "none";
+    if (!isUnlimited && totalAllRows > renderedCount) { moreBar.style.display = "flex"; moreText.textContent = `Menampilkan ${renderedCount} dari ${totalAllRows} baris.`; }
+    else moreBar.style.display = "none";
   }
 
-  const bBox = document.getElementById("brandDeviceBox");
   const activeBrFilter = getActiveBrandFilterValue();
   const bSorted = [...brandDev.entries()].filter(([b, q]) => q > 0 && (!activeBrFilter || matchBrandStrict(b, activeBrFilter))).sort((a, b) => b[1] - a[1]);
-  bBox.innerHTML = !bSorted.length ? `<span style="color:var(--mut)">Tidak ada stok pada filter ini</span>` : bSorted.map(([b, q]) => {
-    const act = activeBrFilter && matchBrandStrict(b, activeBrFilter) && (activeBrandClick || brandCatalog.some(x => x.trim().toLowerCase() === activeBrFilter.toLowerCase())) ? "active" : "";
-    const safeArg = String(b).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    return `<div class="b-chip ${act}" onclick="toggleBrand('${safeArg}')">${getBrandLogoHtml(b)}<span>${b}</span><span class="cnt">${q.toLocaleString("id-ID")}</span></div>`;
+  document.getElementById("brandDeviceBox").innerHTML = !bSorted.length ? `<span style="color:var(--mut)">Tidak ada stok pada filter ini</span>` : bSorted.map(([b, q]) => {
+    const act = activeBrandClick && activeBrandClick.toLowerCase() === b.toLowerCase() ? "active" : "";
+    return `<div class="b-chip ${act}" onclick="toggleBrand('${escHtml(b).replace(/'/g, "\\'")}')">${getBrandLogoHtml(b)}<span>${escHtml(b)}</span><span class="cnt">${q.toLocaleString("id-ID")}</span></div>`;
   }).join("");
 
-  const descVal = (selectedArticleDesc || document.getElementById("fDesc").value).trim();
-  const brandVal = activeBrFilter;
-  const storeVal = document.getElementById("fStore").value.trim();
-  const tshVal = document.getElementById("fTSH").value.trim();
-  const statusVal = document.getElementById("fStatus").value.trim();
-  const recList = document.getElementById("recList");
-  const recHint = document.getElementById("recHint");
   const recSorted = [...storeRec.entries()].filter(([, info]) => info.qty > 0).sort((a, b) => b[1].qty - a[1].qty);
-  const areaTag = recTshQuery ? ` • Area TSH: <b>${recTshQuery}</b>` : "";
-  const statusTag = statusVal ? ` • Status: <b>${statusVal}</b>` : "";
-  if (selectedArticleDesc) {
-    recHint.innerHTML = `Rekomendasi stok untuk artikel terpilih: <b>${selectedArticleDesc}</b>${statusTag}${areaTag} (${recSorted.length} toko) <button type="button" onclick="clearSelectedArticle()" style="margin-left:6px;padding:1px 7px;font-size:10.5px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700">Lepas Pilihan</button>`;
-  } else if (descVal || brandVal || storeVal || tshVal || recTshQuery || activeGroup !== "ALL" || statusVal) {
-    const labelParts = [descVal, brandVal, storeVal, tshVal, statusVal, activeGroup !== "ALL" ? activeGroup : ""].filter(Boolean);
-    recHint.innerHTML = `Rekomendasi toko untuk <b>${labelParts.join(" • ")}</b>${areaTag} (${recSorted.length} toko, stok terbanyak di atas):`;
-  } else {
-    recHint.innerHTML = `Ketik atau pilih pada filter <b>Article Description</b>, <b>Brand</b>, <b>Toko</b>, atau <b>TSH</b> untuk melihat rekomendasi toko stok terbanyak (${recSorted.length} toko).`;
-  }
-  recList.innerHTML = !recSorted.length
-    ? `<div style="color:var(--mut);padding:10px">Belum ada toko dengan stok tersedia untuk pilihan ini.</div>`
-    : (hasActiveFilter() ? recSorted : recSorted.slice(0, 50)).map(([s, info], idx) => `
-      <div class="rec-item">
-        <div><b>#${idx + 1} ${s}</b>${info.tsh && info.tsh !== "-" ? `<div class="rec-sub">TSH: ${info.tsh}</div>` : ""}</div>
-        <span class="rec-badge">Stok: ${info.qty.toLocaleString("id-ID")}</span>
-      </div>`).join("");
+  document.getElementById("recHint").innerHTML = selectedArticleDesc
+    ? `Rekomendasi stok untuk <b>${escHtml(selectedArticleDesc)}</b> (${recSorted.length} toko) <button type="button" onclick="clearSelectedArticle()" style="margin-left:6px;padding:1px 7px;font-size:10.5px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700">Lepas</button>`
+    : `Rekomendasi toko stok terbanyak (${recSorted.length} toko).`;
+  document.getElementById("recList").innerHTML = !recSorted.length ? `<div style="color:var(--mut);padding:10px">Belum ada toko dengan stok tersedia.</div>` : (hasActiveFilter() ? recSorted : recSorted.slice(0, 50)).map(([s, info], idx) => `<div class="rec-item"><div><b>#${idx + 1} ${escHtml(s)}</b>${info.tsh && info.tsh !== "-" ? `<div class="rec-sub">TSH: ${escHtml(info.tsh)}</div>` : ""}</div><span class="rec-badge">Stok: ${info.qty.toLocaleString("id-ID")}</span></div>`).join("");
 }
 
 document.getElementById("showAllRowsBtn").addEventListener("click", () => { showAllTableRows = true; render(); });
-
-function selectArticleByEncoded(encDesc) {
-  const decoded = decodeURIComponent(encDesc || "").trim();
-  if (!decoded) return;
-  const descInput = document.getElementById("fDesc");
-  if (selectedArticleDesc.toLowerCase() === decoded.toLowerCase()) {
-    selectedArticleDesc = ""; if (descInput) descInput.value = ""; toast("Filter barang dilepas");
-  } else {
-    selectedArticleDesc = decoded; if (descInput) descInput.value = decoded; syncGroupToArticle(decoded); toast("Filter barang diset: " + decoded);
-  }
-  render();
-}
-
-function clearSelectedArticle() {
-  selectedArticleDesc = "";
-  const descInput = document.getElementById("fDesc");
-  if (descInput) descInput.value = "";
-  render();
-}
-
-function toggleBrand(b) {
-  activeBrandClick = activeBrandClick.toLowerCase() === b.toLowerCase() ? "" : b;
-  document.getElementById("fBrand").value = activeBrandClick;
-  artStockCacheKey = "";
-  render();
-}
-
-document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    setActiveGroup(btn.dataset.grp);
-    if (activeGroup === "ALL") showAllTableRows = false;
-    render();
-  });
-});
+function selectArticleByEncoded(encDesc) { const d = decodeURIComponent(encDesc || "").trim(); selectedArticleDesc = selectedArticleDesc.toLowerCase() === d.toLowerCase() ? "" : d; document.getElementById("fDesc").value = selectedArticleDesc; if (selectedArticleDesc) syncGroupToArticle(selectedArticleDesc); render(); }
+function clearSelectedArticle() { selectedArticleDesc = ""; document.getElementById("fDesc").value = ""; render(); }
+function toggleBrand(b) { activeBrandClick = activeBrandClick.toLowerCase() === b.toLowerCase() ? "" : b; document.getElementById("fBrand").value = activeBrandClick; artStockCacheKey = ""; render(); }
+document.querySelectorAll("#stockGroupTabs .tab-btn").forEach(btn => btn.addEventListener("click", () => { setActiveGroup(btn.dataset.grp); render(); }));
 
 function wireFilterSearch(inputId, providerType, afterChangeCb = null) {
   const el = document.getElementById(inputId);
-  const onSelect = () => {
-    if (inputId === "fBrand") {
-      const matched = brandCatalog.find(b => b.trim().toLowerCase() === el.value.trim().toLowerCase());
-      activeBrandClick = matched || ""; artStockCacheKey = "";
-    }
+  const onSelect = val => {
+    if (inputId === "fBrand") activeBrandClick = brandCatalog.find(b => b.trim().toLowerCase() === el.value.trim().toLowerCase()) || "";
     if (inputId === "fDesc") { selectedArticleDesc = el.value.trim(); syncGroupToArticle(selectedArticleDesc); }
     if (inputId === "dailyStoreInput") {
-      const matchedStore = storeCatalog.find(s => s.trim().toLowerCase() === el.value.trim().toLowerCase());
-      dailySelectedStore = matchedStore || el.value.trim();
+      const matched = storeCatalog.find(s => s.trim().toLowerCase() === String(val || el.value).trim().toLowerCase()) || String(val || el.value).trim();
+      if (matched && !dailySelectedStores.some(x => x.toLowerCase() === matched.toLowerCase())) dailySelectedStores.push(matched);
+      el.value = "";
+      renderDailyStoreChips();
     }
+    if (inputId === "dailyBrandInput") dailyBrandFilter = el.value.trim();
     updateCekPromoLink();
     if (typeof afterChangeCb === "function") afterChangeCb();
     scheduleRender(30);
   };
   el.addEventListener("focus", () => openDd(el, providerType, onSelect, 0));
   el.addEventListener("input", () => {
-    if (inputId === "fBrand") {
-      const matched = brandCatalog.find(b => b.trim().toLowerCase() === el.value.trim().toLowerCase());
-      activeBrandClick = matched || ""; artStockCacheKey = "";
-    }
+    if (inputId === "fBrand") activeBrandClick = "";
     if (inputId === "fDesc") selectedArticleDesc = "";
-    if (inputId === "dailyStoreInput") {
-      const matchedStore = storeCatalog.find(s => s.trim().toLowerCase() === el.value.trim().toLowerCase());
-      dailySelectedStore = matchedStore || el.value.trim();
-    }
+    if (inputId === "dailyBrandInput") dailyBrandFilter = el.value.trim();
     updateCekPromoLink();
     if (typeof afterChangeCb === "function") afterChangeCb();
     openDd(el, providerType, onSelect, 120);
@@ -1344,81 +1044,58 @@ function wireFilterSearch(inputId, providerType, afterChangeCb = null) {
   });
 }
 
-wireFilterSearch("fTSH", "tsh");
-wireFilterSearch("fStore", "store");
-wireFilterSearch("fBrand", "brand");
-wireFilterSearch("fDesc", "article");
-wireFilterSearch("fStatus", "status");
-wireFilterSearch("recTSH", "rec_tsh");
+wireFilterSearch("fTSH", "tsh"); wireFilterSearch("fStore", "store"); wireFilterSearch("fBrand", "brand"); wireFilterSearch("fDesc", "article"); wireFilterSearch("fStatus", "status");
+wireFilterSearch("recTSH", "rec_tsh"); wireFilterSearch("rotFromStore", "store"); wireFilterSearch("rotToStore", "store");
 wireFilterSearch("dailyStoreInput", "store", () => renderDailyStock());
-wireFilterSearch("rotFromStore", "store");
-wireFilterSearch("rotToStore", "store");
+wireFilterSearch("dailyBrandInput", "brand", () => renderDailyStock());
 
-function escHtml(str) {
-  return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function renderDailyStoreChips() {
+  const box = document.getElementById("dailySelectedStoresBox");
+  if (!box) return;
+  if (!dailySelectedStores.length) { box.innerHTML = `<span style="font-size:11px;color:var(--mut)">Belum ada toko dipilih</span>`; return; }
+  box.innerHTML = dailySelectedStores.map((s, i) => `<span class="s-tag">${escHtml(s)}<button type="button" onclick="removeDailyStore(${i})" title="Hapus toko">&times;</button></span>`).join("");
 }
+function removeDailyStore(idx) { dailySelectedStores.splice(idx, 1); renderDailyStoreChips(); renderDailyStock(); }
 
-function getDailyCategoryLabel() {
-  const arr = [];
-  if (dailyCategories.has("STOCK DEVICE")) arr.push("STOCK DEVICE");
-  if (dailyCategories.has("STOCK LAPTOP")) arr.push("STOCK LAPTOP");
-  return arr.join(" & ") || "STOCK DEVICE";
-}
-
-function syncDailyCatButtons() {
-  document.querySelectorAll("#dailyCatTabs .tab-btn").forEach(b => b.classList.toggle("active", dailyCategories.has(b.dataset.dcat)));
-}
-
+function syncDailyCatButtons() { document.querySelectorAll("#dailyCatTabs .tab-btn").forEach(b => b.classList.toggle("active", dailyCategories.has(b.dataset.dcat))); }
 document.querySelectorAll("#dailyCatTabs .tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    const cat = btn.dataset.dcat === "STOCK LAPTOP" ? "STOCK LAPTOP" : "STOCK DEVICE";
-    if (dailyCategories.has(cat)) {
-      if (dailyCategories.size === 1) return toast("Minimal 1 kategori stok harus dipilih");
-      dailyCategories.delete(cat);
-    } else dailyCategories.add(cat);
-    syncDailyCatButtons();
-    renderDailyStock();
+    const cat = btn.dataset.dcat;
+    if (dailyCategories.has(cat)) { if (dailyCategories.size === 1) return toast("Minimal 1 kategori stok harus dipilih"); dailyCategories.delete(cat); }
+    else dailyCategories.add(cat);
+    syncDailyCatButtons(); renderDailyStock();
   });
 });
 
 document.getElementById("resetDailyBtn").addEventListener("click", () => {
-  dailySelectedStore = ""; dailyCategories = new Set(["STOCK DEVICE"]);
-  const inp = document.getElementById("dailyStoreInput");
-  if (inp) inp.value = "";
-  syncDailyCatButtons(); hideDd(); renderDailyStock();
+  dailySelectedStores = []; dailyBrandFilter = ""; dailyCategories = new Set(["STOCK DEVICE"]);
+  document.getElementById("dailyStoreInput").value = ""; document.getElementById("dailyBrandInput").value = "";
+  syncDailyCatButtons(); renderDailyStoreChips(); hideDd(); renderDailyStock();
 });
 
 function renderDailyStock() {
-  const titleEl = document.getElementById("dailySheetTitle");
-  const subEl = document.getElementById("dailySheetSub");
-  const boxEl = document.getElementById("dailyTableContainer");
-  if (!boxEl) return;
-  const catLabel = getDailyCategoryLabel();
-  const qStore = String(dailySelectedStore || "").trim().toLowerCase();
-  if (!qStore) {
-    if (titleEl) titleEl.textContent = `STOK DAILY TOKO — ${catLabel}`;
-    if (subEl) subEl.textContent = "Filter toko harus dipilih terlebih dahulu agar tabel menampilkan hasil.";
-    boxEl.innerHTML = `<div class="daily-empty-box">Silakan pilih <b>Nama Toko</b> pada filter di atas untuk menampilkan tabel <b>${escHtml(catLabel)}</b>.</div>`;
+  const titleEl = document.getElementById("dailySheetTitle"), subEl = document.getElementById("dailySheetSub"), boxEl = document.getElementById("dailyTableContainer");
+  const catLabel = [...dailyCategories].join(" & ") || "STOCK DEVICE";
+  if (!dailySelectedStores.length) {
+    titleEl.textContent = `STOK DAILY TOKO — ${catLabel}`;
+    subEl.textContent = "Pilih minimal 1 nama toko terlebih dahulu untuk menampilkan tabel.";
+    boxEl.innerHTML = `<div class="daily-empty-box">Silakan pilih <b>Nama Toko</b> (bisa lebih dari 1) pada filter di atas.</div>`;
     return;
   }
-  const matchedStore = storeCatalog.find(s => s.trim().toLowerCase() === qStore);
-  const activeStoreLabel = matchedStore || dailySelectedStore.trim();
-  const matchingRows = rowsData.filter(r => {
-    if (!dailyCategories.has(r.g) || r.q <= 0) return false;
-    const sLow = String(r.s || "").trim().toLowerCase();
-    return matchedStore ? sLow === matchedStore.trim().toLowerCase() : sLow.includes(qStore);
-  });
-  if (titleEl) titleEl.textContent = `${activeStoreLabel} — ${catLabel}`;
+  const storeSet = new Set(dailySelectedStores.map(s => s.toLowerCase()));
+  const brQuery = dailyBrandFilter.trim();
+  const matchingRows = rowsData.filter(r => r.q > 0 && dailyCategories.has(r.g) && storeSet.has(String(r.s || "").trim().toLowerCase()) && (!brQuery || matchTokens(r.b, brQuery)));
+  const storeTitle = dailySelectedStores.length === 1 ? dailySelectedStores[0] : `${dailySelectedStores.length} Toko`;
+  titleEl.textContent = `${storeTitle} — ${catLabel}${brQuery ? ` (${brQuery})` : ""}`;
   if (!matchingRows.length) {
-    if (subEl) subEl.textContent = `Urutan Brand & Article Description A–Z • ${updateLabel}`;
-    boxEl.innerHTML = `<div class="daily-empty-box">Tidak ada stok <b>${escHtml(catLabel)}</b> untuk toko <b>${escHtml(activeStoreLabel)}</b>.</div>`;
+    boxEl.innerHTML = `<div class="daily-empty-box">Tidak ada stok untuk filter toko, brand, dan kategori yang dipilih.</div>`;
     return;
   }
+
   const brandMap = new Map();
   let grandTotal = 0;
   for (const r of matchingRows) {
-    const bName = (r.b || "OTHER").trim();
-    const bKey = bName.toUpperCase();
+    const bName = (r.b || "OTHER").trim(), bKey = bName.toUpperCase();
     if (!brandMap.has(bKey)) brandMap.set(bKey, { brand: bName, total: 0, arts: new Map() });
     const bg = brandMap.get(bKey);
     const qty = Number(r.q) || 0;
@@ -1429,245 +1106,118 @@ function renderDailyStock() {
     bg.arts.set(aKey, { code: prev?.code || artCode, desc, qty: (prev?.qty || 0) + qty });
   }
   const sortedBrands = [...brandMap.values()].sort((a, b) => a.brand.localeCompare(b.brand, "en", { sensitivity: "base" }));
-  const brandBlocks = sortedBrands.map(bg => {
-    const sortedArts = [...bg.arts.values()].sort((a, b) => a.desc.localeCompare(b.desc, "en", { sensitivity: "base" }) || a.code.localeCompare(b.code, "en", { numeric: true }));
-    return {
-      brand: bg.brand,
-      cells: [{ kind: "brand", code: "", label: bg.brand, qty: bg.total }, ...sortedArts.map(a => ({ kind: "item", code: a.code, label: a.desc, qty: a.qty }))]
-    };
-  });
+  const brandBlocks = sortedBrands.map(bg => ({
+    brand: bg.brand,
+    cells: [{ kind: "brand", label: bg.brand, qty: bg.total }, ...[...bg.arts.values()].sort((a, b) => a.desc.localeCompare(b.desc, "en", { sensitivity: "base" })).map(a => ({ kind: "item", code: a.code, label: a.desc, qty: a.qty }))]
+  }));
   const totalSlots = brandBlocks.reduce((acc, blk) => acc + blk.cells.length, 0);
   const numCols = totalSlots <= 150 ? 1 : (totalSlots <= 300 ? 2 : 3);
-  if (subEl) subEl.textContent = `Urutan Brand & Article Description A–Z • ${totalSlots} baris (${numCols} kolom ke samping) • ${updateLabel}`;
-  const targetPerCol = Math.ceil(totalSlots / numCols);
-  const cols = Array.from({ length: numCols }, () => []);
+  subEl.textContent = `Urutan Brand & Article Description A–Z • ${totalSlots} baris (${numCols} kolom) • ${updateLabel}`;
+  const targetPerCol = Math.ceil(totalSlots / numCols), cols = Array.from({ length: numCols }, () => []);
   let colIdx = 0;
   for (const blk of brandBlocks) {
     if (colIdx < numCols - 1 && cols[colIdx].length > 0 && (cols[colIdx].length + blk.cells.length) > targetPerCol + 4) colIdx++;
-    for (const c of blk.cells) cols[colIdx].push(c);
+    cols[colIdx].push(...blk.cells);
   }
   const maxRows = Math.max(...cols.map(c => c.length), 1);
-  function renderCellTriple(cell) {
-    if (!cell) return `<td class="d-art"></td><td class="d-desc"></td><td class="d-qty"></td>`;
-    if (cell.kind === "brand") return `<td colspan="2" class="d-brand-merge">${escHtml(cell.label)}</td><td class="d-qty d-brand-qty">${cell.qty.toLocaleString("id-ID")}</td>`;
-    return `<td class="d-art">${escHtml(cell.code)}</td><td class="d-desc">${escHtml(cell.label)}</td><td class="d-qty">${cell.qty.toLocaleString("id-ID")}</td>`;
-  }
+  const renderCellTriple = cell => !cell ? `<td class="d-art"></td><td class="d-desc"></td><td class="d-qty"></td>` : cell.kind === "brand" ? `<td colspan="2" class="d-brand-merge">${escHtml(cell.label)}</td><td class="d-qty d-brand-qty">${cell.qty.toLocaleString("id-ID")}</td>` : `<td class="d-art">${escHtml(cell.code)}</td><td class="d-desc">${escHtml(cell.label)}</td><td class="d-qty">${cell.qty.toLocaleString("id-ID")}</td>`;
   const headerBlockHtml = `<th class="d-hdr-main d-art">Article</th><th class="d-hdr-main d-desc">Article Description</th><th class="d-hdr-main d-qty">Quantity</th>`.repeat(numCols);
   const bodyRowsHtml = [];
-  for (let i = 0; i < maxRows; i++) {
-    bodyRowsHtml.push(`<tr>${cols.map(col => renderCellTriple(col[i] || null)).join("")}</tr>`);
-  }
-  const extraGrandCells = `<td class="d-art"></td><td class="d-desc"></td><td class="d-qty"></td>`.repeat(numCols - 1);
-  bodyRowsHtml.push(`<tr class="d-grand-row"><td colspan="2" style="text-align:center">Grand Total</td><td class="d-qty">${grandTotal.toLocaleString("id-ID")}</td>${extraGrandCells}</tr>`);
+  for (let i = 0; i < maxRows; i++) bodyRowsHtml.push(`<tr>${cols.map(col => renderCellTriple(col[i] || null)).join("")}</tr>`);
+  bodyRowsHtml.push(`<tr class="d-grand-row"><td colspan="2" style="text-align:center">Grand Total</td><td class="d-qty">${grandTotal.toLocaleString("id-ID")}</td>${`<td class="d-art"></td><td class="d-desc"></td><td class="d-qty"></td>`.repeat(numCols - 1)}</tr>`);
   boxEl.innerHTML = `<div class="daily-sheet-wrap"><table class="daily-3col cols-${numCols}"><thead><tr>${headerBlockHtml}</tr></thead><tbody>${bodyRowsHtml.join("")}</tbody></table></div>`;
 }
 
 document.getElementById("captureDailyBtn").addEventListener("click", () => {
-  if (!String(dailySelectedStore || "").trim()) return toast("Pilih nama toko terlebih dahulu sebelum capture");
-  const safeStore = String(dailySelectedStore).trim().replace(/[^a-zA-Z0-9_-]+/g, "_");
-  const safeCat = getDailyCategoryLabel().replace(/[^a-zA-Z0-9]+/g, "_");
+  if (!dailySelectedStores.length) return toast("Pilih minimal 1 toko sebelum capture");
+  const safeStore = dailySelectedStores.join("_").replace(/[^a-zA-Z0-9_-]+/g, "_");
+  const safeCat = [...dailyCategories].join("_").replace(/[^a-zA-Z0-9]+/g, "_");
   snapEl("captureDailyCard", `Stok_Daily_${safeStore}_${safeCat}.png`);
 });
 
 document.getElementById("clearRecTshBtn").addEventListener("click", () => { document.getElementById("recTSH").value = ""; render(); });
-
 document.getElementById("resetBtn").addEventListener("click", () => {
   ["fTSH","fStore","fBrand","fDesc","fStatus","recTSH"].forEach(id => document.getElementById(id).value = "");
   activeBrandClick = ""; selectedArticleDesc = ""; showAllTableRows = false; artStockCacheKey = "";
   hideDd(); setActiveGroup(DEFAULT_GROUP); render();
 });
 
-function calcRotTotal() {
-  const sum = rotItems.reduce((acc, item) => acc + (Number(item.qty) || 0), 0);
-  document.getElementById("rotTotalQty").textContent = sum.toLocaleString("id-ID");
-  document.getElementById("rotCountLabel").textContent = rotItems.length;
-  return sum;
-}
-
+function calcRotTotal() { const sum = rotItems.reduce((acc, item) => acc + (Number(item.qty) || 0), 0); document.getElementById("rotTotalQty").textContent = sum.toLocaleString("id-ID"); document.getElementById("rotCountLabel").textContent = rotItems.length; }
 function renderRotRows() {
-  const container = document.getElementById("rotRowsContainer");
-  container.innerHTML = rotItems.map((item, idx) => {
-    const safeDesc = String(item.desc || "").replace(/"/g, "&quot;");
-    const safeQty = item.qty === "" ? "" : String(item.qty).replace(/"/g, "&quot;");
-    return `
-      <div class="rot-row">
-        <div class="rot-idx">${idx + 1}.</div>
-        <input type="text" class="rot-desc-input" autocomplete="off" placeholder="Cari Article Description..." value="${safeDesc}" onfocus="openDd(this, 'article', v => updateRotItem(${idx}, 'desc', v), 0)" oninput="updateRotItem(${idx}, 'desc', this.value); openDd(this, 'article', v => updateRotItem(${idx}, 'desc', v), 120)"/>
-        <input type="number" min="0" step="1" placeholder="Qty" value="${safeQty}" oninput="updateRotItem(${idx}, 'qty', this.value)"/>
-        <button type="button" class="rot-del" title="Hapus baris" onclick="removeRotRow(${idx})">&times;</button>
-      </div>`;
-  }).join("");
+  document.getElementById("rotRowsContainer").innerHTML = rotItems.map((item, idx) => `<div class="rot-row"><div class="rot-idx">${idx + 1}.</div><input type="text" class="rot-desc-input" autocomplete="off" placeholder="Cari Article Description..." value="${escHtml(item.desc)}" onfocus="openDd(this, 'article', v => updateRotItem(${idx}, 'desc', v), 0)" oninput="updateRotItem(${idx}, 'desc', this.value); openDd(this, 'article', v => updateRotItem(${idx}, 'desc', v), 120)"/><input type="number" min="0" step="1" placeholder="Qty" value="${escHtml(item.qty)}" oninput="updateRotItem(${idx}, 'qty', this.value)"/><button type="button" class="rot-del" onclick="removeRotRow(${idx})">&times;</button></div>`).join("");
   calcRotTotal();
 }
-
-function updateRotItem(idx, field, val) {
-  if (!rotItems[idx]) return;
-  if (field === "qty") {
-    const cleaned = String(val).replace(/[^0-9]/g, "");
-    rotItems[idx].qty = cleaned === "" ? "" : Number(cleaned);
-    calcRotTotal();
-  } else rotItems[idx].desc = val;
-}
-
-function removeRotRow(idx) {
-  rotItems = rotItems.length <= 1 ? [{ desc: "", qty: "" }] : (rotItems.splice(idx, 1), rotItems);
-  renderRotRows();
-}
-
-document.getElementById("addRotRowBtn").addEventListener("click", () => {
-  if (rotItems.length >= MAX_ROT_ITEMS) return toast(`Maksimal ${MAX_ROT_ITEMS} list article rotasi`);
-  rotItems.push({ desc: "", qty: "" }); renderRotRows();
-});
-
-document.getElementById("clearRotFormBtn").addEventListener("click", () => {
-  document.getElementById("rotFromStore").value = ""; document.getElementById("rotToStore").value = ""; document.getElementById("rotNoDO").value = "";
-  hideDd(); rotItems = [{ desc: "", qty: "" }]; renderRotRows(); toast("Form approval rotasi direset");
-});
-
+function updateRotItem(idx, field, val) { if (!rotItems[idx]) return; if (field === "qty") { const c = String(val).replace(/[^0-9]/g, ""); rotItems[idx].qty = c === "" ? "" : Number(c); calcRotTotal(); } else rotItems[idx].desc = val; }
+function removeRotRow(idx) { rotItems = rotItems.length <= 1 ? [{ desc: "", qty: "" }] : (rotItems.splice(idx, 1), rotItems); renderRotRows(); }
+document.getElementById("addRotRowBtn").addEventListener("click", () => { if (rotItems.length >= MAX_ROT_ITEMS) return toast(`Maksimal ${MAX_ROT_ITEMS}`); rotItems.push({ desc: "", qty: "" }); renderRotRows(); });
+document.getElementById("clearRotFormBtn").addEventListener("click", () => { ["rotFromStore","rotToStore","rotNoDO"].forEach(id => document.getElementById(id).value = ""); rotItems = [{ desc: "", qty: "" }]; renderRotRows(); });
 document.getElementById("copyRotWaBtn").addEventListener("click", async () => {
-  const fromStore = document.getElementById("rotFromStore").value.trim() || "-";
-  const toStore = document.getElementById("rotToStore").value.trim() || "-";
-  const noDO = document.getElementById("rotNoDO").value.trim() || "-";
-  const filledArticles = rotItems.map(it => ({ desc: String(it.desc || "").trim(), qty: Number(it.qty) || 0 })).filter(it => it.desc || it.qty > 0);
-  if (!filledArticles.length) return toast("Isi minimal 1 article & qty terlebih dahulu");
-  const totalQty = filledArticles.reduce((acc, it) => acc + it.qty, 0);
-  const articleLines = filledArticles.map((it, i) => `${i + 1}. ${it.desc || "-"} : ${it.qty.toLocaleString("id-ID")}`).join("\n");
-  const waText = ["Dear Pak,", "", "Mohon Approval Rotasi Barang Berikut", `Dari Toko : ${fromStore}`, `Ke Toko : ${toStore}`, "Article", articleLines, `Total : ${totalQty.toLocaleString("id-ID")}`, "", `Nomor DO : ${noDO}`, "", "Terimakasih"].join("\n");
-  try { await navigator.clipboard.writeText(waText); } catch {
-    const ta = document.createElement("textarea"); ta.value = waText; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
-  }
-  toast("Template rotasi berhasil disalin ke clipboard untuk WhatsApp!");
+  const fromStore = document.getElementById("rotFromStore").value.trim() || "-", toStore = document.getElementById("rotToStore").value.trim() || "-", noDO = document.getElementById("rotNoDO").value.trim() || "-";
+  const filled = rotItems.map(it => ({ desc: String(it.desc || "").trim(), qty: Number(it.qty) || 0 })).filter(it => it.desc || it.qty > 0);
+  if (!filled.length) return toast("Isi minimal 1 article & qty");
+  const totalQty = filled.reduce((a, b) => a + b.qty, 0);
+  const waText = ["Dear Pak,", "", "Mohon Approval Rotasi Barang Berikut", `Dari Toko : ${fromStore}`, `Ke Toko : ${toStore}`, "Article", filled.map((it, i) => `${i + 1}. ${it.desc || "-"} : ${it.qty.toLocaleString("id-ID")}`).join("\n"), `Total : ${totalQty.toLocaleString("id-ID")}`, "", `Nomor DO : ${noDO}`, "", "Terimakasih"].join("\n");
+  try { await navigator.clipboard.writeText(waText); } catch {}
+  toast("Template rotasi disalin untuk WhatsApp!");
 });
+renderRotRows(); renderDailyStoreChips(); renderDailyStock();
 
-renderRotRows();
-renderDailyStock();
-
-/* CAPTURE FULL 1 TABEL VIA OFFSCREEN CLONE (HP & PC SAFE) */
 async function snapEl(elId, fileName) {
-  const el = document.getElementById(elId);
-  const sandbox = document.getElementById("captureSandbox");
+  const el = document.getElementById(elId), sandbox = document.getElementById("captureSandbox");
   if (!el || !sandbox || typeof htmlToImage === "undefined") return toast("Fitur capture belum siap");
   toast("Menyiapkan screenshot 1 tabel penuh...");
-
   sandbox.innerHTML = "";
-  const clone = el.cloneNode(true);
-  clone.removeAttribute("id");
-
-  // Buang tombol capture/export di hasil screenshot
+  const clone = el.cloneNode(true); clone.removeAttribute("id");
   clone.querySelectorAll("button, .tbl-more-bar").forEach(n => n.remove());
-
-  // Tentukan lebar penuh tabel di dalam clone
-  const origTables = [...el.querySelectorAll("table")];
   let targetWidth = Math.max(el.clientWidth || 720, 680);
-  origTables.forEach(t => {
+  el.querySelectorAll("table").forEach(t => {
     const minW = t.classList.contains("cols-3") ? 1360 : t.classList.contains("cols-2") ? 1020 : 680;
-    const w = Math.max(t.scrollWidth || 0, minW);
-    if (w + 48 > targetWidth) targetWidth = w + 48;
+    targetWidth = Math.max(targetWidth, (t.scrollWidth || 0) + 48, minW);
   });
-
-  clone.style.width = `${targetWidth}px`;
-  clone.style.minWidth = `${targetWidth}px`;
-  clone.style.maxWidth = "none";
-  clone.style.margin = "0";
-  clone.style.boxShadow = "none";
-
-  // Buka semua scroll container & matikan sticky di clone
-  clone.querySelectorAll(".rec-list, .daily-sheet-wrap, .tbl-box").forEach(box => {
-    box.style.maxHeight = "none";
-    box.style.height = "auto";
-    box.style.overflow = "visible";
-    box.style.width = "100%";
-  });
-  clone.querySelectorAll("th, td").forEach(cell => {
-    cell.style.position = "static";
-    cell.style.overflow = "visible";
-    cell.style.textOverflow = "clip";
-  });
-
+  clone.style.cssText = `width:${targetWidth}px;min-width:${targetWidth}px;max-width:none;margin:0;box-shadow:none;`;
+  clone.querySelectorAll(".rec-list, .daily-sheet-wrap, .tbl-box").forEach(box => { box.style.maxHeight = "none"; box.style.height = "auto"; box.style.overflow = "visible"; box.style.width = "100%"; });
+  clone.querySelectorAll("th, td").forEach(cell => { cell.style.position = "static"; cell.style.overflow = "visible"; cell.style.textOverflow = "clip"; });
   sandbox.appendChild(clone);
-
-  // Tunggu 1 frame layout
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-  const capW = Math.max(clone.scrollWidth, targetWidth);
-  const capH = Math.max(clone.scrollHeight, 120);
-  const isMobile = window.innerWidth <= 768;
-  const pixelRatio = isMobile ? (capW * capH > 6000000 ? 1.25 : 1.75) : 2;
-
+  const capW = Math.max(clone.scrollWidth, targetWidth), capH = Math.max(clone.scrollHeight, 120);
+  const pixelRatio = window.innerWidth <= 768 ? (capW * capH > 6000000 ? 1.25 : 1.75) : 2;
   try {
     let dataUrl = "";
-    try {
-      dataUrl = await htmlToImage.toPng(clone, {
-        backgroundColor: "#f1f5f9",
-        pixelRatio,
-        width: capW,
-        height: capH,
-        cacheBust: true
-      });
-    } catch (_) {
-      const canvas = await htmlToImage.toCanvas(clone, {
-        backgroundColor: "#f1f5f9",
-        pixelRatio: 1.5,
-        width: capW,
-        height: capH
-      });
-      dataUrl = canvas.toDataURL("image/png");
-    }
-
-    const res = await fetch(dataUrl);
-    const blob = await res.blob();
-    if (navigator.clipboard && window.ClipboardItem) {
-      try {
-        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        toast("Screenshot 1 tabel disalin & diunduh!");
-      } catch { toast("Screenshot 1 tabel diunduh!"); }
-    } else { toast("Screenshot 1 tabel diunduh!"); }
-
-    const a = document.createElement("a");
-    a.href = dataUrl;
-    a.download = fileName;
-    a.click();
-  } catch (err) {
-    toast("Gagal capture, coba pakai Print / Landscape di HP");
-  } finally {
-    sandbox.innerHTML = "";
-  }
+    try { dataUrl = await htmlToImage.toPng(clone, { backgroundColor: "#f1f5f9", pixelRatio, width: capW, height: capH, cacheBust: true }); }
+    catch { const canvas = await htmlToImage.toCanvas(clone, { backgroundColor: "#f1f5f9", pixelRatio: 1.5, width: capW, height: capH }); dataUrl = canvas.toDataURL("image/png"); }
+    const blob = await (await fetch(dataUrl)).blob();
+    if (navigator.clipboard && window.ClipboardItem) { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); } catch {} }
+    const a = document.createElement("a"); a.href = dataUrl; a.download = fileName; a.click();
+    toast("Screenshot 1 tabel diunduh!");
+  } catch { toast("Gagal capture"); }
+  finally { sandbox.innerHTML = ""; }
 }
 
 function exportPivotExcel() {
-  if (typeof XLSX === "undefined") return toast("Library Excel masih memuat");
-  const filtered = getFiltered();
-  if (!filtered.length) return toast("Tidak ada data tabel untuk diexport");
-  const colStores = getVisibleStores(filtered);
+  if (typeof XLSX === "undefined") return;
+  const filtered = getFiltered(); if (!filtered.length) return toast("Tidak ada data");
+  const colStores = getVisibleStores(filtered), sheetRows = [];
   const brandGroups = new Map();
   for (const r of filtered) {
     const bName = r.b || "OTHER";
     if (!brandGroups.has(bName)) brandGroups.set(bName, { brand: bName, tot: 0, byStore: new Map(), arts: new Map() });
-    const bg = brandGroups.get(bName);
-    bg.tot += r.q; bg.byStore.set(r.s, (bg.byStore.get(r.s) || 0) + r.q);
+    const bg = brandGroups.get(bName); bg.tot += r.q; bg.byStore.set(r.s, (bg.byStore.get(r.s) || 0) + r.q);
     const aKey = `${r.c}||${r.d}`;
     if (!bg.arts.has(aKey)) bg.arts.set(aKey, { c: r.c, d: r.d, byStore: new Map(), tot: 0 });
-    const ao = bg.arts.get(aKey);
-    ao.byStore.set(r.s, (ao.byStore.get(r.s) || 0) + r.q); ao.tot += r.q;
+    const ao = bg.arts.get(aKey); ao.byStore.set(r.s, (ao.byStore.get(r.s) || 0) + r.q); ao.tot += r.q;
   }
-  const sheetRows = [];
   for (const bg of [...brandGroups.values()].sort((a, b) => b.tot - a.tot)) {
     const subRow = { "Brand / Article": bg.brand, "Article Description": `Subtotal ${bg.brand}`, "Total": bg.tot };
     for (const s of colStores) subRow[s] = bg.byStore.get(s) || 0;
     sheetRows.push(subRow);
-    const artList = [...bg.arts.values()].sort((a, b) => a.d.localeCompare(b.d, "id", { sensitivity: "base" }) || a.c.localeCompare(b.c, "id", { numeric: true }));
-    for (const a of artList) {
+    for (const a of [...bg.arts.values()].sort((a, b) => a.d.localeCompare(b.d, "id", { sensitivity: "base" }))) {
       const row = { "Brand / Article": a.c, "Article Description": a.d, "Total": a.tot };
       for (const s of colStores) row[s] = a.byStore.get(s) || 0;
       sheetRows.push(row);
     }
   }
-  const ws = XLSX.utils.json_to_sheet(sheetRows);
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, "Tabel Stok");
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sheetRows), "Tabel Stok");
   XLSX.writeFile(wb, "SPR_Tangban_Tabel_Stok.xlsx");
-  toast("File Excel tabel stok berhasil diunduh!");
 }
 
 loadState();
@@ -1675,45 +1225,17 @@ loadState();
 
 <script>
 (function() {
-  const SESSION_KEY = "spr_tangban_unlocked_v1";
-  const lockEl = document.getElementById("lockScreen");
-  const appEl = document.getElementById("captureDashboard");
-  const hdrEl = document.querySelector("header.hdr");
-  const formEl = document.getElementById("lockForm");
-  const inputEl = document.getElementById("passInput");
-  const eyeBtn = document.getElementById("togglePassBtn");
-  const errEl = document.getElementById("passErr");
-
-  if (eyeBtn && inputEl) {
-    eyeBtn.addEventListener("click", function() {
-      const isHidden = inputEl.type === "password";
-      inputEl.type = isHidden ? "text" : "password";
-      eyeBtn.textContent = isHidden ? "🙈" : "👁️";
-    });
-  }
-  function setLocked(locked) {
-    if (lockEl) lockEl.style.display = locked ? "flex" : "none";
-    if (hdrEl) hdrEl.style.display = locked ? "none" : "";
-    if (appEl) appEl.style.display = locked ? "none" : "";
-  }
+  const SESSION_KEY = "spr_tangban_unlocked_v1", lockEl = document.getElementById("lockScreen"), appEl = document.getElementById("captureDashboard"), hdrEl = document.querySelector("header.hdr"), formEl = document.getElementById("lockForm"), inputEl = document.getElementById("passInput"), eyeBtn = document.getElementById("togglePassBtn"), errEl = document.getElementById("passErr");
+  if (eyeBtn && inputEl) eyeBtn.addEventListener("click", () => { inputEl.type = inputEl.type === "password" ? "text" : "password"; eyeBtn.textContent = inputEl.type === "password" ? "👁️" : "🙈"; });
+  function setLocked(locked) { lockEl.style.display = locked ? "flex" : "none"; hdrEl.style.display = locked ? "none" : ""; appEl.style.display = locked ? "none" : ""; }
   if (sessionStorage.getItem(SESSION_KEY) === "1") setLocked(false);
-  else { setLocked(true); if (inputEl) setTimeout(() => inputEl.focus(), 50); }
-  if (formEl) {
-    formEl.addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const digest = await hashPassHex(inputEl.value);
-      if (digest === LOGIN_PASS_HASH) {
-        sessionStorage.setItem(SESSION_KEY, "1");
-        if (errEl) errEl.style.display = "none";
-        setLocked(false);
-      } else {
-        if (errEl) errEl.style.display = "block";
-        inputEl.select();
-      }
-    });
-  }
+  else { setLocked(true); setTimeout(() => inputEl.focus(), 50); }
+  if (formEl) formEl.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (await hashPassHex(inputEl.value) === LOGIN_PASS_HASH) { sessionStorage.setItem(SESSION_KEY, "1"); errEl.style.display = "none"; setLocked(false); }
+    else { errEl.style.display = "block"; inputEl.select(); }
+  });
 })();
 </script>
-
 </body>
 </html>
