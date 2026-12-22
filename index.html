@@ -18,7 +18,10 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{background:var(--bg);color:var(--txt);font-size:13px}
 .hdr{background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff;padding:12px 18px;box-shadow:0 2px 8px rgba(0,0,0,.15);position:sticky;top:0;z-index:50}
-.hdr-in{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.hdr-in{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.io-stack{display:flex;flex-direction:row;gap:6px;flex-shrink:0}
+@media (max-width:640px){.io-stack{flex-direction:column;gap:5px}}
 .brand-box{display:flex;align-items:center;gap:11px;min-width:0}
 .logo-img{width:42px;height:42px;border-radius:9px;background:#ea212d;object-fit:contain;padding:2px;box-shadow:0 2px 6px rgba(0,0,0,.25);flex-shrink:0}
 .lock-logo{width:54px;height:54px;border-radius:12px;background:#ea212d;object-fit:contain;padding:3px;box-shadow:0 3px 8px rgba(0,0,0,.18);margin-bottom:10px;display:block}
@@ -41,10 +44,10 @@ body{background:var(--bg);color:var(--txt);font-size:13px}
 .promo-mini-btn{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 9px;border-radius:6px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700;text-decoration:none;transition:.12s}
 .promo-mini-btn:hover{background:#dbeafe;border-color:#93c5fd}
 .wrap{max-width:1440px;margin:14px auto;padding:0 14px;display:flex;flex-direction:column;gap:14px}
-.main-nav-bar{position:sticky;top:72px;z-index:45;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--bdr);border-radius:10px;padding:8px 12px;box-shadow:0 3px 10px rgba(15,23,42,.08)}
-.main-tab-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--bdr);background:#f8fafc;color:#334155;font-size:12px;font-weight:800;cursor:pointer;transition:.12s}
-.main-tab-btn:hover{border-color:var(--red);background:#fef2f2}
-.main-tab-btn.active{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 2px 6px rgba(220,38,38,.25)}
+.main-nav-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.22);border-radius:9px;padding:5px 7px}
+.main-tab-btn{padding:6px 14px;border-radius:7px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.88);font-size:12px;font-weight:800;cursor:pointer;transition:.12s}
+.main-tab-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+.main-tab-btn.active{background:#fff;color:#991b1b;border-color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .tab-panel{display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .sec-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -95,7 +98,7 @@ tbody tr.brand-grp-row td.col-fix1{color:#991b1b}
 .rec-approval-wrap{margin-top:10px;display:none}
 .btn-approval{width:100%;justify-content:center;background:var(--red);color:#fff;padding:8px 12px;font-size:12px}
 .btn-approval:hover{background:var(--red2)}
-#rotasiApprovalSection{scroll-margin-top:132px}
+#rotasiApprovalSection{scroll-margin-top:136px}
 .rot-add-bar{display:flex;justify-content:flex-start;margin-bottom:10px}
 .rec-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;font-size:12px}
 .rec-meta{min-width:0;flex:1}
@@ -184,34 +187,38 @@ table.daily-3col tr.d-grand-row td{background:#dbe4f0;font-weight:900;color:#0f1
 </div>
 <header class="hdr">
   <div class="hdr-in">
-    <div class="brand-box">
-      <img id="hdrErafoneLogo" class="logo-img" alt="erafone"/>
-      <div class="title-wrap">
-        <h1>SPR ERAFONE TANGBAN</h1>
-        <div class="upd-badge" id="updateInfo">Update Data: Memuat data...</div>
+    <div class="hdr-top">
+      <div class="brand-box">
+        <img id="hdrErafoneLogo" class="logo-img" alt="erafone"/>
+        <div class="title-wrap">
+          <h1>SPR ERAFONE TANGBAN</h1>
+          <div class="upd-badge" id="updateInfo">Update Data: Memuat data...</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-w" id="installPwaBtn" type="button" style="display:none" title="Unduh Aplikasi SPR ke Desktop / Chrome">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span>Unduh Aplikasi SPR</span>
+        </button>
+        <div class="io-stack">
+          <button type="button" class="btn btn-w btn-icon" id="uploadExcelBtn" title="Upload Excel Stok" aria-label="Upload Excel Stok">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </button>
+          <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden/>
+          <button class="btn btn-y btn-icon" id="exportJsonBtn" type="button" title="Download JSON Stok" aria-label="Download JSON Stok">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
       </div>
     </div>
-    <div class="actions">
-      <button class="btn btn-w" id="installPwaBtn" type="button" style="display:none" title="Unduh Aplikasi SPR ke Desktop / Chrome">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-        <span>Unduh Aplikasi SPR</span>
-      </button>
-      <button type="button" class="btn btn-w btn-icon" id="uploadExcelBtn" title="Upload Excel Stok" aria-label="Upload Excel Stok">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-      </button>
-      <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden/>
-      <button class="btn btn-y btn-icon" id="exportJsonBtn" type="button" title="Download JSON Stok" aria-label="Download JSON Stok">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      </button>
-    </div>
+    <nav class="main-nav-bar" id="mainNavTabs">
+      <button type="button" class="main-tab-btn active" data-page="dashboard">Dashboard Stok &amp; Rotasi</button>
+      <button type="button" class="main-tab-btn" data-page="daily">Stok Daily Toko</button>
+    </nav>
   </div>
 </header>
 
 <div class="wrap" id="captureDashboard">
-  <nav class="main-nav-bar" id="mainNavTabs">
-    <button type="button" class="main-tab-btn active" data-page="dashboard">Dashboard Stok &amp; Rotasi</button>
-    <button type="button" class="main-tab-btn" data-page="daily">Stok Daily Toko</button>
-  </nav>
 
   <div id="pageDashboard" class="tab-panel">
     <section class="card">
@@ -302,7 +309,7 @@ table.daily-3col tr.d-grand-row td{background:#dbe4f0;font-weight:900;color:#0f1
         </div>
 
         <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px">
-          List Article yang mau di rotasi (Maksimal 100 list &bull; Search Article Description &amp; isi Qty):
+          List Article :
         </div>
         <div class="rot-list" id="rotRowsContainer"></div>
         <div class="rot-add-bar">
@@ -788,7 +795,7 @@ function openActionPassModal({ title, desc, btnText, onSuccess }) {
 }
 function closeJsonPassModal() { pendingProtectedAction = null; jsonModal.style.display = "none"; jsonPassErr.style.display = "none"; }
 
-document.getElementById("uploadExcelBtn").addEventListener("click", () => openActionPassModal({ title: "KONFIRMASI UPLOAD EXCEL", desc: "Masukkan password untuk upload file Excel stok.", btnText: "Upload Excel", onSuccess: () => { excelInputEl.value = ""; excelInputEl.click(); } }));
+document.getElementById("uploadExcelBtn").addEventListener("click", () => { excelInputEl.value = ""; excelInputEl.click(); });
 document.getElementById("exportJsonBtn").addEventListener("click", () => { if (!rowsData.length) return toast("Belum ada data untuk diunduh"); openActionPassModal({ title: "KONFIRMASI DOWNLOAD JSON", desc: "Masukkan password untuk mengunduh file JSON stok.", btnText: "Download JSON", onSuccess: triggerJsonDownload }); });
 document.getElementById("toggleJsonPassBtn").addEventListener("click", () => { jsonPassInput.type = jsonPassInput.type === "password" ? "text" : "password"; });
 document.getElementById("cancelJsonPassBtn").addEventListener("click", closeJsonPassModal);
@@ -1239,7 +1246,7 @@ function renderDailyStock() {
 
   const grandBarHtml = `<div class="daily-grand-bar"><span>Grand Total (${grandTotal.toLocaleString("id-ID")})</span><div class="daily-grand-stores">${storeGrandChipsHtml}</div></div>`;
 
-  subEl.textContent = `${flatRows.length} baris • ${blocks.length} blok ke samping (independen, anti zig-zag) • ${colCountPerBlock} kolom/blok • ${updateLabel}`;
+  subEl.textContent = `${flatRows.length} baris • ${updateLabel}`;
   boxEl.innerHTML = `<div class="daily-sheet-wrap"><div class="daily-blocks-row">${blocksTablesHtml}</div>${grandBarHtml}</div>`;
 }
 document.getElementById("captureDailyBtn").addEventListener("click", () => {
