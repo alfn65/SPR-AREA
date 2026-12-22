@@ -41,7 +41,7 @@ body{background:var(--bg);color:var(--txt);font-size:13px}
 .promo-mini-btn{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 9px;border-radius:6px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700;text-decoration:none;transition:.12s}
 .promo-mini-btn:hover{background:#dbeafe;border-color:#93c5fd}
 .wrap{max-width:1440px;margin:14px auto;padding:0 14px;display:flex;flex-direction:column;gap:14px}
-.main-nav-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--bdr);border-radius:10px;padding:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.main-nav-bar{position:sticky;top:72px;z-index:45;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--bdr);border-radius:10px;padding:8px 12px;box-shadow:0 3px 10px rgba(15,23,42,.08)}
 .main-tab-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--bdr);background:#f8fafc;color:#334155;font-size:12px;font-weight:800;cursor:pointer;transition:.12s}
 .main-tab-btn:hover{border-color:var(--red);background:#fef2f2}
 .main-tab-btn.active{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 2px 6px rgba(220,38,38,.25)}
@@ -92,7 +92,15 @@ tbody tr.brand-grp-row td.col-fix1{color:#991b1b}
 .rec-tsh-bar .fg{flex:1;margin:0}
 .rec-tsh-bar .fg input{padding:6px 9px;font-size:11.5px}
 .rec-list{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto;-webkit-overflow-scrolling:touch}
+.rec-approval-wrap{margin-top:10px;display:none}
+.btn-approval{width:100%;justify-content:center;background:var(--red);color:#fff;padding:8px 12px;font-size:12px}
+.btn-approval:hover{background:var(--red2)}
+#rotasiApprovalSection{scroll-margin-top:132px}
+.rot-add-bar{display:flex;justify-content:flex-start;margin-bottom:10px}
 .rec-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;font-size:12px}
+.rec-meta{min-width:0;flex:1}
+.rec-approval-btn{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 9px;border-radius:6px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:10.5px;font-weight:800;cursor:pointer;text-decoration:none;transition:.12s}
+.rec-approval-btn:hover{background:#dc2626;color:#fff;border-color:#dc2626}
 .rec-sub{font-size:10.5px;color:var(--mut);font-weight:600;margin-top:1px}
 .rec-badge{background:#dcfce7;color:#166534;font-weight:800;padding:2px 8px;border-radius:99px;font-size:11px;white-space:nowrap}
 .art-click{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(15,23,42,.22);text-underline-offset:2px}
@@ -278,7 +286,6 @@ table.daily-3col tr.d-grand-row td{background:#dbe4f0;font-weight:900;color:#0f1
         <div class="sec-top">
           <div class="sec-title">FORM APPROVAL ROTASI BARANG</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="addRotRowBtn">+ Tambah Article (<span id="rotCountLabel">1</span>/100)</button>
             <button type="button" class="btn btn-d btn-sm" style="color:#334155;background:#e2e8f0;border:0" id="clearRotFormBtn">Reset Form</button>
           </div>
         </div>
@@ -298,6 +305,9 @@ table.daily-3col tr.d-grand-row td{background:#dbe4f0;font-weight:900;color:#0f1
           List Article yang mau di rotasi (Maksimal 100 list &bull; Search Article Description &amp; isi Qty):
         </div>
         <div class="rot-list" id="rotRowsContainer"></div>
+        <div class="rot-add-bar">
+          <button type="button" class="btn btn-w btn-sm" style="border:1px solid var(--bdr)" id="addRotRowBtn">+ Tambah Article (<span id="rotCountLabel">1</span>/100)</button>
+        </div>
 
         <div class="rot-foot">
           <div class="rot-summary-box">
@@ -1022,7 +1032,11 @@ function render() {
   document.getElementById("recHint").innerHTML = selectedArticleDesc
     ? `Rekomendasi stok untuk <b>${escHtml(selectedArticleDesc)}</b> (${recSorted.length} toko) <button type="button" onclick="clearSelectedArticle()" style="margin-left:6px;padding:1px 7px;font-size:10.5px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700">Lepas</button>`
     : `Rekomendasi toko stok terbanyak (${recSorted.length} toko).`;
-  document.getElementById("recList").innerHTML = !recSorted.length ? `<div style="color:var(--mut);padding:10px">Belum ada toko dengan stok tersedia.</div>` : (hasActiveFilter() ? recSorted : recSorted.slice(0, 50)).map(([s, info], idx) => `<div class="rec-item"><div><b>#${idx + 1} ${escHtml(s)}</b>${info.tsh && info.tsh !== "-" ? `<div class="rec-sub">TSH: ${escHtml(info.tsh)}</div>` : ""}</div><span class="rec-badge">Stok: ${info.qty.toLocaleString("id-ID")}</span></div>`).join("");
+  if (!recSorted.length) {
+    document.getElementById("recList").innerHTML = `<div style="color:var(--mut);padding:10px">Belum ada toko dengan stok tersedia.</div>`;
+  } else {
+    document.getElementById("recList").innerHTML = (hasActiveFilter() ? recSorted : recSorted.slice(0, 50)).map(([s, info], idx) => `<div class="rec-item"><div class="rec-meta"><b>#${idx + 1} ${escHtml(s)}</b><div><button type="button" class="rec-approval-btn" data-store="${encodeURIComponent(s)}" data-art="${encodeURIComponent(selectedArticleDesc || descQuery || "")}" onclick="mintaApprovalDariToko(this)">Minta Approval →</button></div></div><span class="rec-badge">Stok: ${info.qty.toLocaleString("id-ID")}</span></div>`).join("");
+  }
 }
 
 document.getElementById("showAllRowsBtn").addEventListener("click", () => { showAllTableRows = true; render(); });
@@ -1260,6 +1274,22 @@ document.getElementById("copyRotWaBtn").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(waText); } catch {}
   toast("Template rotasi disalin untuk WhatsApp!");
 });
+function mintaApprovalDariToko(btnEl) {
+  const storeName = decodeURIComponent(btnEl?.dataset?.store || "").trim();
+  const artDesc = decodeURIComponent(btnEl?.dataset?.art || "").trim();
+  setMainPage("dashboard");
+  const fromInp = document.getElementById("rotFromStore");
+  if (fromInp && storeName) fromInp.value = storeName;
+  if (artDesc && (!rotItems[0] || !rotItems[0].desc)) {
+    rotItems[0] = { desc: artDesc, qty: rotItems[0]?.qty || "" };
+    renderRotRows();
+  }
+  const sec = document.getElementById("rotasiApprovalSection");
+  if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  const toInp = document.getElementById("rotToStore");
+  if (toInp) setTimeout(() => toInp.focus(), 320);
+  if (storeName) toast(`Dari Toko diisi: ${storeName}`);
+}
 renderRotRows(); renderDailyStoreChips(); renderDailyStock();
 
 async function snapEl(elId, fileName) {
