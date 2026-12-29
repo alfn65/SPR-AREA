@@ -1308,7 +1308,7 @@ document.getElementById("copyRotWaBtn").addEventListener("click", async () => {
   const filled = rotItems.map(it => ({ desc: String(it.desc || "").trim(), qty: Number(it.qty) || 0 })).filter(it => it.desc || it.qty > 0);
   if (!filled.length) return toast("Isi minimal 1 article & qty");
   const totalQty = filled.reduce((a, b) => a + b.qty, 0);
-  const waText = ["Dear Pak,", "", "Mohon Approval Rotasi Barang Berikut", `Dari Toko : ${fromStore}`, `Ke Toko : ${toStore}`, "Article", filled.map((it, i) => `${i + 1}. ${it.desc || "-"} : ${it.qty.toLocaleString("id-ID")}`).join("\n"), `Total : ${totalQty.toLocaleString("id-ID")}`, "", `Nomor DO : ${noDO}`, "", "Terimakasih"].join("\n");
+  const waText = ["Dear Pak", "", "Mohon Approval Rotasi Barang Berikut", "", `Dari Toko : ${fromStore}`, `Ke Toko : ${toStore}`, "Item", filled.map((it, i) => `${i + 1}. ${it.desc || "-"} : ${it.qty.toLocaleString("id-ID")}`).join("\n"), `Total : ${totalQty.toLocaleString("id-ID")}`, "", `Nomor DO : ${noDO}`, "", "Terimakasih"].join("\n");
   try { await navigator.clipboard.writeText(waText); } catch {}
   toast("Template rotasi disalin untuk WhatsApp!");
 });
