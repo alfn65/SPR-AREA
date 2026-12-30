@@ -1406,5 +1406,29 @@ loadState();
   });
 })();
 </script>
+<script>
+// Auto login dan isi pencarian dari dashboard promo (#login=...&cari=...)
+(function () {
+  var h = new URLSearchParams(location.hash.slice(1));
+  var pass = h.get("login"), cari = h.get("cari");
+  if (!pass) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  var lock = document.getElementById("lockScreen");
+  if (lock.style.display !== "none") {
+    document.getElementById("passInput").value = pass;
+    document.getElementById("lockForm").requestSubmit();
+  }
+  if (!cari) return;
+  var kali = 0, stop = false;
+  ["keydown", "pointerdown"].forEach(function (n) { document.addEventListener(n, function (e) { if (e.isTrusted) stop = true; }); });
+  var timer = setInterval(function () {
+    if (stop || ++kali > 8) return clearInterval(timer);
+    var el = document.getElementById("fDesc");
+    el.value = cari;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  }, 1200);
+})();
+</script>
 </body>
 </html>
