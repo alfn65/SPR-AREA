@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="SPR TANGBAN"/>
-<link id="pwaManifestLink" rel="manifest" href=""/>
-<link id="faviconLink" rel="icon" type="image/svg+xml" href=""/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link id="faviconLink" rel="icon" type="image/png" href=""/>
 <link id="appleTouchIcon" rel="apple-touch-icon" href=""/>
 <title>SPR ERAFONE TANGBAN</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -32,8 +32,8 @@ body{background:radial-gradient(circle at top right,rgba(136,19,55,.06),transpar
 .hdr-in{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
 .hdr-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand-box{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
-.logo-img{width:40px;height:40px;border-radius:10px;background:#ea212d;object-fit:contain;padding:2px;box-shadow:0 4px 12px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.22);flex-shrink:0}
-.lock-logo{width:56px;height:56px;border-radius:14px;background:#ea212d;object-fit:contain;padding:3px;box-shadow:0 6px 16px rgba(88,17,39,.25);margin-bottom:12px;display:block}
+.logo-img{width:40px;height:40px;border-radius:10px;background:#581127;object-fit:contain;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.22);flex-shrink:0}
+.lock-logo{width:56px;height:56px;border-radius:14px;background:#581127;object-fit:contain;padding:0;box-shadow:0 6px 16px rgba(88,17,39,.25);margin-bottom:12px;display:block}
 .pass-wrap{position:relative;display:flex;align-items:center;margin-bottom:10px}
 .pass-wrap input{width:100%;padding:9px 38px 9px 10px;border:1px solid var(--bdr);border-radius:8px;font-size:13px;color:var(--txt);background:#fff}
 .pass-wrap input:focus{outline:2px solid var(--burg-main);border-color:var(--burg-main)}
@@ -227,7 +227,7 @@ table.daily-3col tr.d-grand-row td{background:#e6d4db;font-weight:900;color:#240
         </div>
       </div>
       <div class="actions">
-        <button class="btn btn-pwa" id="installPwaBtn" type="button" style="display:none" title="Unduh Aplikasi SPR ke Desktop / Chrome">
+        <button class="btn btn-pwa" id="installPwaBtn" type="button" style="display:none" title="Install Aplikasi SPR">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
           <span>Unduh Aplikasi SPR</span>
         </button>
@@ -465,19 +465,7 @@ function escHtml(v) {
     .replace(/'/g, "&#39;");
 }
 
-const ERAFONE_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">` +
-  `<rect width="128" height="128" fill="#ea212d"/>` +
-  `<g fill="#f9b516">` +
-  `<rect x="26" y="21" width="11" height="22" rx="5.5" transform="rotate(-34 31.5 32)"/>` +
-  `<rect x="53" y="10" width="11" height="23" rx="5.5" transform="rotate(-7 58.5 21.5)"/>` +
-  `<rect x="81" y="18" width="11" height="22" rx="5.5" transform="rotate(25 86.5 29)"/>` +
-  `<rect x="97" y="46" width="22" height="11" rx="5.5" transform="rotate(12 108 51.5)"/>` +
-  `<rect x="94" y="75" width="23" height="11" rx="5.5" transform="rotate(28 105.5 80.5)"/>` +
-  `</g>` +
-  `<path d="M77.6 69.8c0-15.6-10.4-25.4-24.8-25.4-14.9 0-25.6 10.6-25.6 25.8 0 15.8 11 25.8 26.4 25.8 10.4 0 18.6-4.7 22.4-12.1l-9.9-4.7c-2.3 4.2-6.7 6.7-12.2 6.7-7.9 0-13.5-4.3-14.5-11.9h37.1c.2-2.4.2-4.5.2-6.8zm-37.3-5.6c1.3-6.6 6.1-10.3 12.5-10.3 6.5 0 11.2 3.8 12.2 10.3H40.3z" fill="#ffffff"/>` +
-  `</svg>`
-);
+const ERAFONE_LOGO_URI = "data:image/png;base64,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";
 document.getElementById("hdrErafoneLogo").src = ERAFONE_LOGO_URI;
 document.getElementById("lockErafoneLogo").src = ERAFONE_LOGO_URI;
 document.getElementById("faviconLink").href = ERAFONE_LOGO_URI;
@@ -501,38 +489,25 @@ function stripFileNameFromUpdateLabel(lbl) {
 }
 
 (function initPwa() {
-  try {
-    const startUrl = location.origin && location.origin !== "null" ? location.href.split("#")[0] : "./";
-    const manifestObj = {
-      name: "SPR ERAFONE TANGBAN", short_name: "SPR TANGBAN", description: "Dashboard Stok & Rotasi SPR Erafone Tangban",
-      start_url: startUrl, scope: "./", display: "standalone", background_color: "#240612", theme_color: "#581127",
-      icons: [
-        { src: ERAFONE_LOGO_URI, sizes: "128x128", type: "image/svg+xml", purpose: "any" },
-        { src: ERAFONE_LOGO_URI, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-        { src: ERAFONE_LOGO_URI, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-      ]
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-    document.getElementById("pwaManifestLink").href = URL.createObjectURL(manifestBlob);
-  } catch (_) {}
-
   let deferredPrompt = null;
   const installBtn = document.getElementById("installPwaBtn");
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; if (installBtn) installBtn.style.display = "inline-flex"; });
+  const isApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const show = v => { if (installBtn) installBtn.style.display = v && !isApp() ? "inline-flex" : "none"; };
+
+  // Event ini hanya muncul kalau aplikasi BELUM terpasang
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; show(true); });
   if (installBtn) {
     installBtn.addEventListener("click", async () => {
       if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const choice = await deferredPrompt.userChoice;
-      if (choice && choice.outcome === "accepted") toast("Aplikasi SPR sedang diunduh ke desktop!");
-      deferredPrompt = null; installBtn.style.display = "none";
+      const p = deferredPrompt;
+      deferredPrompt = null;
+      p.prompt();
+      await p.userChoice;
+      show(false);
     });
   }
-  window.addEventListener("appinstalled", () => { deferredPrompt = null; if (installBtn) installBtn.style.display = "none"; toast("Aplikasi SPR ERAFONE TANGBAN sudah terpasang di desktop!"); });
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    const swBlob = new Blob([`const CACHE_NAME="spr-tangban-pwa-v2";self.addEventListener("install",e=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});`], { type: "application/javascript" });
-    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-  }
+  window.addEventListener("appinstalled", () => { deferredPrompt = null; show(false); toast("Aplikasi SPR berhasil terpasang!"); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(err => console.warn("SW gagal:", err));
 })();
 
 /* KATEGORI STOK BARU (5 KATEGORI + DEFAULT STOCK DEVICE) */
